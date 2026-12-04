@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>벤트릭스 광고주 센터</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--bg:#F7F8FA;--card:#fff;--line:#DDE1EA;--navy:#253F61;--deep:#2C3A9E;--violet:#6C7BE0;--gold:#F4B400;--soft:#E9ECF7;--text:#222;--sub:#6B7385;--up:#2E7D32;--red:#E53935;--sh:0 6px 20px rgba(20,30,60,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--text);letter-spacing:-.2px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font:inherit;color:inherit}
+/* 사이드 메뉴 */
+.side{position:fixed;left:0;top:0;bottom:0;width:248px;background:var(--navy);color:#fff;display:flex;flex-direction:column;z-index:40;transition:transform .25s}
+.side .brand{display:flex;align-items:center;gap:12px;padding:22px 22px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.side .brand img{height:38px}
+.side .brand b{display:block;font-size:17px;font-weight:800;letter-spacing:1.5px}
+.side .brand small{font-size:11.5px;color:rgba(255,255,255,.65)}
+.side nav{flex:1;overflow:auto;padding:14px 12px}
+.side .grp{font-size:11.5px;color:rgba(255,255,255,.5);padding:16px 12px 6px;font-weight:600}
+.side nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;font-size:14.5px;color:rgba(255,255,255,.86);font-weight:500}
+.side nav a:hover{background:rgba(255,255,255,.07)}
+.side nav a.on{background:#fff;color:var(--navy);font-weight:700}
+.side nav a.sub{padding:8px 12px 8px 26px;font-size:13.5px}
+.side nav a .new{margin-left:auto;font-size:10px;background:var(--gold);color:#1d1d1d;border-radius:20px;padding:2px 7px;font-weight:800}
+.side .me{padding:14px 18px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:rgba(255,255,255,.7)}
+.side .who{display:flex;gap:10px;align-items:center}.side .who b{display:block;color:#fff;font-size:14px}.side .who small{font-size:11.5px;color:rgba(255,255,255,.6)}
+.side .av{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1d1d1d;display:grid;place-items:center;font-weight:800;flex:none}
+.side .ml{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;padding-left:44px}.side .ml a{color:rgba(255,255,255,.62);font-size:12px;white-space:nowrap}.side .ml a:hover{color:#fff}
+.side .lbl{display:flex;align-items:center;gap:8px;padding:10px 12px 4px;font-size:13.5px;font-weight:700;color:#fff}.side .lbl .new{font-size:10px;background:var(--gold);color:#1d1d1d;border-radius:20px;padding:2px 7px;font-weight:800}
+.dim{display:none;position:fixed;inset:0;background:rgba(10,20,40,.45);z-index:35}
+/* 머리 */
+.main{margin-left:248px;min-height:100vh}
+.top{position:sticky;top:0;z-index:20;height:60px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:12px}
+.top .burger{display:none;width:34px;height:34px;border-radius:8px;align-items:center;justify-content:center}
+.top h1{font-size:16px;font-weight:700}
+.pill{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:30px;padding:4px 4px 4px 14px;font-size:13px;font-weight:700;background:#fff}
+.bell{position:relative;display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin-left:6px;border-radius:50%;color:var(--navy)}.bell:hover{background:#EEF1F6}.bell i{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--gold);border:1.5px solid #fff}
+.pill a{background:var(--navy);color:#fff;border-radius:30px;padding:6px 12px;font-size:12.5px}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 24px 60px}
+/* 공통 */
+.hello h2{font-size:24px;font-weight:800;letter-spacing:-.6px}
+.hello p{color:var(--sub);margin-top:6px;font-size:14.5px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 30px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:30px;font-weight:700;font-size:14.5px;border:1px solid var(--line);background:#fff}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1d1d1d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh)}
+.kpi{position:relative;padding:20px 22px;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+.kpi .lb{display:inline-block;background:var(--soft);color:var(--navy);font-weight:700;font-size:12px;border-radius:6px;padding:3px 8px}
+.kpi .v{font-size:30px;font-weight:800;margin:12px 0 6px;color:var(--navy)}
+.kpi .v small{font-size:14px;font-weight:600;margin-left:3px;color:var(--sub)}
+.kpi .s{font-size:12.5px;color:var(--sub)}
+.kpi .s a{color:var(--deep);font-weight:700;text-decoration:underline}
+.sec{margin-top:22px}
+.sec .hd{display:flex;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.sec .hd h3{font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+.sec .hd h3:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.sec .hd p{font-size:13px;color:var(--sub);margin-top:3px}
+.sec .hd .more{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--deep)}
+.empty{padding:40px 20px;text-align:center}
+.empty .ic{width:46px;height:46px;border-radius:12px;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;color:var(--violet);font-size:20px;font-weight:800}
+.empty b{display:block;margin-top:12px;font-size:15.5px}
+.empty span{display:block;margin-top:6px;font-size:13.5px;color:var(--sub)}
+.stat5{display:grid;grid-template-columns:repeat(5,1fr)}
+.stat5>*{display:block;padding:18px 22px;border-right:1px solid var(--line)}
+.stat5>*:last-child{border-right:0}
+.stat5 span{font-size:13px;color:var(--sub)}
+.stat5 b{display:block;font-size:24px;font-weight:800;margin-top:8px;color:var(--navy)}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.list a{display:flex;align-items:center;gap:10px;padding:14px 22px;border-bottom:1px solid #EEF0F5;font-size:14px}
+.list a:last-child{border-bottom:0}
+.list a time{margin-left:auto;color:var(--sub);font-size:12.5px}
+.tag{font-size:11px;font-weight:800;color:var(--navy);background:var(--soft);border-radius:5px;padding:2px 6px}
+.ptbox{padding:20px 22px;display:grid;gap:12px}
+.ptbox div{display:flex;justify-content:space-between;font-size:14px}
+.ptbox div b{color:var(--navy)}
+/* 폼 */
+.notice{background:var(--soft);color:var(--navy);border-radius:12px;padding:14px 18px;font-size:14px;font-weight:600;margin-bottom:18px}
+.form{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+.fs{padding:22px;margin-bottom:16px}
+.fs h4{font-size:15.5px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.fs h4:before{content:"✓";width:20px;height:20px;border-radius:50%;background:var(--gold);color:#1d1d1d;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.fs .hint{font-size:12.5px;color:var(--sub);margin:-6px 0 12px}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prod{border:1.5px solid var(--line);border-radius:12px;padding:14px;text-align:left;background:#fff;position:relative}
+.prod.on{border-color:var(--navy);box-shadow:0 0 0 3px rgba(37,63,97,.12)}
+.prod b{font-size:15px}
+.prod em{font-style:normal;font-size:10.5px;font-weight:800;background:var(--gold);border-radius:20px;padding:1px 6px;margin-left:5px}
+.prod ul{list-style:none;margin:8px 0;font-size:12.5px;color:var(--sub);line-height:1.6}
+.prod .pr{font-size:16px;font-weight:800;color:var(--navy)}
+.warn{list-style:none;font-size:13px;color:var(--sub);line-height:1.8;margin-top:12px}
+.warn li:before{content:"✓ ";color:var(--violet);font-weight:800}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.fld label i{color:var(--red);font-style:normal}
+.fld input,.fld textarea,.fld select{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:#fff;outline:0}
+.fld textarea{height:110px;padding:12px 14px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(37,63,97,.1)}
+.fld .row{display:flex;gap:8px}
+.fld .row .btn{height:44px;flex:none}
+.fld .cnt{font-size:12px;color:var(--sub);text-align:right;margin-top:4px}
+.err{font-size:12.5px;color:var(--red);margin-top:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1.5px solid var(--line);border-radius:30px;padding:9px 16px;font-size:13.5px;font-weight:600;background:#fff}
+.seg button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mode{border:1.5px solid var(--line);border-radius:12px;padding:14px;text-align:left;background:#fff}
+.mode.on{border-color:var(--navy);box-shadow:0 0 0 3px rgba(37,63,97,.12)}
+.mode b{font-size:14.5px}
+.mode span{display:block;font-size:12.5px;color:var(--sub);margin-top:5px}
+.mode em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--navy);background:var(--soft);border-radius:20px;padding:1px 7px;margin-left:5px}
+.num{display:flex;align-items:center;gap:8px}
+.num input{width:90px;text-align:center}
+.sum{position:sticky;top:80px;padding:22px}
+.sum h4{font-size:16px;font-weight:800;margin-bottom:14px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;font-size:14px}
+.sum dt{color:var(--sub)}
+.sum dd{text-align:right;font-weight:600}
+.sum .tot{border-top:1px solid var(--line);margin-top:14px;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline}
+.sum .tot b{font-size:22px;color:var(--navy)}
+.sum .lack{font-size:12.5px;color:var(--red);margin-top:8px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin-top:12px;font-weight:600}
+.chk input{margin-top:3px;accent-color:var(--navy)}
+.small{font-size:12.5px;color:var(--sub);line-height:1.7;margin:6px 0 0 24px}
+.sum .btn{width:100%;justify-content:center;margin-top:14px}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:18px;text-align:center;font-size:13px;color:var(--sub);background:#FBFCFE}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+/* 표 */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:13px 16px;border-bottom:1px solid #EEF0F5;text-align:left}
+th{font-size:12.5px;color:var(--sub);font-weight:700;background:#FAFBFD}
+.st{font-size:12px;font-weight:800;border-radius:6px;padding:3px 8px;background:var(--soft);color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:30px;font-size:14px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+.stat5 a{text-decoration:none;color:inherit;transition:background .15s}.stat5 a:hover{background:#F6F8FC}
+.back{display:inline-block;font-size:13.5px;color:var(--navy);text-decoration:none;font-weight:600}
+.ndh{padding:24px 24px 18px;border-bottom:1px solid #E7EBF2}.ndh h2{font-size:19px;margin:10px 0 6px;letter-spacing:-.5px;color:var(--navy)}.ndh time{font-size:12.5px;color:#8A94A6}
+.ndb{padding:22px 24px;font-size:14px;line-height:1.85}.ndb p{margin:0 0 12px}
+.ndn{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #E7EBF2}.ndn a{padding:16px 24px;text-decoration:none;color:inherit;font-size:13.5px}.ndn a:hover{background:#F6F8FC}.ndn small{display:block;color:#8A94A6;font-size:11.5px;margin-bottom:3px}.ndn a+a,.ndn span+a{border-left:1px solid #E7EBF2}
+.apib{padding:4px 24px 22px}.apib h4{font-size:14px;margin:18px 0 8px;color:var(--navy)}.apid .hd h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.apid .hd code{font-size:13px;color:#3A5A84}
+.ok200{font-size:11.5px;font-weight:700;color:#1E8E5A;background:#E6F6EE;padding:2px 8px;border-radius:99px;margin-left:4px}
+.apin{margin:10px 0 0;padding:12px 14px;background:#FFF8E1;border-left:3px solid #F4B400;border-radius:8px;font-size:13px;line-height:1.7}
+.apib pre.code{max-height:360px;overflow:auto}tr.jmp{cursor:pointer}tr.jmp:hover td{background:#F6F8FC}
+.sw{margin-left:0;margin-top:10px}.sw .warn{margin-top:6px}
+.upst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.upst div{background:#F6F8FC;border-radius:10px;padding:10px 12px}.upst small{display:block;font-size:11.5px;color:var(--sub)}.upst b{font-size:14px;color:var(--navy)}
+.must{margin-top:12px;padding:12px 14px;background:#FFF8E1;border-left:3px solid var(--gold);border-radius:8px;font-size:13px;line-height:1.7}.must b{color:var(--navy)}.must ul{margin:4px 0 0;padding-left:18px}
+.dup{font-size:13px;line-height:1.7;margin-top:8px}.dup b{display:block;color:var(--navy);margin-top:8px}.dup p{margin:2px 0}.dup ol{margin:2px 0 0 18px;padding:0}
+.pm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.pm div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.pm small{display:block;font-size:11.5px;color:var(--sub)}.pm b{font-size:13.5px;color:var(--navy)}.pm .ok{border-color:var(--gold);background:#FFF8E1}
+.pwc{display:flex;gap:6px;flex-wrap:wrap}.pwc span{font-size:12px;color:var(--sub);background:#F6F8FC;border-radius:99px;padding:4px 10px}
+@media(max-width:760px){.upst,.pm{grid-template-columns:1fr 1fr}}
+.kwg{margin-top:12px}.kwg small{display:block;font-size:12px;color:var(--sub);margin-bottom:6px;font-weight:600}
+.ovl{position:fixed;inset:0;background:rgba(27,37,64,.45);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.mdl{background:#fff;border-radius:16px;width:min(880px,100%);max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.mh{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 22px 12px;border-bottom:1px solid var(--line)}.mh h3{margin:0;font-size:17px;color:var(--navy)}.mh h3 small{font-size:12.5px;color:var(--gold);margin-left:6px}.mh p{margin:4px 0 0;font-size:13px;color:var(--sub)}.mh .x{border:0;background:none;font-size:18px;cursor:pointer;color:var(--sub)}
+.mt{display:flex;gap:8px;padding:12px 22px;border-bottom:1px solid var(--line)}.mt .sp{flex:1}
+.mb{overflow:auto;padding:0 22px 22px}.plt{width:100%;border-collapse:collapse;font-size:13px}.plt th{position:sticky;top:0;background:#F6F8FC;text-align:left;padding:10px 8px;font-size:12px;color:var(--sub)}.plt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.plt input,.plt textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:13px}.plt textarea{min-height:60px;resize:vertical}.plt .auto{color:var(--sub);font-size:12.5px}
+body.authmode .side,body.authmode .top,body.authmode .dim{display:none}body.authmode .main{margin-left:0}body.authmode .wrap{padding:0;max-width:none}
+.auth{min-height:100vh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.ab{background:linear-gradient(160deg,var(--navy),#16263D);color:#fff;position:relative;overflow:hidden;display:flex;align-items:center;padding:48px}
+.ab:before{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:rgba(244,180,0,.18)}.ab:after{content:"";position:absolute;left:-80px;bottom:-140px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.abi{position:relative;max-width:420px}.abi img{height:44px;margin-bottom:22px}.abi h2{font-size:34px;line-height:1.2;letter-spacing:-1px;margin:0 0 14px}.abi p{font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.82);margin:0 0 20px}.abi ul{margin:0;padding:0;list-style:none}.abi li{font-size:13.5px;padding:6px 0 6px 22px;position:relative;color:rgba(255,255,255,.9)}.abi li:before{content:"";position:absolute;left:0;top:12px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.af{display:flex;align-items:center;justify-content:center;padding:40px 24px;background:var(--bg)}
+.ac{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:34px 32px;width:440px;max-width:100%;box-sizing:border-box}.ac.wide{width:580px}.ac h3{margin:0;font-size:22px;color:var(--navy);letter-spacing:-.5px}.ac .hint{margin:6px 0 18px}.ac .fld{margin-top:12px}.ac .fld label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.ac .inp{width:100%}.ac .row{display:flex;gap:8px}.ac .row .inp{flex:1}
+.al{display:flex;gap:14px;justify-content:center;margin-top:16px;font-size:13.5px}.al a{color:var(--navy);font-weight:600;text-decoration:none}.al a:hover{text-decoration:underline}.al span{color:var(--sub)}
+.ah{margin:14px 0 0;font-size:12.5px;color:var(--sub);text-align:center}
+.agrs{margin-top:16px;padding:14px 16px;background:#F6F8FC;border-radius:12px}.agrs .chk{margin-top:8px;font-weight:500;font-size:13px}.agrs .chk.all{margin-top:0;font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--line)}.agrs .chk a{margin-left:auto;font-size:12px;color:var(--sub);white-space:nowrap;padding-left:8px}.agrs .chk{align-items:center}
+@media(max-width:900px){.auth{grid-template-columns:1fr;grid-template-rows:auto 1fr}.ab{padding:32px 24px 36px}.abi img{height:36px;margin-bottom:14px}.abi h2{font-size:26px}.abi h2 br{display:none}.abi ul{display:none}.af{padding:24px 16px}}
+.acts{white-space:nowrap}.mini{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;color:var(--navy);cursor:pointer;margin-right:4px;font-family:inherit}.mini:hover{border-color:var(--navy)}.mini.danger{color:var(--red)}.mini.danger:hover{border-color:var(--red)}.muted{color:var(--sub)}
+.bnrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.bnrs a{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,var(--navy),#3A5A84);color:#fff;text-decoration:none;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.bnrs a:after{content:"";position:absolute;right:-26px;top:-26px;width:92px;height:92px;border-radius:50%;border:14px solid rgba(244,180,0,.28);box-sizing:border-box}
+.bnrs a:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(37,63,97,.25)}
+.bnrs small{font-size:10.5px;letter-spacing:1.5px;color:#F4B400;font-weight:700}
+.bnrs b{font-size:17px;letter-spacing:-.5px}.bnrs span{font-size:12.5px;color:rgba(255,255,255,.8)}
+.bnrs i{font-style:normal;font-size:12px;color:#F4B400;margin-top:6px;font-weight:600}
+@media(max-width:760px){.bnrs{grid-template-columns:minmax(0,1fr)}}
+.legal{padding:22px 24px 26px;font-size:13.5px;line-height:1.8;color:var(--ink,#1B2540)}
+.legal h4{font-size:14.5px;margin:20px 0 6px;color:var(--navy)}.legal h4:first-child{margin-top:0}
+.legal ol,.legal ul{padding-left:20px;margin:4px 0}.legal p{margin:4px 0}
+.foot{margin-top:40px;background:var(--navy);color:#fff;border-radius:14px;padding:30px 24px;text-align:center}
+.foot img{height:54px}
+.foot .ty{font-size:22px;font-weight:500;letter-spacing:-1px;margin-top:12px}
+.foot p{font-size:14px;margin-top:8px;color:rgba(255,255,255,.9)}
+.foot span{display:block;font-size:12.5px;color:rgba(255,255,255,.7);margin:6px 0 14px}
+.foot .lk{display:flex;justify-content:center;gap:18px;margin-top:12px;font-size:12px}.foot .lk a{color:rgba(255,255,255,.8);text-decoration:underline;text-underline-offset:3px}
+.foot .ci{border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35);padding:10px 0;font-size:11.5px;line-height:1.7;color:rgba(255,255,255,.85)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:16px 22px 0}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.flt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line)}
+.flt select,.flt input{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:13px;background:#fff}
+.flt .sp{flex:1}
+.tbl{overflow-x:auto}.tbl table{min-width:880px}
+.tbl td.none{color:var(--sub);padding:48px 0}.tbl td.none span{position:sticky;left:0;display:block;width:min(100%,calc(100vw - 60px));text-align:center}@media(min-width:981px){.tbl td.none span{width:min(100%,calc(100vw - 340px))}}
+.hd .btn{white-space:nowrap;flex:none}
+.steps{display:flex;gap:8px;margin:0 0 16px}.steps span{flex:1;text-align:center;padding:10px;border-radius:10px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--sub)}.steps span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.alert{background:#FFF6DD;border:1px solid #F4D27A;color:#7A5600;border-radius:12px;padding:12px 16px;font-size:13.5px;margin-bottom:16px}
+.drop{border:2px dashed #C9CFE6;border-radius:14px;padding:34px 16px;text-align:center;color:var(--sub);cursor:pointer;background:#FAFBFE}
+.drop b{display:block;color:var(--navy);font-size:15px;margin-bottom:6px}
+.kv{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--line)}.kv>*{padding:12px 22px;border-bottom:1px solid #EEF0F5;font-size:14px}.kv dt{color:var(--sub);font-weight:600}.kv dd{margin:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.chips button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.code{background:#1B2540;color:#E6E9F5;border-radius:12px;padding:14px 16px;font:13px/1.6 Consolas,monospace;overflow-x:auto;white-space:pre;margin:0 22px 18px}
+.calc input{width:80px;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font:inherit;text-align:right}
+.nt summary{list-style:none;display:flex;gap:10px;align-items:center;padding:16px 22px;border-bottom:1px solid #EEF0F5;cursor:pointer;font-size:14px}
+.nt summary time{margin-left:auto;color:var(--sub);font-size:12.5px}.nt p{margin:0;padding:16px 22px;background:#FAFBFE;border-bottom:1px solid #EEF0F5;font-size:14px;line-height:1.7;color:#3A4256}
+.inp{height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:14px;background:#fff;outline:0}textarea.inp{height:auto;padding:12px}
+.form1 .tot,.card .tot{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-top:1px dashed var(--line);font-size:14px;color:var(--sub)}.card .tot b{font-size:20px;color:var(--navy)}
+.form1 .num{display:flex;align-items:center;gap:8px}.form1 .num input{width:180px!important;flex:none}
+.dgrid>div>.card+.card{margin-top:20px}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}
+@media(max-width:760px){.kv{grid-template-columns:110px 1fr}.kv>*{padding:11px 14px}.code{margin:0 14px 14px}}
+@media(max-width:980px){.dgrid{grid-template-columns:1fr;gap:20px}.grid4{grid-template-columns:repeat(2,1fr)}.two,.form{grid-template-columns:1fr}.sum{position:static}.prods{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+.side{transform:translateX(-100%)}.side.open{transform:none}.dim.open{display:block}
+.main{margin-left:0}.top{padding:0 14px}.top .burger{display:inline-flex}
+.wrap{padding:20px 14px 50px}.hello h2{font-size:21px}
+.stat5>*{padding:14px 8px;text-align:center}.stat5 span{font-size:12px}.stat5 b{font-size:20px}
+.modes,.thumbs{grid-template-columns:1fr}.btn{height:42px;padding:0 16px;font-size:14px}
+table{font-size:13px}th,td{padding:11px 10px}}
+.agr{margin:4px 0 10px 26px;font-size:12.5px;color:var(--sub)}.agr summary{cursor:pointer;color:var(--navy);font-weight:600}.agr ol{margin:8px 0 0 16px;line-height:1.6}.nx{font-size:13px;color:var(--navy);background:#FFF6DB;border-left:3px solid var(--gold);padding:8px 10px;border-radius:6px;margin:12px 0}
+</style>
+</head>
+<body>
+<aside class="side" id="side">
+  <a class="brand" href="#dash"><img src="logo.png" alt="VENTRIX"><div><b>VENTRIX</b><small>광고주 센터</small></div></a>
+  <nav id="nav">
+    <a href="#dash" data-r="dash">대시보드</a>
+    <div class="grp">서비스</div>
+    <div class="lbl">블로그 기자단</div>
+    <a class="sub" href="#blog-new" data-r="blog-new">캠페인 만들기</a>
+    <a class="sub" href="#blog" data-r="blog">캠페인 관리</a>
+    <div class="lbl">플레이스 리뷰 <span class="new">NEW</span></div>
+    <a class="sub" href="#place-new" data-r="place-new">캠페인 만들기</a>
+    <a class="sub" href="#bulk" data-r="bulk">대량 등록</a>
+    <a class="sub" href="#place" data-r="place">캠페인 관리</a>
+    <div class="grp">계정</div>
+    <a href="#point" data-r="point">포인트 충전</a>
+    <div class="lbl">벤트릭스 API</div>
+    <a class="sub" href="#api" data-r="api">블로그 기자단 API</a>
+    <a class="sub" href="#api-place" data-r="api-place">플레이스 리뷰 API</a>
+    <a href="#notice" data-r="notice">공지사항</a>
+    <a href="#my" data-r="my">마이 페이지</a>
+  </nav>
+  <div class="me"><div class="who"><span class="av" id="whoAv">벤</span><div><b id="whoName">벤트릭스</b><small>담당 김용찬 PM 010-6573-8901</small></div></div>
+   <div class="ml"><a href="#my">마이 페이지</a><a href="javascript:logout()">로그아웃</a><a href="#privacy">개인정보처리방침</a><a href="#rule">이용약관</a></div></div>
+</aside>
+<div class="dim" id="dim"></div>
+<div class="main">
+  <header class="top">
+    <button class="burger" id="burger" aria-label="메뉴">☰</button>
+    <h1 id="ttl">대시보드</h1>
+    <div class="pill"><span id="ptTop">0P</span><a href="#point">충전</a></div><a class="bell" href="#notice" aria-label="공지사항" title="공지사항"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l5 4V6L7 10H3z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><i></i></a>
+  </header>
+  <div class="wrap" id="view"></div>
+</div>
+<div class="ovl" id="why" style="display:none" onclick="if(event.target.id==='why')this.style.display='none'"><div class="mdl" style="width:min(460px,100%)"><div class="mh"><div><h3>캠페인 반려 사유</h3><p>반려된 캠페인은 포인트가 전액 복구돼요.</p></div><button class="x" onclick="document.getElementById('why').style.display='none'">✕</button></div>
+ <dl class="kv" style="padding:6px 22px 18px"><dt>캠페인 주문 번호</dt><dd id="whyNo">-</dd><dt>반려 사유</dt><dd id="whyR">-</dd><dt>복구 포인트</dt><dd id="whyP" style="color:var(--navy);font-weight:700">-</dd></dl>
+ <div style="padding:0 22px 22px"><button class="btn pri" style="width:100%" onclick="document.getElementById('why').style.display='none'">확인</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const S=JSON.parse(localStorage.getItem('vtx_adv')||'null')||{name:'벤트릭스',point:0,charged:0,used:0,blog:[],place:[]};
+const save=()=>localStorage.setItem('vtx_adv',JSON.stringify(S));
+const API='https://script.google.com/macros/s/AKfycbzkjKdFFxmKJN__Ac1O3OdDf9ShN6-s7bY83RNr34RlsFTt2xVy38Yd0n9H2eqFTyg0FA/exec';/* 배포 뒤 웹 앱 주소(/exec)를 넣으면 실제 서버에 저장돼요. 비어 있으면 이 브라우저에만 저장되는 견본으로 돌아가요. */
+const TOK=()=>localStorage.getItem('vtx_tok')||'';
+async function api(action,data){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action,token:TOK(),id:localStorage.getItem('vtx_uid')||''},data||{}))});const j=await r.json();if(!j.ok)throw new Error(j.error||'잠시 뒤 다시 시도해 주세요');return j}
+function applyState(st){if(!st)return;['id','name','mgr','tel','email','join','point','charged','used','blog','place','hist','charges'].forEach(k=>{if(st[k]!==undefined)S[k]=st[k]});save()}
+let busy=false;const guard=async f=>{if(busy)return;busy=true;try{await f()}catch(e){toast(e.message||String(e))}finally{busy=false}};
+const won=n=>Number(n||0).toLocaleString('ko-KR');
+const $=s=>document.querySelector(s);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
+const NOTICES=[['공지','벤트릭스 광고주 센터 오픈 안내','12.04','2026.12.04','블로그 기자단과 플레이스 리뷰 캠페인을 한 화면에서 만들고 관리할 수 있어요. 문의는 담당 PM에게 주세요.'],['안내','플레이스 리뷰 캠페인 건당 접수 시작','12.04','2026.12.04','영수증 인증 플레이스 리뷰를 건당 1,000원에 접수해요. 엑셀로 여러 캠페인을 한 번에 넣는 대량 등록도 열었어요.'],['안내','블로그 기자단 상품 6종 안내','12.04','2026.12.04','일반배포부터 슈프림배포까지 6종을 운영해요. 상품별 글자수와 이미지 수는 캠페인 만들기 화면에서 확인해 주세요.']];
+const BLOG=[
+ {k:'일반배포',d:'당일',c:700,i:7,g:'일반~준최5',p:1000},
+ {k:'베이직',d:'당일',c:500,i:5,g:'준최 2~5',p:1200},
+ {k:'스탠다드',d:'당일',c:700,i:7,g:'준최 2~5',p:1700},
+ {k:'프리미엄',d:'당일',c:1000,i:10,g:'준최 2~5',p:2200},
+ {k:'최블배포',d:'당일',c:1500,i:17,g:'최적 2~3',p:28000},
+ {k:'슈프림배포',d:'익일',c:2000,i:20,g:'준최 4~7',p:3000,n:1}];
+const TT={dash:'대시보드','blog-new':'블로그 캠페인 만들기',blog:'블로그 캠페인 관리','place-new':'플레이스 리뷰 캠페인 만들기',place:'플레이스 리뷰 캠페인 관리',point:'포인트 충전',notice:'공지사항',bulk:'플레이스 리뷰 대량 등록',api:'블로그 기자단 API','api-place':'플레이스 리뷰 API',my:'마이 페이지',privacy:'개인정보처리방침',rule:'이용약관',nd:'공지사항',login:'로그인',register:'회원가입'};
+const FOOT=`<div class="foot"><img src="logo.png" alt="VENTRIX"><p class="ty">감사합니다.</p><p>치열한 고민과 차별화된 전략으로, 귀사의 브랜드 가치를 결과로 증명하겠습니다.</p><span>문의하실 점이 있으시면 언제든 연락 부탁드립니다.</span><div class="ci">김용찬 PM 010-6573-8901 | kyc20kr@ventrix.kr<br>대전광역시 월평북로 85, 419-1 | 사업자등록번호 182-03-03289</div><div class="lk"><a href="#privacy">개인정보처리방침</a><a href="#rule">이용약관</a></div></div>`;
+
+function kpi(lb,v,u,s){return `<div class="card kpi"><span class="lb">${lb}</span><div class="v">${v}<small>${u}</small></div><div class="s">${s}</div></div>`}
+function cnt(arr,st){return arr.filter(c=>c.st===st).length}
+
+const V={
+dash(){
+ const pl=S.place.filter(c=>c.st==='진행 중');const left=pl.reduce((a,c)=>a+c.qty,0);
+ return `<div class="hello"><h2>${S.name}님, 안녕하세요</h2><p>오늘 처리할 일과 진행 상황을 한눈에 확인하세요.</p></div>
+ <div class="acts"><a class="btn" href="#place-new">＋ 플레이스 리뷰 캠페인 만들기</a><a class="btn pri" href="#blog-new">＋ 블로그 캠페인 만들기</a></div>
+ <div class="grid4">
+  ${kpi('보유 포인트',won(S.point),'P',`누적 충전 ${won(S.charged)}P · <a href="#point">충전</a>`)}
+  ${kpi('승인 처리 대기',0,'명','기다리는 콘텐츠가 없어요')}
+  ${kpi('진행 중 블로그 캠페인',cnt(S.blog,'진행 중'),'개',`승인 대기 ${cnt(S.blog,'승인 대기')} · 반려 ${cnt(S.blog,'반려')}`)}
+  ${kpi('플레이스 리뷰 진행',pl.length,'건',`남은 리뷰 ${left} · 오늘 게시 0`)}
+ </div>
+ <div class="dgrid"><div>
+ <div class="card sec"><div class="hd"><div><h3>처리할 일</h3><p>블로거가 제출한 콘텐츠를 승인하거나 반려해 주세요</p></div></div>
+  <div class="empty"><span class="ic">✓</span><b>모두 처리했어요</b><span>새로 제출된 콘텐츠가 생기면 여기에 보여요.</span></div></div>
+ <div class="card sec"><div class="hd"><h3>블로그 기자단 캠페인</h3><a class="more" href="#blog">전체 보기 ›</a></div>
+  <div class="stat5">${['승인 대기','승인','진행 중','반려','종료'].map(k=>`<a href="#blog"><span>${k}</span><b>${cnt(S.blog,k)}</b></a>`).join('')}</div></div>
+  <div class="card sec"><div class="hd"><h3>플레이스 리뷰 진행 중인 캠페인</h3><a class="more" href="#place">전체 보기 ›</a></div>
+   ${pl.length?`<div class="list">${pl.map(c=>`<a href="#place"><span class="tag">영수증</span>${c.name}<time>${c.qty}건</time></a>`).join('')}</div>`:
+   `<div class="empty"><span class="ic">＋</span><b>진행 중인 플레이스 리뷰가 없어요</b><span>영수증 인증 리뷰를 건당 캠페인할 수 있어요.</span><a class="btn pri" style="margin-top:16px" href="#place-new">캠페인 만들기</a></div>`}</div>
+ </div>
+ <div>
+   <div class="card sec"><div class="hd"><h3>공지사항</h3><a class="more" href="#notice">전체 보기 ›</a></div>
+    <div class="list">${NOTICES.map((n,i)=>`<a href="#notice-${i}"><span class="tag">${n[0]}</span>${n[1]}<time>${n[2]}</time></a>`).join('')}</div></div>
+   <div class="card sec"><div class="hd"><h3>포인트</h3><a class="more" href="#point">충전하기 ›</a></div>
+    <div class="ptbox"><div><span>보유</span><b>${won(S.point)}P</b></div><div><span>누적 충전</span><b>${won(S.charged)}P</b></div><div><span>누적 사용</span><b>${won(S.used)}P</b></div></div></div>
+ </div>
+ </div>
+ <div class="bnrs">${[['GOOGLE MAPS','구글 지도 상위 노출','외국인 손님이 찾는 검색어에서 1위로'],['MULTILINGUAL','다국어 홈페이지','영어, 일본어, 중국어 손님 맞춤 쪽'],['AI SEARCH','AI 답변 노출','챗GPT, 제미나이가 우리 매장을 추천하게']].map(b=>`<a href="javascript:toast('${b[1]} 상담은 담당 PM에게 말씀해 주세요')"><small>${b[0]}</small><b>${b[1]}</b><span>${b[2]}</span><i>상담 받기 ›</i></a>`).join('')}</div>${FOOT}`;
+},
+'place-new'(){
+ return `<div class="notice">접수하면 벤트릭스 검수 후 작업이 시작돼요. 반려되면 포인트는 전액 환불돼요.</div>
+ <div class="form"><div>
+  <div class="card fs"><h4>상품 선택</h4>
+   <div class="prods"><button class="prod on"><b>영수증 인증 플레이스 리뷰</b><ul><li>사진 0~2장 같은 단가</li></ul><div class="pr">1,000원</div></button></div>
+   <ul class="warn"><li>사진 수(없음·1장·2장)와 관계없이 단가는 같아요.</li><li>리뷰별로 사진을 정하지 않으면 보정 후 올린 장수 안에서 돌아가며 쓰여요.</li><li>노출 순위는 보장하지 않아요.</li></ul></div>
+  <div class="card fs"><h4>업체 정보</h4>
+   <div class="fld"><label>플레이스 링크 또는 번호 <i>*</i></label><div class="row"><input id="pLink" placeholder="https://naver.me/... 또는 플레이스 번호"><button class="btn" id="pLook">조회</button></div><p class="hint" id="pLookH" style="margin-top:6px">조회하면 업체명과 카테고리, 리뷰에 쓰인 키워드를 불러와요.</p></div>
+   <div class="fld"><label>업체명 <i>*</i></label><input id="pName"></div>
+   <div class="fld"><label>사업자등록번호 <i>*</i></label><input id="pBiz" placeholder="000-00-00000"><div class="err">올바르지 않은 사업자등록번호로 접수하면 환불 없이 중단될 수 있어요.</div></div>
+   <div class="fld"><label>대표자 <i>*</i></label><input id="pCeo"></div>
+   <div class="fld"><label>카테고리</label><input placeholder="예: 피부과, 한식"></div></div>
+  <div class="card fs"><h4>방문 정보·키워드</h4><p class="hint">업체 리뷰에 실제로 쓰인 것에서 골라요</p>
+   <div class="seg" id="kwMode"><button class="on">자동</button><button>직접 고르기</button></div><p class="hint" id="kwH" style="margin-top:8px">업체를 먼저 조회해 주세요. 자동은 업체 리뷰에서 많이 쓰인 순으로 골라요.</p>
+   <div id="kwBox" style="display:none">${[['음식/가격',['음식이 맛있어요','가성비가 좋아요','양이 많아요','재료가 신선해요','메뉴 구성이 알차요','특별한 메뉴가 있어요']],['분위기',['매장이 청결해요','인테리어가 멋져요','아늑해요','뷰가 좋아요','사진이 잘 나와요']],['서비스',['친절해요','주차하기 편해요','혼밥하기 좋아요','단체모임 하기 좋아요','아이와 가기 좋아요']],['방문 정보',['혼자','친구','연인','가족','동료','점심','저녁','예약 없이 이용','예약 후 이용','바로 입장']]].map(g=>`<div class="kwg"><small>${g[0]}</small><div class="chips">${g[1].map(k=>`<button>${k}</button>`).join('')}</div></div>`).join('')}<p class="hint" style="margin-top:8px"><span id="kwN">0</span>개 골랐어요. 고르지 않은 칸은 자동으로 채워요.</p></div></div>
+  <div class="card fs"><h4>리뷰 사진</h4>
+   <div class="fld"><label>리뷰당 사진</label><div class="seg" id="phN"><button class="on">사진 없음</button><button>1장</button><button>2장</button></div></div>
+   <div id="phBox" style="display:none">
+    <div class="seg" id="phSrc"><button class="on">드라이브 링크</button><button>직접 업로드</button></div>
+    <div id="phDrive" class="fld" style="margin-top:12px"><label>구글 드라이브 폴더 링크 <i>*</i></label><div class="row"><input placeholder="https://drive.google.com/drive/folders/..."><button class="btn" onclick="toast('폴더를 확인했어요')">확인</button></div><p class="hint" style="margin-top:8px">공유는 「링크가 있는 모든 사용자」로 해 주세요. 접수 뒤에는 사진을 바꾸지 마세요.</p></div>
+    <div id="phUp" class="drop" style="display:none;margin-top:12px" onclick="toast('사진은 담당 PM에게 보내 주셔도 돼요')">사진을 끌어다 놓거나 눌러서 고르세요<br><small>jpg, png, webp · 장당 10MB 이하</small></div>
+    <p class="hint" style="margin-top:10px">올린 사진이 리뷰에 돌아가며 쓰여요. 리뷰마다 정하려면 진행 방식을 원고 지정, 날짜 지정, 완전 맞춤으로 골라 주세요.</p>
+   </div></div>
+  <div class="card fs"><h4>진행 방식</h4>
+   <div class="modes" data-g="md">
+    <button class="mode on"><b>간편<em>많이 써요</em></b><span>시작일과 하루 건수만 정하면 끝나요</span></button>
+    <button class="mode"><b>원고 지정</b><span>날짜는 자동, 원고는 리뷰마다 써요</span></button>
+    <button class="mode"><b>날짜 지정</b><span>날짜는 리뷰마다, 내용은 참고사항으로</span></button>
+    <button class="mode"><b>완전 맞춤</b><span>날짜와 원고를 리뷰마다 모두 정해요</span></button></div>
+   <div class="pm"><div><small>일정</small><b id="qSch">-</b></div><div><small>요일·시간</small><b id="qDow">휴무 없음 · 모두</b></div><div><small>내용</small><b id="qCon">참고사항으로 자동</b></div><div><small>사진</small><b id="qPho">없음</b></div></div>
+   <div class="row" style="margin-top:10px;align-items:center"><p class="hint" id="qH" style="margin:0;flex:1">간편은 아래 칸만 채우면 돼요.</p><button class="btn" id="qSet" style="display:none">리뷰 계획표 설정하기 ›</button></div>
+   <div class="fld" style="margin-top:16px"><label>시작일</label><input type="date" id="pStart"></div>
+   <div class="fld"><label>하루 건수 / 총 건수</label><div class="num"><input type="number" id="pDay" value="3" min="1"> 건 / 일 &nbsp; <input type="number" id="pQty" value="30" min="1"> 건</div></div>
+   <div class="fld"><label>제외 요일</label><p class="hint">업체 휴무일을 그대로 제외해 주세요. 방문일(리뷰 날짜 하루 전)이 휴무일에 걸리지 않게 맞춰요.</p><div class="chips" id="pDow"><button class="on">없음</button>${['월','화','수','목','금','토','일'].map(d=>`<button>${d}</button>`).join('')}</div></div>
+   <div class="fld"><label>작업 시간대</label><div class="chips" id="pTime"><button class="on">모두</button><button>아침</button><button>점심</button><button>저녁</button><button>밤</button></div></div>
+   <div class="fld"><label>참고사항 <small style="color:var(--sub);font-weight:500">한 줄에 하나, 최대 10줄</small><span id="pMemoN" style="float:right;color:var(--sub);font-weight:500">0 / 10줄</span></label><textarea id="pMemo" placeholder="비우면 자동으로 써요"></textarea></div></div>
+ </div>
+ <div class="card sum"><h4>캠페인 오픈</h4>
+  <dl><dt>업체</dt><dd id="sName">-</dd><dt>기간</dt><dd id="sTerm">-</dd><dt>수량 × 단가</dt><dd id="sQty">-</dd><dt>보유 금액</dt><dd>${won(S.point)}원</dd></dl>
+  <div class="tot"><span>결제 금액</span><b id="sTot">0원</b></div><div class="lack" id="sLack"></div>
+  <label class="chk"><input type="checkbox" id="pAgree">안내 사항에 동의합니다 (필수)</label>
+  <p class="small">플레이스에는 작업일 하루 전 날짜로 표기돼요.<br>업체·사업자 정보 오류로 인한 삭제·누락은 책임지지 않아요.<br>반려·취소되면 게시되지 않은 수량만큼 자동 환불돼요.</p>
+  <button class="btn pri" id="pGo">등록하기</button><button class="btn" onclick="toast('임시 저장했어요')">임시 저장</button></div></div>
+ <div class="ovl" id="plan" style="display:none"><div class="mdl"><div class="mh"><div><h3>리뷰 계획표 <small id="plN"></small></h3><p id="plH">리뷰마다 날짜와 원고를 정해요. 비운 칸은 자동으로 채워요.</p></div><button class="x" id="plX">✕</button></div>
+  <div class="mt"><button class="btn" id="plFill">순서대로 채우기</button><button class="btn" id="plClr">모두 비우기</button><span class="sp"></span><button class="btn pri" id="plOk">완료</button></div>
+  <div class="mb" id="plBody"></div></div></div>`;
+},
+'blog-new'(){
+ return `<div class="notice">익일 구동 접수 마감은 오후 5시 30분이에요. 글자수는 공백 포함이에요.</div>
+ <div class="form"><div>
+  <div class="card fs"><h4>상품 선택</h4><div class="prods" id="bProds">${BLOG.map((b,i)=>`<button class="prod${i?'':' on'}" data-i="${i}"><b>${b.k}</b>${b.n?'<em>NEW</em>':''}<ul><li>실리뷰어 · ${b.d}</li><li>글자수 ${b.c} · 이미지 ${b.i}장</li><li>${b.g}</li></ul><div class="pr">${won(b.p)}원</div></button>`).join('')}</div>
+   <ul class="warn"><li>제목 검색 미노출만으로는 반려 사유가 아니에요.</li><li>모든 상품은 노출 보장 상품이 아니에요.</li><li>콘텐츠 승인 마감은 제출일로부터 10일이며, 그날 자동 승인돼요.</li></ul>
+   <details class="agr sw"><summary>최블배포 주의사항</summary><ul class="warn"><li>당일 구동 마감은 오후 2시예요.</li><li>주말과 공휴일 배포는 일정에 맞춰 발행되도록 애쓰지만 100% 정확하지 않을 수 있어요.</li><li>맛집과 일반 키워드는 제외예요. 꼭 먼저 담당 PM에게 문의해 주세요.</li></ul></details>
+   <details class="agr sw"><summary>슈프림배포 주의사항</summary><ul class="warn"><li>사진과 업체 정보가 어긋나지 않게 해 주세요.</li><li>통이미지, 이미지 묶음 모두 돼요.</li><li>키워드 상위 노출 보장형이 아니에요.</li></ul></details></div>
+  <div class="card fs"><h4>업체 정보</h4>
+   <div class="fld"><label>플레이스 링크 <small style="color:var(--sub);font-weight:500">모바일, 제품 조회는 지원하지 않아요</small></label><div class="row"><input placeholder="https://m.place.naver.com/..."><button class="btn" onclick="toast('링크를 확인했어요')">조회</button></div></div>
+   <div class="fld"><label>업체명 <i>*</i></label><input id="bName"></div>
+   <div class="fld"><label>업체 주소</label><input></div>
+   <div class="fld"><label>연락처</label><input></div>
+   <div class="fld"><label>업체 링크 (선택)</label><input></div></div>
+  <div class="card fs"><h4>모집 이미지</h4><p class="hint">썸네일 1장과 상세 사진 최대 2장. 포스팅에 쓰는 사진이 아니라 블로거를 모집할 때 보여 주는 사진이에요.</p>
+   <div class="thumbs"><div class="drop">썸네일 *</div><div class="drop">상세 1</div><div class="drop">상세 2</div></div></div>
+  <div class="card fs"><h4>포스팅 설정</h4>
+   <div class="fld"><label>포스팅 유형 <i>*</i></label><div class="seg" data-g="pt"><button class="on">후기성</button><button>정보성</button></div></div>
+   <div class="fld"><label>제목 유형 <i>*</i></label><div class="seg" data-g="tt"><button class="on">업체명</button><button>업체명+키워드</button><button>키워드</button></div></div>
+   <div class="fld"><label>캠페인명 <i>*</i></label><input id="bCamp"></div>
+   <div class="fld"><label>메인 키워드 <i>*</i><span id="bKwN" style="float:right;color:var(--sub);font-weight:500">0/5</span></label><input id="bKw" placeholder="예: 강남맛집,압구정맛집"><p class="hint" style="margin-top:6px">쉼표(,)로 여러 개를 한 번에 넣을 수 있어요.</p></div>
+   <div class="fld"><label>해시태그 <i>*</i><span id="bTagN" style="float:right;color:var(--sub);font-weight:500">0/5</span></label><input id="bTag" placeholder="예: 맛집,고기"><p class="hint" style="margin-top:6px">쉼표(,)나 #으로 여러 개를 넣을 수 있어요. #은 저절로 붙어요.</p></div>
+   <div class="fld"><label>업체 정보 <i>*</i></label><textarea id="bInfo" maxlength="2000"></textarea><div class="cnt"><span id="bCnt">0</span> / 2000</div></div></div>
+  <div class="card fs"><h4>배포 이미지 <i style="color:var(--gold);font-style:normal">*</i></h4><div class="seg" id="bImSrc"><button class="on">드라이브 링크</button><button>직접 업로드</button></div>
+   <div id="bImDrive" class="fld" style="margin-top:12px"><div class="row"><input placeholder="구글 드라이브 폴더 링크"><button class="btn" onclick="toast('폴더를 확인했어요')">확인</button></div></div>
+   <div id="bImUp" style="display:none;margin-top:12px"><div class="drop" onclick="toast('사진은 담당 PM에게 보내 주셔도 돼요')">사진을 끌어다 놓거나 눌러서 고르세요<br><small>한 번에 100MB, 사진 한 장 10MB까지</small></div>
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="toast('양식 폴더는 담당 PM이 보내 드려요')">양식 폴더 받기</button><button class="btn" onclick="toast('폴더는 담당 PM에게 보내 주셔도 돼요')">양식 폴더 올리기</button></div>
+    <p class="hint" style="margin-top:8px">폴더째 올리면 폴더 구조가 그대로 유지돼요. 폴더 1번부터 차례로 사진을 넣으면 포스팅마다 다른 사진이 나가요.</p>
+    <div class="upst"><div><small>총 용량</small><b>0MB</b></div><div><small>업로드 예상</small><b>~0분</b></div><div><small>총 이미지</small><b>0</b></div><div><small>적정 이미지 수량</small><b id="bNeed">- ~ -장</b></div></div>
+    <div class="must"><b>반드시 읽어 주세요</b><ul><li>최대 업로드 용량은 100MB예요.</li><li>사진 한 장은 10MB까지 올릴 수 있어요.</li><li>넘으면 용량을 줄여서 올려 주세요.</li></ul></div>
+    <details class="agr sw" style="margin-left:0"><summary>중복 방지 포스팅 유의사항</summary><div class="dup"><b>중복 방지 포스팅이란?</b><p>사진과 영상이 겹치지 않게 미리 나눠서 리뷰 글을 배포하는 기능이에요. 블라인드 처리와 누락을 막는 데 도움이 돼요.</p><b>사용 방법</b><p>양식 폴더를 받아서 폴더마다 사진과 영상을 넣고, 상위 폴더째 올려요.</p><b>주의사항</b><ol><li>모든 폴더에 사진이나 영상이 꼭 들어 있어야 해요.</li><li>상품의 사진, 영상 수와 폴더 안 수량이 정확히 같아야 해요.</li><li>설정 실수로 겹친 사진과 영상은 책임지지 않아요.</li></ol><p>예를 들어 스탠다드 20건이면 1~20번 폴더마다 사진 7장과 영상 1개를 넣어요. 문제가 생기면 담당 PM에게 말씀해 주세요.</p></div></details></div>
+   <ul class="warn"><li>올린 사진은 AI가 포스팅 수만큼 나눠요. 직접 업로드는 폴더 구조가 그대로예요.</li><li>인물 모자이크는 안 돼요. 폴더 분류 접수는 베이직부터예요(일반배포는 통 이미지만).</li></ul></div>
+  <div class="card fs"><h4>진행 방식</h4><div class="modes" data-g="bm">
+   <button class="mode on"><b>간편<em>많이 써요</em></b><span>원고 자동 작성, 사진만 올리면 끝</span></button>
+   <button class="mode"><b>원고 지정</b><span>넣은 원고 그대로 게시, 베이직부터</span></button></div>
+   <div class="pm"><div><small>원고</small><b id="pmS">간편</b></div><div><small>사진</small><b id="pmP">포스팅별 매칭</b></div><div><small>일정</small><b id="pmD">아직 안 정했어요</b></div><div class="ok"><small>설정</small><b>아래에서 바로 정해요</b></div></div>
+   <p class="hint" style="margin-top:8px">원고 수는 모집 인원과 같아요. 원고 N번과 폴더 N번은 번호순으로만 짝지어져요.</p>
+   <div class="fld" style="margin-top:16px"><label>사진 넣는 방식</label><div class="chips" id="bPh"><button class="on">포스팅별 매칭 (추천)</button><button>통으로 올리기</button><button>드라이브 링크</button></div><p class="hint" id="bPhH" style="margin-top:6px">원고마다 사진을 직접 지정해요.</p></div>
+   <div class="fld"><label>모집 기간 <i>*</i></label><div class="row"><input type="date" id="bS"><input type="date" id="bE"></div></div>
+   <div class="fld"><label>모집 인원 <i>*</i></label><div class="num">총 <input type="number" id="bQty" value="10" min="1"> 건 &nbsp; 하루 <input type="number" id="bDay" value="1" min="1"> 건씩</div>
+    <p class="hint" style="margin-top:6px">하루 오픈 건수가 모자라면 마지막 날 남은 수량이 모두 열려요. 인원을 잘못 넣어 생긴 문제는 책임지지 않아요. 금칙어가 있으면 접수되지 않아요.</p></div></div>
+ </div>
+ <div class="card sum"><h4>캠페인 오픈</h4>
+  <dl><dt>상품</dt><dd id="sProd">일반배포</dd><dt>업체</dt><dd id="sName">-</dd><dt>기간</dt><dd id="sTerm">-</dd><dt>수량 × 단가</dt><dd id="sQty">-</dd><dt>보유 금액</dt><dd>${won(S.point)}원</dd></dl>
+  <div class="tot"><span>결제 금액</span><b id="sTot">0원</b></div><div class="lack" id="sLack"></div>
+  <label class="chk"><input type="checkbox" id="bA1">필수 동의 사항에 동의합니다 (필수)</label><details class="agr"><summary>동의 내용 보기</summary><ol><li>블로거가 가이드를 보고 쓰기 때문에 내용과 사진이 겹칠 수 있어요.</li><li>게시된 포스팅은 내용, 사진을 고치거나 지울 수 없어요.</li><li>블로그 탭 노출은 보장되지 않아요.</li><li>포스팅을 올려도 플레이스 블로그 리뷰 등록은 보장되지 않아요.</li><li>법적 문제가 생길 수 있는 사진이나 내용으로 생긴 책임은 의뢰하신 쪽에 있어요.</li><li>정치, 종교, 병원, 부업, 사기, 도박, 유흥, 여론 조작, 불법, 레플리카처럼 문제 소지가 있는 글은 배포할 수 없어요.</li><li>단순 배포 상품이라 상위 노출은 보장되지 않아요.</li><li>배포된 포스팅은 고칠 수 없어요.</li><li>블로거 실수로 내용이 틀린 경우에는 고칠 수 있어요.</li><li>모든 배포는 90일 동안 유지를 보장해요.</li><li>승인을 마친 캠페인은 A/S와 환불이 되지 않아요(노출 누락, 지도 누락, 키워드 누락 포함).</li><li>공정위 문구를 빼서 생긴 문제의 책임은 광고주에게 있어요. 벤트릭스는 통신판매중개자로 통신판매의 당사자가 아니라서 그 정보에는 책임지지 않아요.</li></ol></details>
+  <label class="chk"><input type="checkbox" id="bA2">공정위 문구 포함에 동의합니다 (필수)</label>
+  <label class="chk"><input type="checkbox">지도 첨부 (선택)</label>
+  <label class="chk"><input type="checkbox">연락처 첨부 (선택)</label>
+  <p class="nx" id="bNext"></p><button class="btn pri" id="bGo">등록하기</button></div></div>`;
+},
+blog(){return manage('blog')},
+place(){return manage('place')},
+bulk(){
+ return `<div class="notice">엑셀 한 장으로 여러 캠페인을 한 번에 접수해요. 한 줄이 캠페인 1건, 최대 100건까지 돼요. 하루 N건씩과 참고사항까지 한 줄에 써요.</div>
+ <div class="steps" id="stp"><span class="on">① 넣기</span><span>② 검사</span><span>③ 접수</span></div>
+ <div class="alert">⚠ 사업자등록번호가 올바르지 않으면 환불 없이 중단될 수 있어요. 꼭 확인해 주세요.</div>
+ <div class="card sec" style="margin-top:0"><div class="tabs" id="bkT"><button class="on">엑셀 파일로</button><button>시트에서 바로 붙여넣기</button></div>
+  <div style="padding:20px 22px" id="bkBody"></div></div>
+ <div class="two">
+  <div class="card sec"><div class="hd"><div><h3>꼭 채울 칸</h3><p>양식의 주황 칸</p></div></div><dl class="kv"><dt>플레이스 링크</dt><dd>네이버 플레이스 주소나 번호</dd><dt>사업자번호</dt><dd>123-45-67890 형식</dd><dt>대표자</dt><dd>이름</dd><dt>총 수량</dt><dd>1~3,000건</dd></dl></div>
+  <div class="card sec"><div class="hd"><div><h3>선택 칸</h3><p>비우면 기본값</p></div></div><dl class="kv"><dt>방식</dt><dd>간편, 원고 지정, 날짜 지정, 완전 맞춤 (비우면 간편)</dd><dt>시작일</dt><dd>비우면 내일</dd><dt>하루 수</dt><dd>비우면 1건</dd><dt>참고사항</dt><dd>줄마다 한 줄, 최대 10줄</dd></dl></div>
+ </div>
+ <div class="card sec"><div class="hd"><div><h3>리뷰 계획표와 사진</h3><p>원고 지정, 날짜 지정, 완전 맞춤은 검사 뒤 캠페인마다 계획표를 채워요</p></div></div>
+  <ul style="margin:0;padding:16px 22px 18px 40px;color:var(--sub);font-size:13.5px;line-height:1.8"><li>검사 결과에서 리뷰 0 버튼을 누르면 그 캠페인의 리뷰별 날짜와 원고 칸이 열려요.</li><li>사진은 리뷰마다 짝지어 올릴 수 있어요. 짝짓지 않으면 올린 사진 안에서 돌아가며 쓰여요.</li></ul></div>${FOOT}`;
+},
+point(){
+ const rows=[...BLOG.map(b=>['블로그 · '+b.k,b.p]),['플레이스 · 플레이스 리뷰',1000]];
+ return `<div class="notice">충전 요청을 남기시면 담당자가 입금 계좌와 세금계산서를 안내해 드려요. 입금이 확인되면 포인트가 들어가요.</div>
+ <div class="dgrid"><div>
+  <div class="card sec" style="margin-top:0"><div class="hd"><div><h3>충전 요청</h3><p>최소 50,000P, 부가세 10%를 더한 금액을 입금해 주세요</p></div></div>
+   <div style="padding:20px 22px" class="form1">
+    <div class="fld"><label>입금자명 *</label><input id="cName" placeholder="입금자명이 다르면 확인이 늦어져요"></div>
+    <div class="fld" style="margin-top:14px"><label>충전할 포인트 *</label><div class="num"><input type="number" id="cPt" value="100000" step="10000" min="50000"> P</div>
+     <div class="chips" id="cChip">${[50000,100000,300000,500000,1000000].map(a=>`<button data-a="${a}">${a>=10000?a/10000+'만':a}</button>`).join('')}</div></div>
+    <div class="tot" style="margin-top:18px"><span>입금할 금액 (부가세 포함)</span><b id="cWon">110,000원</b></div>
+    <button class="btn pri" style="margin-top:16px;width:100%" id="cGo">충전 요청하기</button>
+    <dl class="kv" style="margin:18px -22px 0"><dt>입금 계좌</dt><dd>충전 요청 뒤 담당 PM이 안내해 드려요</dd></dl>
+    <ul class="hint" style="margin:14px 0 0;padding-left:18px;color:var(--sub);font-size:13px;line-height:1.7"><li>입금이 확인되면 충전되고 카카오톡으로 알려 드려요.</li><li>세금계산서 발행 정보는 담당 PM에게 보내 주세요.</li></ul></div></div>
+  <div class="card sec"><div class="hd"><div><h3>포인트 계산기</h3><p>캠페인할 건수를 넣으면 필요한 포인트와 입금액을 알려 드려요</p></div><a class="more" id="kR">초기화</a></div>
+   <div class="tbl"><table class="calc" style="min-width:0"><thead><tr><th>상품</th><th>단가</th><th>건수</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${won(r[1])}P</td><td><input type="number" min="0" data-p="${r[1]}"></td></tr>`).join('')}</tbody></table></div>
+   <div style="padding:16px 22px"><div class="tot"><span>필요한 포인트</span><b id="kP">0P</b></div><div class="tot"><span>입금할 금액 (부가세 포함)</span><b id="kW">0원</b></div>
+   <button class="btn" style="margin-top:12px;width:100%" id="kGo">이 금액으로 충전하기</button></div></div>
+ </div><div>
+  <div class="card sec" style="margin-top:0"><div class="hd"><h3>보유 포인트</h3></div><div class="ptbox"><div><span>보유</span><b>${won(S.point)}P</b></div><div><span>누적 충전</span><b>${won(S.charged)}P</b></div><div><span>누적 사용</span><b>${won(S.used)}P</b></div></div></div>
+  ${(S.charges||[]).filter(c=>c.st==='대기').length?`<div class="card sec"><div class="hd"><div><h3>입금 확인 중</h3><p>입금이 확인되면 포인트가 들어오고 알려 드려요</p></div></div><div class="tbl"><table style="min-width:0"><thead><tr><th>요청 시각</th><th>입금자명</th><th>포인트</th><th>입금액</th><th>상태</th></tr></thead><tbody>${S.charges.filter(c=>c.st==='대기').map(c=>`<tr><td>${c.t.slice(0,16)}</td><td>${c.name}</td><td>${won(c.pt)}P</td><td>${won(c.won)}원</td><td><span class="st">${c.st}</span></td></tr>`).join('')}</tbody></table></div></div>`:''}
+  <div class="card sec"><div class="hd"><h3>포인트 내역</h3></div><div class="tabs">${['전체','충전','차감','복구'].map((k,i)=>`<button class="${i?'':'on'}">${k} ${k==='전체'?(S.hist||[]).length:(S.hist||[]).filter(h=>h.kind===k).length}</button>`).join('')}</div>
+   ${(S.hist||[]).length?`<div class="tbl"><table style="min-width:0"><thead><tr><th>일시</th><th>구분</th><th>금액</th><th>잔액</th><th>내용</th></tr></thead><tbody>${S.hist.map(h=>`<tr><td>${h.t.slice(0,16)}</td><td><span class="st">${h.kind}</span></td><td style="color:${h.amt<0?'var(--red)':'var(--up)'};font-weight:700">${h.amt>0?'+':''}${won(h.amt)}P</td><td>${won(h.bal)}P</td><td>${h.memo||''}</td></tr>`).join('')}</tbody></table></div>`:
+   `<div class="empty"><span class="ic">P</span><b>아직 포인트 내역이 없어요</b><span>충전, 차감, 복구 내역이 여기에 쌓여요.</span></div>`}</div>
+ </div></div>${FOOT}`;
+},
+api(){return apiPage('blog')},
+'api-place'(){return apiPage('place')},
+notice(){return `<div class="notice">서비스 변경, 점검, 정책 안내를 알려 드려요.</div><div class="card sec nt" style="margin-top:0">${NOTICES.map((n,i)=>`<details ${i?'':'open'}><summary><span class="tag">${n[0]}</span>${n[1]}<time>${n[3]}</time></summary><p>${n[4]}</p><a class="more" href="#notice-${i}" style="font-size:13px">자세히 보기 ›</a></details>`).join('')}</div>${FOOT}`},
+nd(){const i=+window._ni,n=NOTICES[i]||NOTICES[0],pv=NOTICES[i-1],nx=NOTICES[i+1];
+ return `<a class="back" href="#notice">← 공지사항</a><div class="card sec ndc" style="margin-top:12px"><div class="ndh"><span class="tag">${n[0]}</span><h2>${n[1]}</h2><time>${n[3]}</time></div><div class="ndb"><p>안녕하세요, 벤트릭스입니다.</p><p>${n[4]}</p><p>궁금한 점은 담당 김용찬 PM(010-6573-8901)에게 언제든 말씀해 주세요. 감사합니다.</p></div>
+ <div class="ndn">${pv?`<a href="#notice-${i-1}"><small>이전 글</small>${pv[1]}</a>`:'<span></span>'}${nx?`<a href="#notice-${i+1}" style="text-align:right"><small>다음 글</small>${nx[1]}</a>`:'<span></span>'}</div></div>${FOOT}`},
+privacy(){
+ const L=[['1. 수집하는 개인정보','<ul><li>필수: 대행사명, 담당자 이름, 휴대전화 번호, 이메일, 사업자등록번호, 대표자명</li><li>자동 수집: 접속 기록, 이용 기록, 쿠키</li><li>캠페인 접수 때: 업체명, 업체 주소, 플레이스 링크(공개된 업체 정보)</li></ul>'],
+  ['2. 이용 목적','<ul><li>계정 확인과 캠페인 접수, 검수, 진행 결과 안내</li><li>포인트 충전 확인, 환불, 세금계산서 발행</li><li>공지, 장애, 정책 변경 안내와 문의 응대</li></ul>'],
+  ['3. 보관 기간','<p>계정을 없애면 바로 지웁니다. 다만 법에서 정한 기간은 따로 보관합니다.</p><ul><li>계약과 대금 결제 기록 5년, 소비자 불만과 분쟁 처리 기록 3년(전자상거래법)</li><li>접속 기록 3개월(통신비밀보호법)</li></ul>'],
+  ['4. 제3자 제공','<p>동의 없이 밖으로 넘기지 않습니다. 법령에 따른 요청이 있을 때만 예외입니다.</p>'],
+  ['5. 처리 위탁','<p>캠페인 진행을 위해 업무를 맡기는 경우, 맡기는 업체와 업무 내용을 이 쪽에 미리 알립니다.</p>'],
+  ['6. 이용자의 권리','<p>언제든 내 정보를 열람, 정정, 삭제, 처리 정지하도록 요청할 수 있습니다. 담당 PM에게 말씀하시면 10일 안에 처리합니다.</p>'],
+  ['7. 안전 조치','<p>비밀번호 암호화, 접근 권한 제한, 접속 기록 보관으로 개인정보를 지킵니다.</p>'],
+  ['8. 개인정보 보호책임자','<p>김용찬 PM, 010-6573-8901, kyc20kr@ventrix.kr</p>'],
+  ['9. 시행일','<p>2026년 12월 4일부터 적용합니다.</p>']];
+ return `<div class="notice">벤트릭스는 광고주의 개인정보를 캠페인 진행에 필요한 만큼만 받고 안전하게 지킵니다.</div>
+ <div class="card sec" style="margin-top:0"><div class="hd"><h3>개인정보처리방침</h3></div><div class="legal">${L.map(x=>`<h4>${x[0]}</h4>${x[1]}`).join('')}</div></div>${FOOT}`;
+},
+rule(){
+ const L=[['제1조 (목적)','<p>이 약관은 벤트릭스(이하 회사)가 제공하는 광고주 페이지와 캠페인 서비스를 쓸 때 회사와 광고주의 권리, 의무, 책임을 정합니다.</p>'],
+  ['제2조 (용어)','<ul><li>광고주: 이 약관에 동의하고 캠페인을 맡기는 대행사나 업체</li><li>캠페인: 블로그 기자단, 플레이스 리뷰처럼 광고주가 접수하는 작업 단위</li><li>포인트: 캠페인 대금으로 쓰는 선불 금액(1P = 1원)</li></ul>'],
+  ['제3조 (약관의 게시와 변경)','<p>회사는 약관을 이 쪽에 늘 게시합니다. 바꿀 때는 적용 7일 전부터, 광고주에게 불리하면 30일 전부터 공지합니다. 공지 뒤에도 계속 쓰시면 바뀐 약관에 동의한 것으로 봅니다.</p>'],
+  ['제4조 (계정)','<p>계정은 담당 PM이 만들어 드립니다. 아이디와 비밀번호 관리 책임은 광고주에게 있고, 남이 쓴 것을 알게 되면 바로 알려 주셔야 합니다.</p>'],
+  ['제5조 (포인트 충전과 환불)','<ul><li>포인트는 입금 확인 뒤 충전되며 부가세 10%가 따로 붙습니다.</li><li>쓰지 않은 포인트는 요청하시면 돌려 드립니다.</li><li>캠페인이 반려되거나 취소되면 게시되지 않은 수량만큼 포인트를 바로 돌려 드립니다.</li></ul>'],
+  ['제6조 (캠페인 접수와 검수)','<p>회사는 접수된 캠페인을 검수한 뒤 진행합니다. 업체, 사업자 정보가 틀렸거나 법령과 플랫폼 정책에 어긋나면 반려할 수 있습니다. 올바르지 않은 사업자등록번호로 접수하면 환불 없이 중단될 수 있습니다.</p>'],
+  ['제7조 (광고주의 의무)','<ul><li>사실과 다른 정보, 남의 권리를 해치는 자료를 넣지 않습니다.</li><li>공정거래위원회 추천, 보증 심사지침에 맞게 광고임을 밝히는 데 협조합니다.</li></ul>'],
+  ['제8조 (책임의 한계)','<p>회사는 검색 노출 순위나 결과를 보장하지 않습니다. 플랫폼 정책 변경, 업체 정보 오류처럼 회사 잘못이 아닌 이유로 생긴 삭제, 누락은 책임지지 않습니다.</p>'],
+  ['제9조 (분쟁 해결)','<p>분쟁은 먼저 협의로 풉니다. 소송이 필요하면 회사 소재지 관할 법원에서 다룹니다.</p>'],
+  ['부칙','<p>이 약관은 2026년 12월 4일부터 적용합니다.</p>']];
+ return `<div class="notice">벤트릭스 광고주 페이지를 쓰기 전에 꼭 읽어 주세요.</div>
+ <div class="card sec" style="margin-top:0"><div class="hd"><h3>이용약관</h3></div><div class="legal">${L.map(x=>`<h4>${x[0]}</h4>${x[1]}`).join('')}</div></div>${FOOT}`;
+},
+login(){
+ const saved=localStorage.getItem('vtx_savedid')||'';
+ return `<div class="auth"><div class="ab"><div class="abi"><img src="logo.png" alt="VENTRIX"><h2>벤트릭스<br> 광고주 센터</h2><p>블로그 기자단과 플레이스 리뷰 캠페인을 한 화면에서 접수하고, 진행 상황을 바로 확인하세요.</p><ul><li>캠페인 접수부터 결과 확인까지 한 곳에서</li><li>포인트 충전과 내역을 투명하게</li><li>대행사 시스템 연동 API 제공</li></ul></div></div>
+ <div class="af"><form class="ac" onsubmit="return false"><h3>광고주 로그인</h3><p class="hint">발급받은 아이디로 로그인해 주세요.</p>
+  <div class="fld"><label>아이디</label><input class="inp" id="lId" value="${saved}" autocomplete="username" placeholder="아이디"></div>
+  <div class="fld"><label>비밀번호</label><input class="inp" id="lPw" type="password" autocomplete="current-password" placeholder="비밀번호"></div>
+  <label class="chk" style="margin-top:4px"><input type="checkbox" id="lSave" ${saved?'checked':''}>아이디 저장</label>
+  <button class="btn pri" id="lGo" style="width:100%;margin-top:16px">로그인</button>
+  <div class="al"><a href="#register">회원가입</a><a href="javascript:toast('담당 김용찬 PM(010-6573-8901)에게 사업자등록증을 보내 주시면 인증해 드려요')">사업자 인증하기</a></div>
+  <p class="ah">아이디나 비밀번호를 잊으셨으면 담당 PM에게 말씀해 주세요.</p></form></div></div>`;
+},
+register(){
+ return `<div class="auth"><div class="ab"><div class="abi"><img src="logo.png" alt="VENTRIX"><h2>광고주<br> 회원가입</h2><p>가입 신청을 주시면 담당 PM이 확인한 뒤 계정을 열어 드려요.</p><ul><li>사업자 인증 뒤 바로 캠페인 접수</li><li>첫 충전부터 담당 PM이 함께</li><li>세금계산서 발행 지원</li></ul></div></div>
+ <div class="af"><form class="ac wide" onsubmit="return false"><h3>회원가입</h3><p class="hint">모든 칸은 필수예요.</p>
+  <div class="two" style="margin-top:0;gap:10px"><div class="fld"><label>상호명 <i>*</i></label><input class="inp" id="rCo"></div><div class="fld"><label>담당자명 <i>*</i></label><input class="inp" id="rMgr"></div></div>
+  <div class="fld"><label>담당자 연락처 <i>*</i></label><input class="inp" id="rTel" placeholder="010-0000-0000" inputmode="tel"></div>
+  <div class="fld"><label>아이디 <i>*</i></label><div class="row"><input class="inp" id="rId" placeholder="영문, 숫자 4~20자" autocomplete="off"><button class="btn" id="rDup">중복확인</button></div></div>
+  <div class="two" style="margin-top:0;gap:10px"><div class="fld"><label>비밀번호 <i>*</i></label><input class="inp" id="rPw" type="password" autocomplete="new-password"></div><div class="fld"><label>비밀번호 확인 <i>*</i></label><input class="inp" id="rPw2" type="password" autocomplete="new-password"></div></div>
+  <div class="pwc"><span>8~20자</span><span>영문</span><span>숫자</span><span>특수문자 (@$!%*?&amp;)</span></div>
+  <div class="fld" style="margin-top:12px"><label>이메일 <i>*</i></label><input class="inp" id="rEm" type="email" placeholder="세금계산서와 공지를 받을 메일"></div>
+  <div class="agrs"><label class="chk all"><input type="checkbox" id="rAll">전체 동의</label>
+   <label class="chk"><input type="checkbox" class="rq" id="rA1">개인정보 수집 및 이용에 동의 (필수)<a href="#privacy" target="_blank">보기</a></label>
+   <label class="chk"><input type="checkbox" class="rq" id="rA2">이용약관 전체 동의 (필수)<a href="#rule" target="_blank">보기</a></label>
+   <label class="chk"><input type="checkbox" id="rA3">새 상품, 이벤트 알림 문자와 메일 수신 (선택)</label></div>
+  <button class="btn pri" id="rGo" style="width:100%;margin-top:16px">가입하기</button>
+  <div class="al"><span>이미 계정이 있으신가요?</span><a href="#login">로그인</a></div></form></div></div>`;
+},
+my(){
+ return `<div class="notice">계정 정보와 연락처를 관리해요. 연락처로 충전과 캠페인 알림이 가요.</div>
+ <div class="card sec" style="margin-top:0"><div style="display:flex;gap:16px;align-items:center;padding:22px"><div class="avatar">${S.name[0]}</div><div><b style="font-size:18px">${S.name}</b><div style="color:var(--sub);font-size:13px;margin-top:4px">광고주 계정</div></div></div>
+  <dl class="kv"><dt>아이디</dt><dd>${S.id||'ventrix'}</dd><dt>가입일</dt><dd>${S.join||'2026-11-17'}</dd><dt>대행사명</dt><dd>${S.name}</dd><dt>담당자</dt><dd>${S.mgr||'-'}</dd><dt>담당 PM</dt><dd>김용찬 010-6573-8901</dd><dt>보유 포인트</dt><dd>${won(S.point)}P · <a href="#point" style="text-decoration:underline">충전</a></dd></dl>
+  <p style="padding:14px 22px;margin:0;color:var(--sub);font-size:13px">아이디, 담당자, 대행사명을 바꾸려면 담당 PM에게 말씀해 주세요.</p></div>
+ <div class="two">
+  <div class="card sec"><div class="hd"><div><h3>연락처</h3><p>충전 완료와 캠페인 알림을 카카오톡으로 받아요</p></div></div><div style="padding:18px 22px;display:flex;gap:8px"><input class="inp" id="myTel" placeholder="담당자 연락처" value="${S.tel||''}" style="flex:1"><button class="btn" onclick="API?guard(async()=>{const r=await api('profile',{tel:document.getElementById('myTel').value.trim()});applyState(r.state);toast('연락처를 저장했어요')}):toast('연락처를 저장했어요')">변경</button></div></div>
+  <div class="card sec"><div class="hd"><div><h3>이메일</h3><p>세금계산서와 공지 메일을 받아요</p></div></div><div style="padding:18px 22px;display:flex;gap:8px"><input class="inp" id="myEm" placeholder="이메일" value="${S.email||''}" style="flex:1"><button class="btn" onclick="API?guard(async()=>{const r=await api('profile',{em:document.getElementById('myEm').value.trim()});applyState(r.state);toast('이메일을 저장했어요')}):toast('이메일을 저장했어요')">변경</button></div></div>
+ </div>
+ <div class="card sec"><div class="hd"><div><h3>비밀번호 변경</h3><p>8~20자, 영문과 숫자, 특수문자를 섞어 주세요</p></div></div>
+  <div style="padding:18px 22px;display:grid;gap:10px;max-width:420px"><input class="inp" type="password" placeholder="현재 비밀번호" autocomplete="off"><input class="inp" type="password" placeholder="새 비밀번호" autocomplete="off"><input class="inp" type="password" placeholder="새 비밀번호 확인" autocomplete="off"><div class="pwc"><span>8~20자</span><span>영문</span><span>숫자</span><span>특수문자 (@$!%*?&amp;)</span></div><button class="btn pri" onclick="toast('비밀번호 변경은 담당 PM에게 요청해 주세요')">비밀번호 변경</button></div></div>${FOOT}`;
+}
+};
+function table(t,arr,add){
+ return `<div class="card sec" style="margin-top:0"><div class="hd"><h3>${t}</h3><a class="more" href="${add}">＋ 캠페인 만들기</a></div>
+ ${arr.length?`<table><thead><tr><th>캠페인</th><th>상품</th><th>수량</th><th>금액</th><th>상태</th></tr></thead><tbody>${arr.map(c=>`<tr><td>${c.name}</td><td>${c.prod}</td><td>${c.qty}건</td><td>${won(c.qty*c.price)}원</td><td><span class="st">${c.st}</span></td></tr>`).join('')}</tbody></table>`:
+ `<div class="empty"><span class="ic">＋</span><b>아직 캠페인이 없어요</b><span>첫 캠페인을 만들어 보세요.</span><a class="btn pri" style="margin-top:16px" href="${add}">캠페인 만들기</a></div>`}</div>`;
+}
+function acts(kind,x,i){const st=x.st.replace(/ /g,''),b=(l,a,c='')=>`<button class="mini ${c}" data-a="${a}" data-i="${i}" data-k="${kind}">${l}</button>`;
+ if(st==='반려')return b('반려 사유','why');if(st==='취소'||st==='종료')return '<span class="muted">-</span>';
+ if(kind==='blog')return (st==='승인대기'||st==='대기'?b('취소','cancel','danger'):'')+(st==='진행중'?b('상세','detail'):'')||'<span class="muted">-</span>';
+ if(st==='대기'||st==='검수중')return b('수정','edit')+b('취소','cancel','danger');if(st==='승인')return b('취소','cancel','danger');
+ if(st==='진행중')return b('일시 중지','pause')+b('취소','cancel','danger');if(st==='일시중지')return b('재개','resume')+b('일정 다시 잡기','resched')+b('취소','cancel','danger');return '<span class="muted">-</span>'}
+function wireManage(){const v=$('#view');v.onclick=(e=>{const b=e.target.closest('button.mini');if(!b)return;const k=b.dataset.k,i=+b.dataset.i,x=S[k][i],a=b.dataset.a,amt=x.qty*x.price;
+ if(API&&['cancel','pause','resume','resched'].includes(a)){guard(async()=>{const r=await api('act',{campaign:x.id,op:a});applyState(r.state);toast(r.message||'처리했어요');go()});return}
+ if(a==='cancel'){const ref=k==='place'?(x.qty-(x.posted||0))*x.price:amt;x.st='취소';S.point+=ref;S.used-=ref;save();toast(`취소했어요. ${won(ref)}P를 돌려드렸어요`)}
+ else if(a==='pause'){x.st='일시 중지';save();toast('일시 중지했어요. 재개하면 원래 일정대로 이어가요')}
+ else if(a==='resume'){x.st='진행중';save();toast('재개했어요')}
+ else if(a==='resched'){x.st='승인';save();toast('새 일정으로 다시 접수했어요. 검수 뒤 이어서 진행해요')}
+ else if(a==='edit'){location.hash='#place-new';toast('대기 중이라 바로 고칠 수 있어요. 차액만 정산돼요');return}
+ else if(a==='detail'){toast('진행 상세는 블로거가 글을 올리면 여기서 열려요');return}
+ else if(a==='why'){$('#whyNo').textContent=x.id||(k==='place'?'P':'B')+String(S[k].length-i).padStart(5,'0');$('#whyR').textContent=x.reason||'업체 또는 사업자 정보가 확인되지 않았어요. 담당 PM에게 문의해 주세요.';$('#whyP').textContent=won(amt)+'P';$('#why').style.display='flex';return}
+ go()})}
+function manage(kind){
+ const arr=S[kind],isB=kind==='blog',ST=['전체','대기','승인','진행중','종료','반려'];
+ const c=k=>k==='전체'?arr.length:arr.filter(x=>x.st.replace(/ /g,'').includes(k)).length;
+ const cols=isB?['썸네일','주문번호','상태','캠페인 명','모집 시작','모집 마감','상품 타입','결제액','등록 일자','모집 / 오픈','지원 / 승인대기 / 승인 / 반려','기능']:['주문번호','상태','업체명','작업 시작','작업 종료','진행 방식','결제액','등록 일자','하루 / 총','게시 / 남은','기능'];
+ const body=arr.length?arr.map((x,i)=>isB?`<tr><td>-</td><td>${x.id||'B'+String(arr.length-i).padStart(5,'0')}</td><td><span class="st">${x.st}</span></td><td>${x.name}</td><td>-</td><td>-</td><td>${x.prod}</td><td>${won(x.qty*x.price)}원</td><td>${x.d||'-'}</td><td>${x.qty} / 0</td><td>0 / 0 / 0 / 0</td><td class="acts">${acts('blog',x,i)}</td></tr>`
+  :`<tr><td>${x.id||'P'+String(arr.length-i).padStart(5,'0')}</td><td><span class="st">${x.st}</span></td><td>${x.name}</td><td>-</td><td>-</td><td>간편</td><td>${won(x.qty*x.price)}원</td><td>${x.d||'-'}</td><td>${x.day||'-'} / ${x.qty}</td><td>${x.posted||0} / ${x.qty-(x.posted||0)}</td><td class="acts">${acts('place',x,i)}</td></tr>`).join('')
+  :`<tr><td class="none" colspan="${cols.length}"><span>등록된 캠페인이 없습니다.</span></td></tr>`;
+ return `<div class="card sec" style="margin-top:0"><div class="hd"><h3>${isB?'블로그 기자단':'플레이스 리뷰'} 캠페인</h3><a class="more" href="#${kind}-new">＋ 캠페인 만들기</a></div>
+ <div class="tabs">${ST.map((k,i)=>`<button class="${i?'':'on'}">${k}(${c(k)})</button>`).join('')}</div>
+ <div class="flt"><select><option>10개</option><option>25개</option><option>50개</option><option>100개</option></select><input type="date"> ~ <input type="date"><select><option>전체 기간</option><option>최근 1주일</option><option>최근 1달</option><option>최근 3달</option><option>최근 6개월</option></select><span class="sp"></span>${isB?'':'<button class="btn" onclick="toast(\'이번 달 리포트는 캠페인이 생기면 열려요\')">이번 달 리포트</button>'}</div>
+ <div class="tbl"><table><thead><tr>${cols.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>
+ ${isB?'':`<details class="agr" style="margin:0 22px 18px"><summary>반려되면 이렇게 보여요</summary><dl class="kv" style="margin:8px 0 0"><dt>주문번호</dt><dd>P00001</dd><dt>반려 사유</dt><dd>사업자등록번호가 플레이스 정보와 달라요</dd><dt>복구 포인트</dt><dd>게시되지 않은 수량만큼 바로 돌려 드려요</dd></dl></details>`}</div>${FOOT}`;
+}
+const SK=['secret_key','O (쿼리)','string','API 인증용 Secret Key, 블로그 기자단과 플레이스 리뷰 공통'];
+const PR=[['campaign_id','string','주문번호'],['client_order_id','string','대행사 주문번호(보낸 값 그대로)'],['status / status_name','string','상태 코드와 이름, 아래 캠페인 상태 표'],['reject_reason','string','반려 사유(DIS 일 때만)'],['photos_per_review','integer','리뷰당 사진 수(0이면 사진 없음)'],['google_drive_link','string','사진 드라이브 폴더 링크(사진 없음이면 null)'],['shop_name / place_id / place_link','string','업체'],['biz_number','string','사업자등록번호'],['schedule_type','string','daily(하루 N건씩) 또는 date(날짜 지정)'],['exclude_weekdays','string','제외 요일(업체 휴무일), 쉼표 구분'],['start_date / end_date','string','진행 기간(end_date 는 예상)'],['day_count','integer','하루 리뷰 수'],['total_count / posted_count / remaining_count','integer','전체, 게시, 남은 리뷰 수'],['one_price / total_price / refund_price','integer','단가, 결제 포인트, 환불 누계'],['gen_time','string','접수 시각']];
+const PX={biz_number:'123-45-67890',campaign_id:'P368147122',client_order_id:'A-20261204-001',day_count:2,end_date:'2026-12-09',gen_time:'2026-12-04 15:11:18',google_drive_link:'https://drive.google.com/drive/folders/예시폴더',one_price:1000,photos_per_review:1,place_id:'1234567',place_link:'https://m.place.naver.com/place/1234567/home',posted_count:0,refund_price:0,reject_reason:null,remaining_count:6,schedule_type:'daily',shop_name:'예시 식당',start_date:'2026-12-07',status:'WAIT',status_name:'대기',total_count:6,total_price:6000};
+const BC={campaign_id:801,order_number:'V950723672',status:'WAIT',campaign_name:'강남 맛집 리뷰 캠페인',post_type:'후기성',title_type:'업체명+키워드',shop_name:'예시 곱창',shop_address:'서울 강남구 테헤란로 123',place_link:'https://m.place.naver.com/place/1234567',shop_number:'02-1234-5678',shop_link:'https://example.com',post_keyword:'강남,곱창',post_hashtag:'#곱창맛집,#강남맛집',shop_info:'신선한 곱창과 깔끔한 매장을 자랑하는 곳입니다.',check_map:true,check_phone:false,proceed_start:'2026-12-07',proceed_end:'2026-12-20',day_recruit:2,total_recruit:10,current_recruit:4,one_price:1200,total_price:12000,gen_time:'2026-12-04 13:52:21',apply_count:7,commit_count:4,access_count:2,dismiss_count:1,cancel_count:0,google_drive_link:'https://drive.google.com/drive/folders/예시폴더',thumbnail_url:'https://example.com/thumbnail.jpg'};
+const APIDOC={
+blog:[
+ {req:[SK],res:[['services','array','상품 목록'],['id','integer','서비스 ID'],['name','string','상품명'],['post_amount / post_image / post_video','integer','글자수, 사진 수, 영상 수'],['price','integer','기준 단가(포인트)'],['type','string','상품 코드'],['day_drive','boolean','당일 구동 가능 여부'],['index','string','블로그 등급'],['account','string','계정 종류']],
+  ex:{services:[{id:1,name:'베이직',post_amount:500,post_image:5,post_video:0,price:1200,type:'basic',day_drive:true,index:'준최 2~5',account:'실리뷰어'},{id:2,name:'스탠다드',post_amount:700,post_image:7,post_video:1,price:1700,type:'standard',day_drive:true,index:'준최 2~5',account:'실리뷰어'},'...'],success:true},
+  note:'day_drive 가 false 면 모집 시작일을 다음 날부터 고를 수 있어요. true 면 당일부터 고를 수 있고, 최블배포(optimal)는 오후 2시까지만 당일 접수돼요. price 는 기준가예요. 대행사별 계약 단가는 따로 있고, 실제 차감액은 생성 응답과 포인트 내역에서 확인해 주세요.'},
+ {req:[SK,['service_id','O','string','주문할 서비스 ID(서비스 목록 조회로 확인)'],['campaign_name','O','string','캠페인명'],['post_type','O','string','후기성, 정보성, 자유성 중 하나'],['title_type','O','string','업체명, 업체명+키워드, 키워드 중 하나'],['shop_name','O','string','업체명'],['shop_address','X','string','업체 주소'],['shop_number','X','string','업체 연락처'],['place_link','X','string','네이버 플레이스 링크'],['shop_link','X','string','업체 기타 링크'],['post_keyword','O','string','메인 키워드'],['post_hashtag','O','string','# 없이 쉼표로만 구분(예: 강남맛집,신촌맛집)'],['shop_info','O','string','업체 정보(500자 이내)'],['check_map','O','boolean','지도 첨부 여부(1, true 또는 0, false)'],['check_phone','O','boolean','연락처 첨부 여부(1, true 또는 0, false)'],['proceed_start','O','string','캠페인 시작일(YYYY-MM-DD)'],['proceed_end','O','string','캠페인 종료일(YYYY-MM-DD)'],['day_recruit','O','integer','하루 오픈 인원'],['total_recruit','O','integer','전체 모집 인원'],['google_drive_link','O','string','구글 드라이브 링크(하위 폴더 없이 사진과 영상 파일만)'],['thumbnail_image','X','file','썸네일 이미지'],['detail_image_1~3','X','file','상세 이미지 1~3']],
+  res:[['campaign_id','integer','캠페인 ID'],['order_number','string','주문번호'],['thumbnail_url','string','썸네일 주소'],['commit_end','integer','선정 뒤 콘텐츠 등록 마감(일)']],
+  ex:{campaign_id:981,order_number:'V941388402',thumbnail_url:'https://example.com/thumbnail.jpg',commit_end:0,success:true},
+  note:'commit_end 는 요청값이 아니라 상품의 day_drive 로 정해져요. 당일 구동 상품이면 0(당일 마감), 아니면 3이에요.'},
+ {req:[SK,['campaign_ids','O (쿼리)','string','쉼표로 구분한 캠페인 ID 목록(예: 801,802)']],
+  res:[['campaign_id','integer','캠페인 ID'],['order_number','string','주문번호'],['status','string','WAIT 대기, ACC 승인, RUN 진행, DIS 반려, END 종료'],['campaign_name / post_type / title_type','string','캠페인명, 포스팅 유형, 제목 유형'],['shop_name / shop_address / shop_number','string','업체명, 주소, 연락처'],['place_link / shop_link','string','플레이스 링크, 기타 링크'],['post_keyword / post_hashtag','string','메인 키워드, 해시태그'],['shop_info','string','업체 정보'],['check_map / check_phone','boolean','지도, 연락처 첨부 여부'],['proceed_start / proceed_end','string','시작일, 종료일'],['day_recruit / total_recruit / current_recruit','integer','하루 오픈, 전체 모집, 현재 오픈 인원'],['one_price / total_price','integer','건당 금액, 총 금액'],['gen_time','string','생성 시각'],['apply_count / commit_count / access_count / dismiss_count / cancel_count','integer','지원, 제출, 승인, 반려, 취소 인원'],['google_drive_link / thumbnail_url','string','드라이브 링크, 썸네일 주소']],
+  ex:{success:true,campaigns:[BC,'...']}},
+ {req:[SK,['campaign_id','O (쿼리)','string','캠페인 ID(하나)']],
+  res:[['app_time / com_time','string','지원 시각, 콘텐츠 제출 시각'],['acc_time / dis_time / can_time','string','승인, 반려, 취소 시각'],['dis_reason','string','반려 사유'],['content_link','string','게시글 주소'],['is_commit / is_re_commit','boolean','제출 여부, 재등록 여부'],['is_access / is_dismiss / is_cancel','boolean','승인, 반려, 취소 여부'],['status','string','APP 지원, COM 등록, RECOM 재등록, ACC 승인, DIS 반려, CAN 취소']],
+  ex:{participants:[{acc_time:'2026-12-06 10:59:15',app_time:'2026-12-04 11:00:49',com_time:'2026-12-05 10:40:31',content_link:'https://blog.naver.com/example/223800000001',creator_id:28,dis_reason:null,is_access:true,is_cancel:false,is_commit:true,is_dismiss:false,is_re_commit:false,status:'ACC'},{app_time:'2026-12-04 19:32:43',com_time:'2026-12-05 00:58:14',content_link:'https://blog.naver.com/example/223800000002',creator_id:995,dis_reason:'지도 넣어 주세요',dis_time:'2026-12-05 10:50:58',is_access:false,is_cancel:false,is_commit:true,is_dismiss:true,is_re_commit:true,status:'RECOM'}],success:true}}
+],
+place:[
+ {req:[SK],res:[['services','array','상품 목록'],['type','string','place_review'],['name','string','상품명'],['price','integer','리뷰 1건 단가(포인트), 사진 수와 관계없이 같아요'],['photos_per_review','string','고를 수 있는 리뷰당 사진 수'],['review_length','string','리뷰 글자 수']],
+  ex:{services:[{name:'플레이스 리뷰',photos_per_review:'0~2 (옵션)',price:1000,review_length:'15~400자',type:'place_review'}],success:true}},
+ {req:[SK,['place_link','O','string','네이버 플레이스 주소 또는 번호']],
+  res:[['place_id / shop_name / category','string','업체'],['review_count','integer','방문자 리뷰 수'],['keywords / visit_info','array','[{group, items:[{name, count}]}], name 을 캠페인의 keywords, visit_info 에 그대로 넣어요'],['lookup_offline','boolean','true 면 업체 정보 자동 조회가 잠시 안 되는 중이에요. shop_name 을 직접 넣고 keywords 는 비워 보내요'],['notice','string','lookup_offline 일 때 안내 문구']],
+  ex:{category:'한식',keywords:[{group:'음식/가격',items:[{count:1736,name:'음식이 맛있어요'},{count:994,name:'고기 질이 좋아요'}]}],place_id:'1234567',review_count:2760,shop_name:'예시 식당',success:true,visit_info:[{group:'방문 시간',items:[{count:40,name:'점심'},{count:55,name:'저녁'}]}],lookup_offline:false,notice:null}},
+ {req:[SK],res:[['mode','string','off(평소), reserve(예약 접수, 대기로 쌓였다가 점검 뒤 순서대로 승인), block(접수 막힘, 접수와 수정은 400 MAINTENANCE)'],['message','string','reserve, block 일 때 짧은 안내'],['notice','object','reserve 일 때 공지 전체(badge, title, lead, sections, period, closing)']],
+  ex:{success:true,mode:'reserve',message:'지금 접수하시면 점검이 끝날 때까지 대기 상태로 두었다가 접수 순서대로 승인해요.',notice:{badge:'점검 안내',title:'지금은 예약 접수만 받고 있어요',lead:'...',sections:[{heading:'신규 접수 가능, 즉시 발행 불가',items:[{em:'점검 중에도 접수는 평소와 같아요.',text:' 즉시 발행만 잠시 멈춰요.'}]}],period:'...',closing:'...'}}},
+ {req:[SK,['client_order_id','O','string','대행사 주문번호 1~64자. 같은 값과 같은 내용으로 다시 보내면 새로 만들지 않고 기존 캠페인을 돌려줘요(duplicate: true)'],['place_link','O','string','네이버 플레이스 주소 또는 번호, 업체명은 자동으로 채워져요'],['biz_number','O','string','사업자등록번호(번호 검사까지 해요). 올바르지 않은 번호로 접수하면 환불 없이 중단될 수 있어요'],['shop_name','X','string','업체명을 바꿀 때만'],['ceo_name','O','string','대표자(비면 CEO_REQUIRED)'],['schedule_type','X','string','daily(기본, 시작일부터 하루 N건씩) 또는 date(리뷰마다 날짜)'],['total_count','O (daily)','integer','총 리뷰 수 1~3,000'],['start_date','X','string','시작일 YYYY-MM-DD, 기본 내일'],['day_count','X','integer','하루 리뷰 수 1~100, 기본 1'],['exclude_weekdays','X','string','제외 요일(업체 휴무일) 쉼표 구분, 예) 월,일. 방문일 기준으로 휴무일을 피해 진행해요'],['exclude_times','X','string','제외 시간대 쉼표 구분(아침, 점심, 저녁, 밤)'],['content_type','X','string','guide(기본, 참고사항으로 작성) 또는 script(원고 직접)'],['guide','X','string','참고사항, 한 줄에 하나, 최대 10줄'],['reviews','O (date, script)','json','리뷰마다 [{"date":"2026-12-07","content":"원고","photo_names":"aa.jpg,bb.jpg"}], 날짜 지정은 최대 100건. 방문일은 늘 리뷰 날짜 하루 전이에요. 파일명에서 확장자를 뺀 이름에 마침표가 있으면 접수되지 않아요(PHOTO_NAME_DOT)'],['keywords','X','string','직접 고를 키워드 쉼표 구분(플레이스 확인의 name 그대로), 비우면 자동'],['visit_info','X','string','직접 고를 방문 정보 쉼표 구분'],['photos_per_review','X','integer','리뷰당 사진 수 0~2, 기본 0'],['google_drive_link','O (사진 1장 이상)','string','사진이 든 구글 드라이브 폴더 링크. 공유를 링크가 있는 모든 사용자로 해 주세요. 접수 뒤에는 폴더 사진을 바꾸지 마세요'],['memo','X','string','비고']],
+  res:[['success','boolean','true'],['duplicate','boolean','같은 client_order_id 로 다시 보낸 경우 true'],...PR,['point','integer','차감 뒤 보유 포인트']],
+  ex:Object.assign({},PX,{point:491000,success:true})},
+ {req:[SK,['campaign_ids','X (쿼리)','string','쉼표로 구분한 주문번호 또는 client_order_id(예: P482917365,A-001)']],res:[['orders','array','캠페인 목록'],...PR],
+  ex:{orders:[Object.assign({},PX,{posted_count:4,remaining_count:2,status:'RUN',status_name:'진행중'})],success:true}},
+ {req:[SK,['campaign_id','O (쿼리)','string','주문번호 또는 client_order_id']],res:[...PR,['reviews','array','게시된 리뷰'],['review_url','string','리뷰 링크'],['post_time','string','게시 시각'],['place_date','string','플레이스에 표기되는 날짜(작업일 하루 전)']],
+  ex:Object.assign({},PX,{posted_count:4,remaining_count:2,status:'RUN',status_name:'진행중',reviews:[{place_date:'2026-12-07',post_time:'2026-12-08 15:09:18',review_url:'https://m.place.naver.com/my/example/reviewfeed?reviewId=0001'},'...']})},
+ {req:[SK,['campaign_id','O (쿼리)','string','주문번호 또는 client_order_id'],['action','O (쿼리)','string','cancel(취소), pause(일시 중지), resume(재개)']],res:[...PR,['refunded_now','integer','이번 취소로 돌려받은 포인트'],['point','integer','보유 포인트']],
+  ex:Object.assign({},PX,{posted_count:4,remaining_count:2,refund_price:2000,refunded_now:2000,point:494000,status:'CAN',status_name:'취소',success:true})},
+ {req:[SK,['campaign_id','O (쿼리)','string','주문번호 또는 client_order_id'],['(생성과 같은 칸)','생성과 같음','-','place_link, biz_number, schedule_type, total_count, reviews, guide 등. 바꾸지 않을 칸도 지금 값 그대로 보내 주세요']],res:[...PR,['charged_now','integer','이번 수정으로 더 차감된 포인트'],['refunded_now','integer','이번 수정으로 돌려받은 포인트'],['point','integer','보유 포인트']],
+  ex:Object.assign({},PX,{campaign_id:'P295293127',client_order_id:'A-20261204-002',charged_now:2000,refunded_now:0,google_drive_link:null,photos_per_review:0,total_count:8,remaining_count:8,total_price:8000,point:482000,success:true}),
+  note:'대기(WAIT) 캠페인만 고칠 수 있어요. 금액이 바뀌면 차액을 바로 정산해요.'},
+ {req:[SK,['campaign_id','O (쿼리)','string','주문번호 또는 client_order_id'],['start_date','O (daily)','string','새 시작일 YYYY-MM-DD(오늘 이후)'],['day_count','X (daily)','integer','하루 리뷰 수, 비우면 지금 값'],['exclude_weekdays','X','string','제외 요일 쉼표 구분, 비우면 지금 값'],['exclude_times','X','string','제외 시간대 쉼표 구분, 보내지 않으면 지금 값'],['reviews','O (date)','json','남은 리뷰 수만큼 [{"date":"2026-12-15","photo_names":"aa.jpg"}], 남은 리뷰 차례대로']],res:PR,
+  ex:Object.assign({},PX,{campaign_id:'P636922231',client_order_id:'A-20261204-003',day_count:1,posted_count:2,remaining_count:4,start_date:'2026-12-10',end_date:'2026-12-13',status:'ACC',status_name:'승인',success:true}),
+  note:'일시중지(STOP) 캠페인을 새 일정으로 다시 시작해요.'}
+]};
+function apiDoc(kind,eps){const D=APIDOC[kind];const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ return D.map((d,i)=>`<div class="card sec apid" id="ep-${i}"><div class="hd"><h3>${i+1}. ${eps[i][0]} <span class="st">POST</span> <code>${eps[i][1]}</code></h3></div><div class="apib">
+ <h4>${i+1}-1. 요청 파라미터</h4><div class="tbl"><table style="min-width:0"><thead><tr><th>파라미터</th><th>필수</th><th>타입</th><th>설명(조건)</th></tr></thead><tbody>${d.req.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td>${r[2]}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>
+ <h4>${i+1}-2. 응답 파라미터</h4><div class="tbl"><table style="min-width:0"><thead><tr><th>파라미터</th><th>타입</th><th>설명</th></tr></thead><tbody>${d.res.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+ <h4>응답 예시 <span class="ok200">200 OK</span></h4><pre class="code">${esc(JSON.stringify(d.ex,null,2)).replace(/"\.\.\."/g,'...')}</pre>${d.note?`<p class="apin">${d.note}</p>`:''}</div></div>`).join('')}
+function apiPage(kind){
+ const isB=kind==='blog';
+ const eps=isB?[['서비스 목록 조회','/service_list'],['신규 캠페인 생성','/create_campaign'],['캠페인 조회(여러 개 가능)','/campaign_list'],['캠페인 참여 정보 조회(하나)','/campaign_detail']]:[['서비스 목록 조회','/place_service_list'],['플레이스 정보 조회','/place_info'],['안내 사항 조회','/place_notice'],['신규 캠페인 생성','/create_place_campaign'],['캠페인 조회(여러 개 가능)','/place_campaign_list'],['캠페인 상세 조회(하나)','/place_campaign_detail'],['캠페인 중지, 재개, 취소','/place_campaign_action'],['캠페인 내용 수정','/update_place_campaign'],['일정 다시 잡기','/reschedule_place_campaign']];
+ return `<div class="notice">대행사 시스템에서 ${isB?'블로그 기자단':'플레이스 리뷰'} 캠페인을 만들고 진행 상황을 조회해요.</div>
+ <div class="card sec" style="margin-top:0"><div class="hd"><div><h3>Secret Key</h3><p>블로그 기자단과 플레이스 리뷰 API 공통이에요. 다시 발급하면 기존 키는 바로 막혀요.</p></div><button class="btn pri" onclick="toast('발급 요청을 남겼어요. 담당 PM이 키를 전달해 드려요')">발급 요청</button></div>
+  <div class="empty" style="padding:26px"><b>아직 발급한 키가 없어요</b></div></div>
+ <div class="card sec"><div class="hd"><div><h3>빠른 시작</h3><p>${isB?'서비스 목록부터 불러 보세요. 쿼리에 secret_key 를 붙여요':'캠페인 하나를 만들어 보세요. 쿼리에 secret_key 를 붙여요'}</p></div></div>
+  <pre class="code">${isB?`curl -X POST "{기본 URL}${eps[0][1]}?secret_key=발급한_키"`:`curl -X POST "{기본 URL}/create_place_campaign?secret_key=발급한_키" \\
+  -F client_order_id=ORDER-0001 \\
+  -F place_link=https://m.place.naver.com/place/1234567890 \\
+  -F biz_number=123-45-67890 \\
+  -F total_count=30 -F day_count=3 \\
+  -F start_date=2026-12-05 \\
+  -F guide="참고사항 한 줄"`}</pre></div>
+ <div class="card sec"><div class="hd"><div><h3>한눈에 보기</h3><p>누르면 해당 설명으로 이동해요</p></div></div><div class="tbl"><table style="min-width:0"><thead><tr><th>#</th><th>기능</th><th>메서드</th><th>경로</th></tr></thead><tbody>${eps.map((e,i)=>`<tr class="jmp" onclick="document.getElementById('ep-${i}').scrollIntoView({behavior:'smooth'})"><td>${i+1}</td><td>${e[0]}</td><td><span class="st">POST</span></td><td><code>${e[1]}</code></td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card sec"><div class="hd"><h3>API 기본 스펙</h3></div><dl class="kv"><dt>HTTP Method</dt><dd>POST</dd><dt>기본 URL</dt><dd>키 발급 때 함께 안내해 드려요</dd><dt>요청 형식</dt><dd>multipart/form-data${isB?'':' 또는 JSON'}</dd><dt>응답 형식</dt><dd>application/json</dd></dl></div>
+ ${apiDoc(kind,eps)}
+ ${isB?'':`<div class="card sec"><div class="hd"><h3>캠페인 상태</h3></div><div class="tbl"><table style="min-width:0"><thead><tr><th>status</th><th>뜻</th><th>할 수 있는 작업</th></tr></thead><tbody>${[['WAIT','대기, 벤트릭스 검수 중, 포인트 차감됨','수정(차액 정산), 취소(전액 환불)'],['ACC','승인, 작업 시작 전','취소(전액 환불)'],['RUN','진행 중','일시 중지, 취소(게시 안 된 수량 환불)'],['STOP','일시 중지','재개(원래 일정), 일정 다시 정해 재시작, 취소'],['END','종료, 모자란 수량은 자동 환불','-'],['DIS','반려, reject_reason 확인, 전액 환불','고쳐서 다시 접수'],['CAN','취소','-']].map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card sec"><div class="hd"><h3>오류 코드</h3></div><div class="tbl"><table style="min-width:0"><thead><tr><th>HTTP</th><th>code</th><th>뜻</th></tr></thead><tbody>${[['400','SECRET_KEY_REQUIRED, BIZ_NO_INVALID, PLACE_INVALID, DATE_INVALID, GUIDE_TOO_MANY, REVIEWS_REQUIRED 등','입력 오류, field 가 문제의 칸이에요'],['400','PLACE_NOT_FOUND','플레이스를 찾지 못함'],['400','MAINTENANCE','점검 중, message 에 안내(조회는 그대로). place_notice 로 상태 확인'],['402','INSUFFICIENT_POINTS','포인트 부족'],['403','INVALID_SECRET_KEY','secret_key 가 틀림'],['404','CAMPAIGN_NOT_FOUND','캠페인을 찾지 못함'],['409','DUPLICATE_ORDER','같은 client_order_id 에 다른 내용'],['422','KEYWORD_LOOKUP_DOWN','업체 정보 자동 조회가 잠시 안 됨, keywords 는 자동으로, shop_name 은 직접']].map(r=>`<tr><td>${r[0]}</td><td><code>${r[1]}</code></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></div>`}${FOOT}`;
+}
+function wirePoint(){
+ const up=()=>{$('#cWon').textContent=won(Math.round((+$('#cPt').value||0)*1.1))+'원'};
+ $('#cPt').addEventListener('input',up);$('#cChip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#cPt').value=b.dataset.a;up()});up();
+ $('#cGo').onclick=()=>{if(!$('#cName').value)return toast('입금자명을 넣어 주세요');if((+$('#cPt').value||0)<50000)return toast('최소 50,000P부터 충전돼요');if(!API)return toast('충전 요청을 남겼어요. 담당자가 입금 계좌를 안내해 드려요');
+  guard(async()=>{const r=await api('charge',{amount:+$('#cPt').value,depositor:$('#cName').value.trim()});applyState(r.state);toast(r.message);go()})};
+ const ins=[...document.querySelectorAll('.calc input')];let need=0;
+ const calc=()=>{need=ins.reduce((a,i)=>a+(+i.value||0)*+i.dataset.p,0);$('#kP').textContent=won(need)+'P';$('#kW').textContent=won(Math.round(need*1.1))+'원'};
+ ins.forEach(i=>i.addEventListener('input',calc));$('#kR').onclick=()=>{ins.forEach(i=>i.value='');calc()};
+ $('#kGo').onclick=()=>{if(!need)return toast('건수를 먼저 넣어 주세요');$('#cPt').value=Math.max(50000,need);up();scrollTo({top:0,behavior:'smooth'})};
+}
+function wireBulk(){
+ const T=$('#bkT'),B=$('#bkBody');
+ const xl=`<div class="two" style="margin-top:0;gap:14px"><div><b>1. 양식 내려받기</b><p style="color:var(--sub);font-size:13.5px;margin:6px 0 12px">색과 설명, 예시가 들어간 양식이에요. 주황 칸만 채우면 돼요. 리뷰마다 원고와 날짜를 쓰는 캠페인은 양식의 리뷰별 시트에 함께 써요.</p><button class="btn" id="bkDl">양식 내려받기</button></div>
+  <div><b>2. 채운 파일 올리기</b><label class="drop" style="margin-top:10px;display:block"><input type="file" id="bkF" accept=".csv,.xlsx,.xls" hidden><b>눌러서 고르거나 파일을 여기로 끌어다 놓으세요</b>.xlsx · .xls · .csv</label></div></div>`;
+ const ps=`<p style="color:var(--sub);font-size:13.5px;margin:0 0 10px">쓰던 엑셀이나 구글 시트에서 칸을 아래 순서로 맞춘 뒤 복사해서 Ctrl+V(맥은 ⌘+V)로 붙여넣으세요. 제목 줄은 있어도 없어도 돼요. 칸 순서는 플레이스 링크, 사업자번호, 대표자, 총 수량, 방식, 시작일, 하루 수, 참고사항이에요.</p><textarea id="bkP" class="inp" style="width:100%;min-height:160px" placeholder="플레이스 링크	사업자번호	대표자	총 수량"></textarea><button class="btn pri" style="margin-top:12px" id="bkC">검사하기</button>`;
+ const show=i=>{B.innerHTML=i?ps:xl;bind()};
+ const check=txt=>{const rows=txt.trim().split(/\r?\n/).slice(1).filter(Boolean);const steps=$('#stp').children;steps[0].classList.remove('on');steps[1].classList.add('on');
+  toast(rows.length?`${rows.length}건을 읽었어요. 검사 결과를 확인해 주세요`:'읽을 줄이 없어요')};
+ const bind=()=>{const d=$('#bkDl');if(d)d.onclick=()=>{const csv='\ufeff번호,플레이스 링크,사업자번호,대표자,총 수량,방식,시작일,하루 수,참고사항\n1,https://m.place.naver.com/place/1234567890,123-45-67890,홍길동,30,간편,,3,\n';
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='벤트릭스_플레이스리뷰_대량등록_양식.csv';a.click()};
+  const f=$('#bkF');if(f)f.onchange=()=>{const r=new FileReader();r.onload=()=>check(String(r.result));r.readAsText(f.files[0])};
+  const c=$('#bkC');if(c)c.onclick=()=>check($('#bkP').value)};
+ T.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...T.children].forEach(x=>x.classList.toggle('on',x===b));show([...T.children].indexOf(b))});show(0);
+}
+function seg(){document.querySelectorAll('.seg,.modes').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!g.contains(b))return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}))}
+function fmt(d){return `${d.getMonth()+1}월 ${d.getDate()}일(${'일월화수목금토'[d.getDay()]})`}
+function wirePlace(){
+ const st=$('#pStart');const t=new Date();t.setDate(t.getDate()+1);st.value=t.toISOString().slice(0,10);
+ const up=()=>{const q=+$('#pQty').value||0,d=+$('#pDay').value||1,s=new Date(st.value);const e=new Date(s);e.setDate(e.getDate()+Math.ceil(q/d)-1);
+  $('#sName').textContent=$('#pName').value||'-';$('#sTerm').textContent=`${fmt(s)} ~ ${fmt(e)}`;$('#sQty').textContent=`${q}건 × 1,000원`;
+  const tot=q*1000;$('#sTot').textContent=won(tot)+'원';$('#sLack').innerHTML=tot>S.point?`${won(tot-S.point)}원 부족해요. <a href="#point" style="text-decoration:underline">충전하기</a>`:''};
+ const MODE=()=>[...document.querySelectorAll('.modes[data-g="md"] button')].findIndex(b=>b.classList.contains('on'));
+ const NLc=String.fromCharCode(10);let PLAN=[];
+ const sum=()=>{const m=MODE(),q=+$('#pQty').value||0,d=+$('#pDay').value||1,s=new Date(st.value),e=new Date(s);e.setDate(e.getDate()+Math.ceil(q/d)-1);
+  $('#qSch').textContent=isNaN(s)?'-':`${fmt(s)} ~ ${fmt(e)}`;
+  const dow=[...document.querySelectorAll('#pDow button.on')].map(b=>b.textContent).filter(x=>x!=='없음'),tm=[...document.querySelectorAll('#pTime button.on')].map(b=>b.textContent);
+  $('#qDow').textContent=(dow.length?dow.join(',')+' 휴무':'휴무 없음')+' · '+(tm.join(',')||'모두');
+  const ph=[...document.querySelectorAll('#phN button')].findIndex(b=>b.classList.contains('on'));$('#qPho').textContent=['없음','1장','2장'][ph];
+  const memo=$('#pMemo').value.split(NLc).filter(x=>x.trim()).length,filled=PLAN.slice(0,q).filter(r=>(m===1||m===3?r.c:true)&&(m===2||m===3?r.d:true)).length;
+  $('#qCon').textContent=m===0?(memo?`참고사항 ${memo}줄`:'참고사항으로 자동'):`${['','원고','날짜','날짜·원고'][m]} ${filled}/${q}건`;
+  $('#qSet').style.display=m?'':'none';$('#qH').textContent=['간편은 아래 칸만 채우면 돼요.','원고를 리뷰마다 써요. 날짜는 시작일부터 자동이에요.','날짜를 리뷰마다 정해요(최대 100건). 내용은 참고사항으로 써요.','날짜와 원고를 리뷰마다 모두 정해요(최대 100건).'][m]};
+ ['#pQty','#pDay','#pName','#pStart'].forEach(s=>$(s).addEventListener('input',()=>{up();sum()}));up();sum();
+ document.querySelector('.modes[data-g="md"]').addEventListener('click',()=>setTimeout(sum,0));
+ $('#pLook').onclick=()=>{const v=$('#pLink').value.trim();if(!v)return toast('플레이스 링크나 번호를 넣어 주세요');$('#pLookH').textContent='조회했어요. 업체명과 카테고리를 확인해 주세요. 키워드는 아래에서 자동 또는 직접 고르기로 정해요.';$('#kwH').textContent='자동은 업체 리뷰에서 많이 쓰인 순으로 골라요. 직접 고르려면 직접 고르기를 눌러요.';if(!$('#pName').value)$('#pName').focus();toast('조회했어요')};
+ $('#kwBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('on');$('#kwN').textContent=document.querySelectorAll('#kwBox button.on').length});
+ const dayOf=i=>{const d=+$('#pDay').value||1,x=new Date(st.value);x.setDate(x.getDate()+Math.floor(i/d));return isNaN(x)?'':x.toISOString().slice(0,10)};
+ const render=()=>{const m=MODE(),q=Math.min(+$('#pQty').value||0,100),ph=[...document.querySelectorAll('#phN button')].findIndex(b=>b.classList.contains('on'));while(PLAN.length<q)PLAN.push({d:'',c:'',p:''});
+  $('#plN').textContent=`${q}건`;$('#plH').textContent=['','원고를 리뷰마다 써요. 날짜는 자동이에요.','날짜를 리뷰마다 정해요. 비운 칸은 순서대로 채워요.','날짜와 원고를 리뷰마다 정해요. 비운 칸은 자동으로 채워요.'][m]||'';
+  $('#plBody').innerHTML=`<table class="plt"><thead><tr><th>#</th><th>리뷰 날짜</th><th>원고</th>${ph?'<th>사진 파일명</th>':''}</tr></thead><tbody>${PLAN.slice(0,q).map((r,i)=>`<tr><td>${i+1}</td><td>${m>=2?`<input type="date" data-i="${i}" data-k="d" value="${r.d}">`:`<span class="auto">${dayOf(i)}</span>`}</td><td>${m===1||m===3?`<textarea data-i="${i}" data-k="c" placeholder="15~400자">${r.c}</textarea>`:'<span class="auto">참고사항으로 자동</span>'}</td>${ph?`<td><input data-i="${i}" data-k="p" placeholder="예: ${i+1}-1.jpg${ph>1?`, ${i+1}-2.jpg`:''}" value="${r.p}"></td>`:''}</tr>`).join('')}</tbody></table>`};
+ const open=()=>{render();$('#plan').style.display='flex'};const close=()=>{$('#plan').style.display='none';sum()};
+ $('#qSet').onclick=open;$('#plX').onclick=close;$('#plOk').onclick=()=>{close();toast('리뷰 계획표를 저장했어요')};
+ $('#plan').addEventListener('click',e=>{if(e.target.id==='plan')close()});
+ $('#plBody').addEventListener('input',e=>{const t=e.target,i=+t.dataset.i,k=t.dataset.k;if(k)PLAN[i][k]=t.value});
+ $('#plFill').onclick=()=>{const q=Math.min(+$('#pQty').value||0,100);for(let i=0;i<q;i++)if(!PLAN[i].d)PLAN[i].d=dayOf(i);render();toast('빈 날짜를 순서대로 채웠어요')};
+ $('#plClr').onclick=()=>{PLAN=[];render()};
+ const pick=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const bs=[...$(id).querySelectorAll('button')];f(b,bs)});
+ pick('#phN',(b,bs)=>{bs.forEach(x=>x.classList.toggle('on',x===b));$('#phBox').style.display=bs.indexOf(b)?'block':'none';sum()});
+ pick('#phSrc',(b,bs)=>{bs.forEach(x=>x.classList.toggle('on',x===b));const d=bs.indexOf(b)===0;$('#phDrive').style.display=d?'block':'none';$('#phUp').style.display=d?'none':'block'});
+ const multi=(id)=>pick(id,(b,bs)=>{if(b===bs[0]){bs.forEach(x=>x.classList.toggle('on',x===b));return}b.classList.toggle('on');bs[0].classList.toggle('on',!bs.slice(1).some(x=>x.classList.contains('on')))});
+ multi('#pDow');multi('#pTime');['#pDow','#pTime'].forEach(id=>$(id).addEventListener('click',()=>setTimeout(sum,0)));
+ pick('#kwMode',(b,bs)=>{bs.forEach(x=>x.classList.toggle('on',x===b));$('#kwBox').style.display=bs.indexOf(b)?'block':'none'});
+ $('#pMemo').addEventListener('input',e=>{let l=e.target.value.split(String.fromCharCode(10));if(l.length>10){l=l.slice(0,10);e.target.value=l.join(String.fromCharCode(10))}$('#pMemoN').textContent=`${e.target.value.trim()?l.filter(x=>x.trim()).length:0} / 10줄`;sum()});
+ $('#pGo').onclick=()=>{const q=+$('#pQty').value;
+  if(!$('#pLink').value||!$('#pName').value||!$('#pBiz').value||!$('#pCeo').value)return toast('필수 칸을 채워 주세요');
+  if(!$('#pAgree').checked)return toast('안내 사항에 동의해 주세요');
+  if(q*1000>S.point)return toast('포인트가 부족해요');
+  const ons=id=>[...document.querySelectorAll(id+' button.on')].map(b=>b.textContent.trim());
+  const data={link:$('#pLink').value.trim(),name:$('#pName').value.trim(),biz:$('#pBiz').value.trim(),ceo:$('#pCeo').value.trim(),cat:document.querySelectorAll('#view .card.fs')[1].querySelector('input[placeholder^="예:"]').value,kwMode:ons('#kwMode')[0],kws:[...document.querySelectorAll('#kwBox button.on')].map(b=>b.textContent),photos:ons('#phN')[0],photoSrc:ons('#phSrc')[0],drive:$('#phDrive input').value,
+   mode:['간편','원고 지정','날짜 지정','완전 맞춤'][MODE()],start:$('#pStart').value,day:+$('#pDay').value||1,qty:q,dow:ons('#pDow').filter(x=>x!=='없음'),times:ons('#pTime'),memo:$('#pMemo').value,plan:PLAN.slice(0,Math.min(q,100)).filter(r=>r.d||r.c||r.p)};
+  if(!API){S.point-=q*1000;S.used+=q*1000;S.place.unshift({name:data.name,prod:'영수증 리뷰',qty:q,price:1000,st:'대기',day:data.day,posted:0,d:new Date().toISOString().slice(0,10),data});save();location.hash='#place';return}
+  guard(async()=>{const r=await api('create',{kind:'place',data});applyState(r.state);toast(`${r.id} 접수했어요. 검수 뒤 진행돼요`);location.hash='#place'})};
+}
+function wireBlog(){
+ let sel=0;const up=()=>{const b=BLOG[sel],q=+$('#bQty').value||0;$('#sProd').textContent=b.k;$('#sName').textContent=$('#bName').value||'-';
+  $('#sQty').textContent=`${q}건 × ${won(b.p)}원`;const tot=q*b.p;$('#sTot').textContent=won(tot)+'원';
+  const pq=document.querySelector('#bPh button.on'),pi=pq?[...pq.parentNode.children].indexOf(pq):0;$('#pmP').textContent=['포스팅별 매칭','통으로 올리기','드라이브 링크'][pi];$('#pmS').textContent=document.querySelector('.modes[data-g="bm"] button.on')===document.querySelector('.modes[data-g="bm"] button')?'간편':'원고 지정';$('#bNeed').textContent=q?`${q*b.i} ~ ${q*b.i}장`:'- ~ -장';
+  $('#sLack').innerHTML=tot>S.point?`포인트가 부족해요. (필요 ${won(tot)}원 / 보유 ${won(S.point)}원) <a href="#point" style="text-decoration:underline">충전하기</a>`:''};
+ $('#bProds').addEventListener('click',e=>{const b=e.target.closest('.prod');if(!b)return;sel=+b.dataset.i;document.querySelectorAll('#bProds .prod').forEach(x=>x.classList.toggle('on',x===b));up()});
+ $('#bInfo').addEventListener('input',e=>$('#bCnt').textContent=e.target.value.length);
+ const NL=String.fromCharCode(10);
+ const tg=(id,f)=>{const g=$(id);g.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;const bs=[...g.querySelectorAll('button')];bs.forEach(y=>y.classList.toggle('on',y===x));f&&f(bs.indexOf(x))})};
+ tg('#bImSrc',i=>{$('#bImDrive').style.display=i?'none':'';$('#bImUp').style.display=i?'':'none'});
+ tg('#bPh',i=>{$('#bPhH').textContent=['원고마다 사진을 직접 지정해요.','포스팅 수만큼 저절로 나눠요.','원고 N번과 폴더 N번이 번호순으로 짝지어져요.'][i];up()});
+ document.querySelector('.modes[data-g="bm"]').addEventListener('click',()=>setTimeout(up,0));
+ const cnt5=(i,n)=>$(i).addEventListener('input',e=>{const k=e.target.value.split(/[,#]/).map(x=>x.trim()).filter(Boolean);$(n).textContent=Math.min(k.length,5)+'/5';$(n).style.color=k.length>5?'#d93025':''});
+ cnt5('#bKw','#bKwN');cnt5('#bTag','#bTagN');
+ const t=new Date();t.setDate(t.getDate()+1);const f=d=>d.toISOString().slice(0,10);$('#bS').value=f(t);
+ const fit=()=>{const q=+$('#bQty').value||0,d=Math.max(1,+$('#bDay').value||1),e=new Date($('#bS').value);if(isNaN(e))return;e.setDate(e.getDate()+Math.ceil(q/d)-1);$('#bE').value=f(e)};
+ const md=v=>{const x=new Date(v);return isNaN(x)?'':(x.getMonth()+1)+'월 '+x.getDate()+'일'};
+ const nxt=()=>{$('#sTerm').textContent=$('#bS').value&&$('#bE').value?md($('#bS').value)+' ~ '+md($('#bE').value):'-';$('#pmD').textContent=$('#bS').value&&$('#bE').value?md($('#bS').value)+' ~ '+md($('#bE').value):'아직 안 정했어요';
+  const need=[['#bName','업체 정보','업체명을'],['#bCamp','포스팅 설정','캠페인명을'],['#bKw','포스팅 설정','메인 키워드를'],['#bTag','포스팅 설정','해시태그를'],['#bInfo','포스팅 설정','업체 정보를']].find(x=>!$(x[0]).value.trim());
+  $('#bNext').textContent=need?need[1]+' — '+need[2]+' 넣어 주세요.':'다 채웠어요. 동의 후 등록하면 돼요.'};
+ ['#bQty','#bDay','#bS'].forEach(x=>$(x).addEventListener('input',()=>{fit();nxt()}));$('#bE').addEventListener('input',nxt);
+ ['#bQty','#bName'].forEach(s=>$(s).addEventListener('input',up));
+ ['#bName','#bCamp','#bKw','#bTag','#bInfo'].forEach(x=>$(x).addEventListener('input',nxt));fit();up();nxt();
+ $('#bGo').onclick=()=>{const b=BLOG[sel],q=+$('#bQty').value;
+  if(!$('#bName').value||!$('#bCamp').value)return toast('업체명과 캠페인명을 넣어 주세요');
+  if(!$('#bA1').checked||!$('#bA2').checked)return toast('필수 동의 두 칸에 체크해 주세요');
+  if(q*b.p>S.point)return toast('포인트가 부족해요');
+  const on=id=>{const x=document.querySelector(id+' button.on');return x?x.textContent.trim():''},modeOn=sel=>{const g=document.querySelector(sel);const bs=[...g.querySelectorAll('button')];return bs.findIndex(x=>x.classList.contains('on'))};
+  const data={camp:$('#bCamp').value.trim(),prod:b.k,qty:q,price:b.p,shop:$('#bName').value.trim(),place:document.querySelector('#view .fld input[placeholder^="https://m.place"]').value.trim(),addr:document.querySelectorAll('#view .card.fs')[1].querySelectorAll('input')[2].value,tel:document.querySelectorAll('#view .card.fs')[1].querySelectorAll('input')[3].value,link:document.querySelectorAll('#view .card.fs')[1].querySelectorAll('input')[4].value,
+   postType:on('.seg[data-g="pt"]'),titleType:on('.seg[data-g="tt"]'),kw:$('#bKw').value,tag:$('#bTag').value,info:$('#bInfo').value,imgSrc:on('#bImSrc'),drive:$('#bImDrive input').value,mode:modeOn('.modes[data-g="bm"]')?'원고 지정':'간편',photoMode:on('#bPh'),start:$('#bS').value,end:$('#bE').value,day:+$('#bDay').value||1,map:document.querySelectorAll('.sum .chk input')[2].checked,phone:document.querySelectorAll('.sum .chk input')[3].checked};
+  if(!API){S.point-=q*b.p;S.used+=q*b.p;S.blog.unshift({name:data.camp,prod:b.k,qty:q,price:b.p,st:'대기',d:new Date().toISOString().slice(0,10),data});save();location.hash='#blog';return}
+  guard(async()=>{const r=await api('create',{kind:'blog',data});applyState(r.state);toast(`${r.id} 접수했어요. 검수 뒤 진행돼요`);location.hash='#blog'})};
+}
+function logout(){['vtx_in','vtx_tok','vtx_uid','vtx_adv'].forEach(k=>localStorage.removeItem(k));Object.assign(S,{name:'벤트릭스',point:0,charged:0,used:0,blog:[],place:[],hist:[],charges:[]});toast('로그아웃했어요');location.hash='#login'}
+if(API&&TOK()){api('state').then(r=>{applyState(r.state);go()}).catch(()=>{localStorage.removeItem('vtx_in');localStorage.removeItem('vtx_tok');location.hash='#login';go()})}
+if(new URLSearchParams(location.search).has('in'))localStorage.setItem('vtx_in','1');
+function wireAuth(k){
+ if(k==='login'){$('#lGo').onclick=()=>{const id=$('#lId').value.trim(),pw=$('#lPw').value;if(!id)return toast('아이디를 넣어 주세요');if(!pw)return toast('비밀번호를 넣어 주세요');
+  if($('#lSave').checked)localStorage.setItem('vtx_savedid',id);else localStorage.removeItem('vtx_savedid');
+  const done=()=>{localStorage.setItem('vtx_in','1');$('#lPw').value='';toast('환영합니다');location.hash='#dash'};
+  if(!API){S.id=id;save();return done()}
+  $('#lGo').disabled=true;guard(async()=>{const r=await api('login',{id,pw});localStorage.setItem('vtx_tok',r.token);localStorage.setItem('vtx_uid',id);applyState(r.state);done()}).finally(()=>{const b=$('#lGo');if(b)b.disabled=false})};
+  $('#lPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lGo').click()})}
+ if(k==='register'){const all=$('#rAll'),cs=[...document.querySelectorAll('.agrs input[type=checkbox]')].filter(x=>x!==all);
+  all.onchange=()=>cs.forEach(c=>c.checked=all.checked);cs.forEach(c=>c.onchange=()=>all.checked=cs.every(x=>x.checked));
+  $('#rDup').onclick=()=>{const v=$('#rId').value.trim();if(!/^[a-z0-9]{4,20}$/i.test(v))return toast('아이디는 영문, 숫자 4~20자예요');toast('쓸 수 있는 아이디예요')};
+  $('#rGo').onclick=()=>{const need=[['#rCo','상호명'],['#rMgr','담당자명'],['#rTel','담당자 연락처'],['#rId','아이디'],['#rPw','비밀번호'],['#rEm','이메일']].find(x=>!$(x[0]).value.trim());if(need)return toast(need[1]+'을(를) 넣어 주세요');
+   const pw=$('#rPw').value;if(!/^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&]).{8,20}$/.test(pw))return toast('비밀번호는 8~20자, 영문과 숫자, 특수문자를 모두 넣어 주세요');if(pw!==$('#rPw2').value)return toast('비밀번호 확인이 달라요');
+   if(!$('#rA1').checked||!$('#rA2').checked)return toast('필수 동의 두 칸에 체크해 주세요');
+   const co=$('#rCo').value.trim(),mgr=$('#rMgr').value.trim(),id=$('#rId').value.trim();
+   if(!API){S.name=co;S.mgr=mgr;S.id=id;S.join=new Date().toISOString().slice(0,10);save();localStorage.setItem('vtx_savedid',id);toast('가입 신청을 받았어요. 담당 PM이 확인한 뒤 연락드려요');location.hash='#login';return}
+   guard(async()=>{const r=await api('register',{co,mgr,tel:$('#rTel').value.trim(),id,pw,em:$('#rEm').value.trim(),mk:$('#rA3').checked});localStorage.setItem('vtx_savedid',id);toast(r.message||'가입이 끝났어요');location.hash='#login'})}}
+}
+function go(){
+ let r=(location.hash||'#dash').slice(1);const m=r.match(/^notice-(\d+)$/);if(m){window._ni=m[1];r='nd'}let k=V[r]?r:'dash';
+ const auth=k==='login'||k==='register';if(!auth&&!localStorage.getItem('vtx_in')){location.replace('#login');return}
+ document.body.classList.toggle('authmode',auth);$('#whoName').textContent=S.name;$('#whoAv').textContent=S.name[0];
+ $('#view').innerHTML=V[k]();if(auth)wireAuth(k);$('#ttl').textContent=TT[k];$('#ptTop').textContent=won(S.point)+'P';document.title=TT[k]+' | 벤트릭스 광고주 센터';
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(k==='nd'?'notice':k)));
+ seg();if(k==='place-new')wirePlace();if(k==='blog-new')wireBlog();if(k==='point')wirePoint();if(k==='bulk')wireBulk();$('#view').onclick=null;if(k==='blog'||k==='place')wireManage();
+ document.querySelectorAll('.tabs').forEach(g=>{if(g.id)return;g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))})});
+ $('#side').classList.remove('open');$('#dim').classList.remove('open');scrollTo(0,0);
+}
+$('#burger').onclick=()=>{$('#side').classList.add('open');$('#dim').classList.add('open')};
+$('#dim').onclick=()=>{$('#side').classList.remove('open');$('#dim').classList.remove('open')};
+addEventListener('hashchange',go);go();
+</script>
+</body>
+</html>
