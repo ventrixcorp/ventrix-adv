@@ -379,7 +379,7 @@ dash(){
  return `<div class="notice">익일 구동 접수 마감은 오후 5시 30분이에요. 글자수는 공백 포함이에요.</div>
  <div class="form"><div>
   <div class="card fs"><h4>상품 선택</h4><div class="prods" id="bProds">${BLOG.map((b,i)=>`<button class="prod${i?'':' on'}" data-i="${i}"><b>${b.k}</b>${b.n?'<em>NEW</em>':''}<ul><li>실리뷰어 · ${b.d}</li><li>글자수 ${b.c} · 이미지 ${b.i}장</li><li>${b.g}</li></ul><div class="pr">${won(b.p)}P</div></button>`).join('')}</div>
-   <ul class="warn"><li>제목 검색에 노출되지 않았다는 이유만으로는 반려되지 않아요.</li><li>모든 상품은 노출 보장 상품이 아니에요.</li><li>콘텐츠 승인 마감은 제출일로부터 10일이며, 그날 자동 승인돼요.</li></ul>
+   <ul class="warn"><li>제목 검색에 노출되지 않았다는 이유만으로는 반려되지 않아요.</li><li>어느 상품도 노출을 보장하지 않아요.</li><li>콘텐츠 승인 마감은 제출일로부터 10일이며, 그날 자동 승인돼요.</li></ul>
    <details class="agr sw"><summary>최블배포 주의사항</summary><ul class="warn"><li>당일 구동 마감은 오후 2시예요.</li><li>주말과 공휴일 배포는 일정에 맞춰 발행되도록 애쓰지만 100% 정확하지 않을 수 있어요.</li><li>맛집과 일반 키워드는 제외예요. 꼭 먼저 담당 PM에게 문의해 주세요.</li></ul></details>
    <details class="agr sw"><summary>슈프림배포 주의사항</summary><ul class="warn"><li>사진과 업체 정보가 어긋나지 않게 해 주세요.</li><li>통이미지, 이미지 묶음 모두 돼요.</li><li>키워드 상위 노출 보장형이 아니에요.</li></ul></details></div>
   <div class="card fs"><h4>업체 정보</h4>
