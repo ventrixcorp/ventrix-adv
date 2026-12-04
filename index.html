@@ -286,7 +286,7 @@ let busy=false;const guard=async f=>{if(busy)return;busy=true;try{await f()}catc
 const won=n=>Number(n||0).toLocaleString('ko-KR');
 const $=s=>document.querySelector(s);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
-const NOTICES=[['공지','벤트릭스 광고주 센터 오픈 안내','12.04','2026.12.04','블로그 기자단과 플레이스 리뷰 캠페인을 한 화면에서 만들고 관리할 수 있어요. 문의는 담당 PM에게 주세요.'],['안내','플레이스 리뷰 캠페인 건당 접수 시작','12.04','2026.12.04','영수증 인증 플레이스 리뷰를 건당 1,000P에 접수해요. 엑셀로 여러 캠페인을 한 번에 넣는 대량 등록도 열었어요.'],['안내','블로그 기자단 상품 6종 안내','12.04','2026.12.04','일반배포부터 슈프림배포까지 6종을 운영해요. 상품별 글자수와 이미지 수는 캠페인 만들기 화면에서 확인해 주세요.']];
+const NOTICES=[['공지','벤트릭스 광고주 센터 오픈 안내','12.04','2026.12.04','블로그 기자단과 플레이스 리뷰 캠페인을 한 화면에서 만들고 관리할 수 있어요. 문의는 담당 PM에게 주세요.'],['안내','플레이스 리뷰 캠페인 건당 접수 시작','12.04','2026.12.04','영수증 인증 플레이스 리뷰를 건당 1,000P에 접수해요. CSV 파일이나 붙여넣기로 여러 캠페인을 한 번에 넣는 대량 등록도 열었어요.'],['안내','블로그 기자단 상품 6종 안내','12.04','2026.12.04','일반배포부터 슈프림배포까지 6종을 운영해요. 상품별 글자수와 이미지 수는 캠페인 만들기 화면에서 확인해 주세요.']];
 const BLOG=[
  {k:'일반배포',d:'당일',c:700,i:7,g:'일반~준최5',p:1000},
  {k:'베이직',d:'당일',c:500,i:5,g:'준최 2~5',p:1200},
@@ -303,7 +303,7 @@ const nst=v=>String(v||'').replace(/ /g,'');function cnt(arr,st){return arr.filt
 const V={
 dash(){
  const pl=S.place.filter(c=>['진행중','승인','일시중지'].includes(nst(c.st)));const left=pl.reduce((a,c)=>a+Math.max(0,c.qty-(c.posted||0)),0);const td=new Date().toISOString().slice(0,10);const todayP=pl.reduce((a,c)=>a+((c.posts||[]).filter(p=>(p.t||'').slice(0,10)===td).length),0);
- return `<div class="hello"><h2>${S.name}님, 안녕하세요</h2><p>오늘 처리할 일과 진행 상황을 한눈에 확인하세요.</p></div>
+ return `<div class="hello"><h2>${S.name}님, 안녕하세요</h2><p>캠페인 진행 상황과 포인트를 한눈에 확인하세요.</p></div>
  <div class="acts"><a class="btn" href="#place-new">＋ 플레이스 리뷰 캠페인 만들기</a><a class="btn pri" href="#blog-new">＋ 블로그 캠페인 만들기</a></div>
  <div class="grid4">
   ${kpi('보유 포인트',won(S.point),'P',`누적 충전 ${won(S.charged)}P · <a href="#point">충전</a>`)}
@@ -331,20 +331,20 @@ dash(){
  <div class="form"><div>
   <div class="card fs"><h4>상품 선택</h4>
    <div class="prods"><button class="prod on"><b>영수증 인증 플레이스 리뷰</b><ul><li>사진 0~2장 같은 단가</li></ul><div class="pr">1,000P</div></button></div>
-   <ul class="warn"><li>사진 수(없음·1장·2장)와 관계없이 단가는 같아요.</li><li>리뷰별로 사진을 정하지 않으면 올린 사진 안에서 돌아가며 쓰여요.</li><li>노출 순위는 보장하지 않아요.</li></ul></div>
+   <ul class="warn"><li>사진 수(없음·1장·2장)와 관계없이 단가는 같아요.</li><li>리뷰별로 사진을 정하지 않으면 보내 주신 사진 안에서 돌아가며 쓰여요.</li><li>노출 순위는 보장하지 않아요.</li></ul></div>
   <div class="card fs"><h4>업체 정보</h4>
-   <div class="fld"><label>플레이스 링크 또는 번호 <i>*</i></label><div class="row"><input id="pLink" placeholder="https://naver.me/... 또는 플레이스 번호"><button class="btn" id="pLook">조회</button></div><p class="hint" id="pLookH" style="margin-top:6px">링크를 넣고 업체명과 카테고리를 직접 적어 주세요.</p></div>
+   <div class="fld"><label>플레이스 링크 또는 번호 <i>*</i></label><div class="row"><input id="pLink" placeholder="https://naver.me/... 또는 플레이스 번호"></div><p class="hint" id="pLookH" style="margin-top:6px">링크를 넣고 업체명과 카테고리를 직접 적어 주세요.</p></div>
    <div class="fld"><label>업체명 <i>*</i></label><input id="pName"></div>
    <div class="fld"><label>사업자등록번호 <i>*</i></label><input id="pBiz" placeholder="000-00-00000"><div class="err">사업자등록번호가 올바르지 않으면 반려되고, 포인트는 전액 돌려 드려요.</div></div>
    <div class="fld"><label>대표자 <i>*</i></label><input id="pCeo"></div>
    <div class="fld"><label>카테고리</label><input placeholder="예: 한식, 고깃집"></div></div>
-  <div class="card fs"><h4>방문 정보·키워드</h4><p class="hint">아래 항목에서 골라요. 자동은 담당자가 업체 리뷰를 보고 골라요</p>
+  <div class="card fs"><h4>방문 정보·키워드</h4><p class="hint">자동 또는 직접 고르기 중에서 정해 주세요</p>
    <div class="seg" id="kwMode"><button class="on">자동</button><button>직접 고르기</button></div><p class="hint" id="kwH" style="margin-top:8px">자동은 담당자가 업체 리뷰를 보고 골라요.</p>
    <div id="kwBox" style="display:none">${[['음식/가격',['음식이 맛있어요','가성비가 좋아요','양이 많아요','재료가 신선해요','메뉴 구성이 알차요','특별한 메뉴가 있어요']],['분위기',['매장이 청결해요','인테리어가 멋져요','아늑해요','뷰가 좋아요','사진이 잘 나와요']],['서비스',['친절해요','주차하기 편해요','혼밥하기 좋아요','단체모임 하기 좋아요','아이와 가기 좋아요']],['방문 정보',['혼자','친구','연인','가족','동료','점심','저녁','예약 없이 이용','예약 후 이용','바로 입장']]].map(g=>`<div class="kwg"><small>${g[0]}</small><div class="chips">${g[1].map(k=>`<button>${k}</button>`).join('')}</div></div>`).join('')}<p class="hint" style="margin-top:8px"><span id="kwN">0</span>개 골랐어요. 고르지 않은 칸은 자동으로 채워요.</p></div></div>
   <div class="card fs"><h4>리뷰 사진</h4>
    <div class="fld"><label>리뷰당 사진</label><div class="seg" id="phN"><button class="on">사진 없음</button><button>1장</button><button>2장</button></div></div>
    <div id="phBox" style="display:none">
-    <div class="seg" id="phSrc"><button class="on">드라이브 링크</button><button>직접 업로드</button></div>
+    <div class="seg" id="phSrc"><button class="on">드라이브 링크</button><button>담당 PM에게 보내기</button></div>
     <div id="phDrive" class="fld" style="margin-top:12px"><label>구글 드라이브 폴더 링크 <i>*</i></label><div class="row"><input placeholder="https://drive.google.com/drive/folders/..."><button class="btn" onclick="toast('링크는 접수 뒤 담당자가 열어 확인해요')">확인</button></div><p class="hint" style="margin-top:8px">공유는 「링크가 있는 모든 사용자」로 해 주세요. 접수 뒤에는 사진을 바꾸지 마세요.</p></div>
     <div id="phUp" class="drop" style="display:none;margin-top:12px" onclick="toast('사진은 담당 PM에게 보내 주셔도 돼요')">사진은 담당 PM에게 보내 주세요<br><small>jpg, png, webp</small></div>
     <p class="hint" style="margin-top:10px">보내 주신 사진이 리뷰에 돌아가며 쓰여요. 리뷰마다 정하려면 진행 방식을 원고 지정, 날짜 지정, 완전 맞춤으로 골라 주세요.</p>
@@ -387,7 +387,7 @@ dash(){
    <div class="fld"><label>연락처</label><input></div>
    <div class="fld"><label>업체 링크 (선택)</label><input></div></div>
   <div class="card fs"><h4>모집 이미지</h4><p class="hint">썸네일 1장과 상세 사진 최대 2장. 포스팅에 쓰는 사진이 아니라 블로거를 모집할 때 보여 주는 사진이에요.</p>
-   <div class="thumbs"><div class="drop">썸네일 *</div><div class="drop">상세 1</div><div class="drop">상세 2</div></div></div>
+   <p class="hint">썸네일 1장과 상세 사진 최대 2장을 담당 PM에게 보내 주세요.</p></div>
   <div class="card fs"><h4>포스팅 설정</h4>
    <div class="fld"><label>포스팅 유형 <i>*</i></label><div class="seg" data-g="pt"><button class="on">후기성</button><button>정보성</button></div></div>
    <div class="fld"><label>제목 유형 <i>*</i></label><div class="seg" data-g="tt"><button class="on">업체명</button><button>업체명+키워드</button><button>키워드</button></div></div>
@@ -395,21 +395,21 @@ dash(){
    <div class="fld"><label>메인 키워드 <i>*</i><span id="bKwN" style="float:right;color:var(--sub);font-weight:500">0/5</span></label><input id="bKw" placeholder="예: 강남맛집,압구정맛집"><p class="hint" style="margin-top:6px">쉼표(,)로 여러 개를 한 번에 넣을 수 있어요.</p></div>
    <div class="fld"><label>해시태그 <i>*</i><span id="bTagN" style="float:right;color:var(--sub);font-weight:500">0/5</span></label><input id="bTag" placeholder="예: 맛집,고기"><p class="hint" style="margin-top:6px">쉼표(,)나 #으로 여러 개를 넣을 수 있어요. #은 저절로 붙어요.</p></div>
    <div class="fld"><label>업체 정보 <i>*</i></label><textarea id="bInfo" maxlength="2000"></textarea><div class="cnt"><span id="bCnt">0</span> / 2000</div></div></div>
-  <div class="card fs"><h4>배포 이미지 <i style="color:var(--gold);font-style:normal">*</i></h4><div class="seg" id="bImSrc"><button class="on">드라이브 링크</button><button>직접 업로드</button></div>
+  <div class="card fs"><h4>배포 이미지 <i style="color:var(--gold);font-style:normal">*</i></h4><div class="seg" id="bImSrc"><button class="on">드라이브 링크</button><button>담당 PM에게 보내기</button></div>
    <div id="bImDrive" class="fld" style="margin-top:12px"><div class="row"><input placeholder="구글 드라이브 폴더 링크"><button class="btn" onclick="toast('링크는 접수 뒤 담당자가 열어 확인해요')">확인</button></div></div>
    <div id="bImUp" style="display:none;margin-top:12px"><div class="drop" onclick="toast('사진은 담당 PM에게 보내 주셔도 돼요')">사진은 담당 PM에게 보내 주세요<br><small>폴더 1번부터 번호순</small></div>
-    <div class="row" style="margin-top:10px"><button class="btn" onclick="toast('양식 폴더는 담당 PM이 보내 드려요')">양식 폴더 받기</button><button class="btn" onclick="toast('폴더는 담당 PM에게 보내 주셔도 돼요')">양식 폴더 올리기</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="toast('양식 폴더는 담당 PM이 보내 드려요')">양식 폴더 받기</button><button class="btn" onclick="toast('폴더는 담당 PM에게 보내 주셔도 돼요')">양식 폴더 보내기</button></div>
     <p class="hint" style="margin-top:8px">폴더 1번부터 차례로 사진을 넣어 보내 주시면 포스팅마다 다른 사진이 나가요.</p>
     <div class="upst"><div><small>총 용량</small><b>0MB</b></div><div><small>업로드 예상</small><b>~0분</b></div><div><small>총 이미지</small><b>0</b></div><div><small>적정 이미지 수량</small><b id="bNeed">- ~ -장</b></div></div>
-    <div class="must"><b>반드시 읽어 주세요</b><ul><li>최대 업로드 용량은 100MB예요.</li><li>사진 한 장은 10MB까지 올릴 수 있어요.</li><li>넘으면 용량을 줄여서 올려 주세요.</li></ul></div>
-    <details class="agr sw" style="margin-left:0"><summary>중복 방지 포스팅 유의사항</summary><div class="dup"><b>중복 방지 포스팅이란?</b><p>사진과 영상이 겹치지 않게 미리 나눠서 리뷰 글을 배포하는 기능이에요. 블라인드 처리와 누락을 막는 데 도움이 돼요.</p><b>사용 방법</b><p>양식 폴더를 받아서 폴더마다 사진과 영상을 넣고, 상위 폴더째 올려요.</p><b>주의사항</b><ol><li>모든 폴더에 사진이나 영상이 꼭 들어 있어야 해요.</li><li>상품의 사진, 영상 수와 폴더 안 수량이 정확히 같아야 해요.</li><li>설정 실수로 겹친 사진과 영상은 책임지지 않아요.</li></ol><p>예를 들어 스탠다드 20건이면 1~20번 폴더마다 사진 7장을 넣어요. 문제가 생기면 담당 PM에게 말씀해 주세요.</p></div></details></div>
+    <div class="must"><b>반드시 읽어 주세요</b><ul><li>사진은 jpg, png, webp로 보내 주세요.</li><li>폴더 1번부터 번호순으로 나눠 보내 주시면 포스팅마다 다른 사진이 나가요.</li></ul></div>
+    <details class="agr sw" style="margin-left:0"><summary>중복 방지 포스팅 유의사항</summary><div class="dup"><b>중복 방지 포스팅이란?</b><p>사진과 영상이 겹치지 않게 미리 나눠서 리뷰 글을 배포하는 기능이에요. 블라인드 처리와 누락을 막는 데 도움이 돼요.</p><b>사용 방법</b><p>양식 폴더를 받아서 폴더마다 사진과 영상을 넣고, 상위 폴더째 담당 PM에게 보내 주세요.</p><b>주의사항</b><ol><li>모든 폴더에 사진이나 영상이 꼭 들어 있어야 해요.</li><li>상품의 사진, 영상 수와 폴더 안 수량이 정확히 같아야 해요.</li><li>설정 실수로 겹친 사진과 영상은 책임지지 않아요.</li></ol><p>예를 들어 스탠다드 20건이면 1~20번 폴더마다 사진 7장을 넣어요. 문제가 생기면 담당 PM에게 말씀해 주세요.</p></div></details></div>
    <ul class="warn"><li>통으로 보낸 사진은 담당자가 포스팅 수만큼 나눠 써요.</li><li>인물 모자이크는 안 돼요. 폴더 분류 접수는 베이직부터예요(일반배포는 통 이미지만).</li></ul></div>
   <div class="card fs"><h4>진행 방식</h4><div class="modes" data-g="bm">
-   <button class="mode on"><b>간편<em>많이 써요</em></b><span>원고 자동 작성, 사진만 올리면 끝</span></button>
-   <button class="mode"><b>원고 지정</b><span>넣은 원고 그대로 게시, 베이직부터</span></button></div>
+   <button class="mode on"><b>간편<em>많이 써요</em></b><span>원고는 자동으로 쓰고, 사진만 보내 주시면 돼요</span></button>
+   <button class="mode"><b>원고 지정</b><span>접수 뒤 담당 PM에게 보낸 원고 그대로 게시, 베이직부터</span></button></div>
    <div class="pm"><div><small>원고</small><b id="pmS">간편</b></div><div><small>사진</small><b id="pmP">포스팅별 매칭</b></div><div><small>일정</small><b id="pmD">아직 안 정했어요</b></div><div class="ok"><small>설정</small><b>아래에서 바로 정해요</b></div></div>
-   <p class="hint" style="margin-top:8px">원고 수는 모집 인원과 같아요. 원고 N번과 폴더 N번은 번호순으로만 짝지어져요.</p>
-   <div class="fld" style="margin-top:16px"><label>사진 넣는 방식</label><div class="chips" id="bPh"><button class="on">포스팅별 매칭 (추천)</button><button>통으로 올리기</button><button>드라이브 링크</button></div><p class="hint" id="bPhH" style="margin-top:6px">원고마다 사진을 직접 지정해요.</p></div>
+   <p class="hint" style="margin-top:8px">원고 수는 모집 인원과 같아요. 원고 N번과 폴더 N번이 번호순으로 짝지어져요.</p>
+   <div class="fld" style="margin-top:16px"><label>사진 넣는 방식</label><div class="chips" id="bPh"><button class="on">포스팅별 매칭 (추천)</button><button>통으로 올리기</button><button>드라이브 링크</button></div><p class="hint" id="bPhH" style="margin-top:6px">폴더 N번 사진이 원고 N번에 쓰여요.</p></div>
    <div class="fld"><label>모집 기간 <i>*</i></label><div class="row"><input type="date" id="bS"><input type="date" id="bE"></div></div>
    <div class="fld"><label>모집 인원 <i>*</i></label><div class="num">총 <input type="number" id="bQty" value="10" min="1"> 건 &nbsp; 하루 <input type="number" id="bDay" value="1" min="1"> 건씩</div>
     <p class="hint" style="margin-top:6px">하루 오픈 건수가 모자라면 마지막 날 남은 수량이 모두 열려요. 인원을 잘못 넣어 생긴 문제는 책임지지 않아요. 금칙어가 있으면 접수되지 않아요.</p></div></div>
@@ -426,10 +426,10 @@ dash(){
 blog(){return manage('blog')},
 place(){return manage('place')},
 bulk(){
- return `<div class="notice">엑셀 한 장으로 여러 캠페인을 한 번에 접수해요. 한 줄이 캠페인 1건, 최대 100건까지 돼요. 하루 건수와 참고사항까지 한 줄에 써요.</div>
+ return `<div class="notice">CSV 파일이나 시트 붙여넣기로 여러 캠페인을 한 번에 접수해요. 한 줄이 캠페인 1건, 최대 100건까지 돼요. 하루 건수와 참고사항까지 한 줄에 써요.</div>
  <div class="steps" id="stp"><span class="on">① 넣기</span><span>② 검사</span><span>③ 접수</span></div>
  <div class="alert">⚠ 사업자등록번호가 올바르지 않으면 반려돼요. 꼭 확인해 주세요.</div>
- <div class="card sec" style="margin-top:0"><div class="tabs" id="bkT"><button class="on">엑셀 파일로</button><button>시트에서 바로 붙여넣기</button></div>
+ <div class="card sec" style="margin-top:0"><div class="tabs" id="bkT"><button class="on">CSV 파일로</button><button>시트에서 바로 붙여넣기</button></div>
   <div style="padding:20px 22px" id="bkBody"></div></div>
  <div class="card sec" id="bkRes" style="display:none"></div>
  <div class="two">
@@ -459,9 +459,9 @@ point(){
  </div><div>
   <div class="card sec" style="margin-top:0"><div class="hd"><h3>보유 포인트</h3></div><div class="ptbox"><div><span>보유</span><b>${won(S.point)}P</b></div><div><span>누적 충전</span><b>${won(S.charged)}P</b></div><div><span>누적 사용</span><b>${won(S.used)}P</b></div></div></div>
   ${(S.charges||[]).filter(c=>c.st==='대기').length?`<div class="card sec"><div class="hd"><div><h3>입금 확인 중</h3><p>입금이 확인되면 포인트가 들어오고 알려 드려요</p></div></div><div class="tbl"><table style="min-width:0"><thead><tr><th>요청 시각</th><th>입금자명</th><th>포인트</th><th>입금액</th><th>상태</th></tr></thead><tbody>${S.charges.filter(c=>c.st==='대기').map(c=>`<tr><td>${c.t.slice(0,16)}</td><td>${c.name}</td><td>${won(c.pt)}P</td><td>${won(c.won)}원</td><td><span class="st">${c.st}</span></td></tr>`).join('')}</tbody></table></div></div>`:''}
-  <div class="card sec"><div class="hd"><h3>포인트 내역</h3></div><div class="tabs">${['전체','충전','차감','돌려드림'].map((k,i)=>`<button class="${i?'':'on'}">${k} ${k==='전체'?(S.hist||[]).length:(S.hist||[]).filter(h=>h.kind===k).length}</button>`).join('')}</div>
-   ${(S.hist||[]).length?`<div class="tbl"><table style="min-width:0"><thead><tr><th>일시</th><th>구분</th><th>금액</th><th>잔액</th><th>내용</th></tr></thead><tbody>${S.hist.map(h=>`<tr><td>${h.t.slice(0,16)}</td><td><span class="st">${h.kind}</span></td><td style="color:${h.amt<0?'var(--red)':'var(--up)'};font-weight:700">${h.amt>0?'+':''}${won(h.amt)}P</td><td>${won(h.bal)}P</td><td>${h.memo||''}</td></tr>`).join('')}</tbody></table></div>`:
-   `<div class="empty"><span class="ic">P</span><b>아직 포인트 내역이 없어요</b><span>충전, 차감, 복구 내역이 여기에 쌓여요.</span></div>`}</div>
+  <div class="card sec"><div class="hd"><h3>포인트 내역</h3></div><div class="tabs" id="hf">${['전체','충전','차감','돌려드림'].map(k=>`<button class="${k===(window._hf||'전체')?'on':''}" onclick="window._hf='${k}';go()">${k==='돌려드림'?'돌려 드림':k} ${k==='전체'?(S.hist||[]).length:(S.hist||[]).filter(h=>h.kind===k).length}</button>`).join('')}</div>
+   ${(S.hist||[]).length?`<div class="tbl"><table style="min-width:0"><thead><tr><th>일시</th><th>구분</th><th>금액</th><th>잔액</th><th>내용</th></tr></thead><tbody>${S.hist.filter(h=>!window._hf||window._hf==='전체'||h.kind===window._hf).map(h=>`<tr><td>${h.t.slice(0,16)}</td><td><span class="st">${h.kind==='돌려드림'?'돌려 드림':h.kind}</span></td><td style="color:${h.amt<0?'var(--red)':'var(--up)'};font-weight:700">${h.amt>0?'+':''}${won(h.amt)}P</td><td>${won(h.bal)}P</td><td>${h.memo||''}</td></tr>`).join('')}</tbody></table></div>`:
+   `<div class="empty"><span class="ic">P</span><b>아직 포인트 내역이 없어요</b><span>충전, 차감, 돌려 드린 내역이 여기에 쌓여요.</span></div>`}</div>
  </div></div>${FOOT}`;
 },
 api(){return apiPage('blog')},
@@ -579,14 +579,14 @@ function wireManage(){const v=$('#view');v.onclick=(e=>{const b=e.target.closest
 function manage(kind){
  const arr=S[kind],isB=kind==='blog',ST=['전체','대기','승인','진행중','종료','반려'],f=(window._mf||{})[kind]||'전체',hide=x=>f==='전체'||x.st.replace(/ /g,'').includes(f)?'':' style="display:none"';
  const c=k=>k==='전체'?arr.length:arr.filter(x=>x.st.replace(/ /g,'').includes(k)).length;
- const cols=isB?['썸네일','주문번호','상태','캠페인 명','모집 시작','모집 마감','상품 타입','결제액','등록 일자','모집 / 오픈','지원 / 승인대기 / 승인 / 반려','기능']:['주문번호','상태','업체명','작업 시작','작업 종료','진행 방식','결제액','등록 일자','하루 / 총','게시 / 남은','기능'];
- const body=arr.length?arr.map((x,i)=>isB?`<tr${hide(x)}><td>-</td><td>${x.id||'B'+String(arr.length-i).padStart(5,'0')}</td><td><span class="st">${x.st}</span></td><td>${x.name}</td><td>-</td><td>-</td><td>${x.prod}</td><td>${won(x.qty*x.price)}P</td><td>${x.d||'-'}</td><td>${x.qty} / 0</td><td>0 / 0 / 0 / 0</td><td class="acts">${acts('blog',x,i)}</td></tr>`
+ const cols=isB?['썸네일','주문번호','상태','캠페인 명','모집 시작','모집 마감','상품 타입','결제액','등록 일자','모집','게시','기능']:['주문번호','상태','업체명','작업 시작','작업 종료','진행 방식','결제액','등록 일자','하루 / 총','게시 / 남은','기능'];
+ const body=arr.length?arr.map((x,i)=>isB?`<tr${hide(x)}><td>-</td><td>${x.id||'B'+String(arr.length-i).padStart(5,'0')}</td><td><span class="st">${x.st}</span></td><td>${x.name}</td><td>${(x.data&&x.data.start)||'-'}</td><td>${(x.data&&x.data.end)||'-'}</td><td>${x.prod}</td><td>${won(x.qty*x.price)}P</td><td>${x.d||'-'}</td><td>${x.qty}명</td><td>${x.posted||0}편</td><td class="acts">${acts('blog',x,i)}</td></tr>`
   :`<tr${hide(x)}><td>${x.id||'P'+String(arr.length-i).padStart(5,'0')}</td><td><span class="st">${x.st}</span></td><td>${x.name}</td><td>${(x.data&&x.data.start)||'-'}</td><td>${endD(x)}</td><td>${(x.data&&x.data.mode)||'간편'}</td><td>${won(x.qty*x.price)}P</td><td>${x.d||'-'}</td><td>${x.day||'-'} / ${x.qty}</td><td>${x.posted||0} / ${x.qty-(x.posted||0)}</td><td class="acts">${acts('place',x,i)}</td></tr>${(x.posts&&x.posts.length)||mline(x)?`<tr class="prow"${hide(x)}><td colspan="11">${mline(x)?`<span>${mline(x)}</span>${x.posts&&x.posts.length?' · ':''}`:''}${x.posts&&x.posts.length?`<b>게시된 리뷰 ${x.posts.length}편</b>`:''}${(x.posts||[]).map(p=>` <span>${p.n}. ${(p.t||p.date||'').slice(0,16)}${p.url?` <a href="${p.url}" target="_blank">보기</a>`:''}</span>`).join(' ·')}</td></tr>`:''}`).join('')
   :`<tr><td class="none" colspan="${cols.length}"><span>등록된 캠페인이 없습니다.</span></td></tr>`;
- const mcards=`<div class="mcards">${arr.length?arr.map((x,i)=>`<div class="mc"${hide(x)}><div class="r1"><b>${x.id||'-'}</b><span>${x.d||'-'}</span><span class="st">${x.st}</span></div><div class="nm">${x.name}</div><div class="kv2">${isB?`<div>상품<b style="font-size:13px">${x.prod}</b></div><div>모집<b>${x.qty}명</b></div><div>결제<b>${won(x.qty*x.price)}</b></div>`:`<div>게시 / 남은<b>${x.posted||0} / ${x.qty-(x.posted||0)}</b></div><div>하루 / 총<b>${x.day||'-'} / ${x.qty}</b></div><div>결제<b>${won(x.qty*x.price)}</b></div>`}</div>${!isB&&mline(x)?`<div class="pl">${mline(x)}</div>`:''}${!isB&&x.posts&&x.posts.length?`<div class="pl"><b>게시된 리뷰 ${x.posts.length}편</b> ${x.posts.map(p=>`${p.n}. ${(p.t||p.date||'').slice(5,16)}${p.url?` <a href="${p.url}" target="_blank">보기</a>`:''}`).join(' · ')}</div>`:''}${x.st==='반려'&&x.reason?`<div class="pl">반려 사유: ${x.reason}</div>`:''}<div class="ma acts">${acts(kind,x,i)}</div></div>`).join(''):'<div class="empty"><b>등록된 캠페인이 없어요</b></div>'}</div>`;
+ const mcards=`<div class="mcards">${arr.length?arr.map((x,i)=>`<div class="mc"${hide(x)}><div class="r1"><b>${x.id||'-'}</b><span>${x.d||'-'}</span><span class="st">${x.st}</span></div><div class="nm">${x.name}</div><div class="kv2">${isB?`<div>상품<b style="font-size:13px">${x.prod}</b></div><div>모집<b>${x.qty}명</b></div><div>결제<b>${won(x.qty*x.price)}P</b></div>`:`<div>게시 / 남은<b>${x.posted||0} / ${x.qty-(x.posted||0)}</b></div><div>하루 / 총<b>${x.day||'-'} / ${x.qty}</b></div><div>결제<b>${won(x.qty*x.price)}P</b></div>`}</div>${!isB&&mline(x)?`<div class="pl">${mline(x)}</div>`:''}${!isB&&x.posts&&x.posts.length?`<div class="pl"><b>게시된 리뷰 ${x.posts.length}편</b> ${x.posts.map(p=>`${p.n}. ${(p.t||p.date||'').slice(5,16)}${p.url?` <a href="${p.url}" target="_blank">보기</a>`:''}`).join(' · ')}</div>`:''}${x.st==='반려'&&x.reason?`<div class="pl">반려 사유: ${x.reason}</div>`:''}<div class="ma acts">${acts(kind,x,i)}</div></div>`).join(''):'<div class="empty"><b>등록된 캠페인이 없어요</b></div>'}</div>`;
  return `<div class="card sec" style="margin-top:0"><div class="hd"><h3>${isB?'블로그 기자단':'플레이스 리뷰'} 캠페인</h3><a class="more" href="#${kind}-new">＋ 캠페인 만들기</a></div>
  <div class="tabs" id="mf-${kind}">${ST.map(k=>`<button class="${k===f?'on':''}" onclick="window._mf=window._mf||{};window._mf['${kind}']='${k}';go()">${k}(${c(k)})</button>`).join('')}</div>
- <div class="flt"><select><option>10개</option><option>25개</option><option>50개</option><option>100개</option></select><span class="dr"><input type="date"> ~ <input type="date"></span><select><option>전체 기간</option><option>최근 1주일</option><option>최근 1달</option><option>최근 3달</option><option>최근 6개월</option></select><span class="sp"></span>${isB?'':'<button class="btn" onclick="monthReport(\''+kind+'\')">이번 달 리포트</button>'}</div>
+ <div class="flt"><span class="sp"></span>${isB?'':'<button class="btn" onclick="monthReport(\''+kind+'\')">이번 달 리포트</button>'}</div>
  <div id="mrep"></div>${mcards}<div class="tbl"><table><thead><tr>${cols.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>
  ${isB?'':`<details class="agr" style="margin:0 22px 18px"><summary>반려되면 이렇게 보여요</summary><dl class="kv" style="margin:8px 0 0"><dt>주문번호</dt><dd>P00001</dd><dt>반려 사유</dt><dd>사업자등록번호가 플레이스 정보와 달라요</dd><dt>돌려 드린 포인트</dt><dd>반려되면 전액, 진행 중 취소하면 게시되지 않은 수량만큼 포인트로 바로 돌려 드려요</dd></dl></details>`}</div>${FOOT}`;
 }
@@ -616,9 +616,9 @@ place:[
  {req:[SK,['place_link','O','string','네이버 플레이스 주소 또는 번호']],
   res:[['place_id / shop_name / category','string','업체'],['review_count','integer','방문자 리뷰 수'],['keywords / visit_info','array','[{group, items:[{name, count}]}], name 을 캠페인의 keywords, visit_info 에 그대로 넣어요'],['lookup_offline','boolean','true 면 업체 정보 자동 조회가 잠시 안 되는 중이에요. shop_name 을 직접 넣고 keywords 는 비워 보내요'],['notice','string','lookup_offline 일 때 안내 문구']],
   ex:{category:'한식',keywords:[{group:'음식/가격',items:[{count:1736,name:'음식이 맛있어요'},{count:994,name:'고기 질이 좋아요'}]}],place_id:'1234567',review_count:2760,shop_name:'예시 식당',success:true,visit_info:[{group:'방문 시간',items:[{count:40,name:'점심'},{count:55,name:'저녁'}]}],lookup_offline:false,notice:null}},
- {req:[SK],res:[['mode','string','off(평소), block(점검 중, 접수와 수정은 400 MAINTENANCE)'],['message','string','block 일 때 짧은 안내'],['notice','object','reserve 일 때 공지 전체(badge, title, lead, sections, period, closing)']],
+ {req:[SK],res:[['mode','string','off(평소), reserve(예약 접수만 받고 점검 뒤 순서대로 승인), block(점검 중, 접수와 수정은 400 MAINTENANCE)'],['message','string','reserve, block 일 때 짧은 안내'],['notice','object','reserve 일 때 공지 전체(badge, title, lead, sections, period, closing)']],
   ex:{success:true,mode:'reserve',message:'지금 접수하시면 점검이 끝날 때까지 대기 상태로 두었다가 접수 순서대로 승인해요.',notice:{badge:'점검 안내',title:'지금은 예약 접수만 받고 있어요',lead:'...',sections:[{heading:'신규 접수 가능, 즉시 발행 불가',items:[{em:'점검 중에도 접수는 평소와 같아요.',text:' 즉시 발행만 잠시 멈춰요.'}]}],period:'...',closing:'...'}}},
- {req:[SK,['client_order_id','O','string','광고주 주문번호 1~64자. 같은 값과 같은 내용으로 다시 보내면 새로 만들지 않고 기존 캠페인을 돌려줘요(duplicate: true)'],['place_link','O','string','네이버 플레이스 주소 또는 번호, 업체명은 자동으로 채워져요'],['biz_number','O','string','사업자등록번호(번호 검사까지 해요). 올바르지 않은 번호는 반려되고, 포인트는 전액 돌려 드려요'],['shop_name','X','string','업체명을 바꿀 때만'],['ceo_name','O','string','대표자(비면 CEO_REQUIRED)'],['schedule_type','X','string','daily(기본, 시작일부터 하루 N건씩) 또는 date(리뷰마다 날짜)'],['total_count','O (daily)','integer','총 리뷰 수 1~3,000'],['start_date','X','string','시작일 YYYY-MM-DD, 기본 내일'],['day_count','X','integer','하루 리뷰 수 1~100, 기본 1'],['exclude_weekdays','X','string','제외 요일(업체 휴무일) 쉼표 구분, 예) 월,일. 방문일 기준으로 휴무일을 피해 진행해요'],['exclude_times','X','string','제외 시간대 쉼표 구분(아침, 점심, 저녁, 밤)'],['content_type','X','string','guide(기본, 참고사항으로 작성) 또는 script(원고 직접)'],['guide','X','string','참고사항, 한 줄에 하나, 최대 10줄'],['reviews','O (date, script)','json','리뷰마다 [{"date":"2026-12-07","content":"원고","photo_names":"aa.jpg,bb.jpg"}], 날짜 지정은 최대 100건. 방문일은 늘 리뷰 날짜 하루 전이에요. 파일명에서 확장자를 뺀 이름에 마침표가 있으면 접수되지 않아요(PHOTO_NAME_DOT)'],['keywords','X','string','직접 고를 키워드 쉼표 구분(플레이스 확인의 name 그대로), 비우면 자동'],['visit_info','X','string','직접 고를 방문 정보 쉼표 구분'],['photos_per_review','X','integer','리뷰당 사진 수 0~2, 기본 0'],['google_drive_link','O (사진 1장 이상)','string','사진이 든 구글 드라이브 폴더 링크. 공유를 링크가 있는 모든 사용자로 해 주세요. 접수 뒤에는 폴더 사진을 바꾸지 마세요'],['memo','X','string','비고']],
+ {req:[SK,['client_order_id','O','string','광고주 주문번호 1~64자. 같은 값과 같은 내용으로 다시 보내면 새로 만들지 않고 기존 캠페인을 돌려줘요(duplicate: true)'],['place_link','O','string','네이버 플레이스 주소 또는 번호'],['biz_number','O','string','사업자등록번호(번호 검사까지 해요). 올바르지 않은 번호는 반려되고, 포인트는 전액 돌려 드려요'],['shop_name','O','string','플레이스에 적힌 상호'],['ceo_name','O','string','대표자(비면 CEO_REQUIRED)'],['schedule_type','X','string','daily(기본, 시작일부터 하루 N건씩) 또는 date(리뷰마다 날짜)'],['total_count','O (daily)','integer','총 리뷰 수 1~3,000'],['start_date','X','string','시작일 YYYY-MM-DD, 기본 내일'],['day_count','X','integer','하루 리뷰 수 1~100, 기본 1'],['exclude_weekdays','X','string','제외 요일(업체 휴무일) 쉼표 구분, 예) 월,일. 방문일 기준으로 휴무일을 피해 진행해요'],['exclude_times','X','string','제외 시간대 쉼표 구분(아침, 점심, 저녁, 밤)'],['content_type','X','string','guide(기본, 참고사항으로 작성) 또는 script(원고 직접)'],['guide','X','string','참고사항, 한 줄에 하나, 최대 10줄'],['reviews','O (date, script)','json','리뷰마다 [{"date":"2026-12-07","content":"원고","photo_names":"aa.jpg,bb.jpg"}], 날짜 지정은 최대 100건. 방문일은 늘 리뷰 날짜 하루 전이에요. 파일명에서 확장자를 뺀 이름에 마침표가 있으면 접수되지 않아요(PHOTO_NAME_DOT)'],['keywords','X','string','직접 고를 키워드 쉼표 구분(플레이스 확인의 name 그대로), 비우면 자동'],['visit_info','X','string','직접 고를 방문 정보 쉼표 구분'],['photos_per_review','X','integer','리뷰당 사진 수 0~2, 기본 0'],['google_drive_link','O (사진 1장 이상)','string','사진이 든 구글 드라이브 폴더 링크. 공유를 링크가 있는 모든 사용자로 해 주세요. 접수 뒤에는 폴더 사진을 바꾸지 마세요'],['memo','X','string','비고']],
   res:[['success','boolean','true'],['duplicate','boolean','같은 client_order_id 로 다시 보낸 경우 true'],...PR,['point','integer','차감 뒤 보유 포인트']],
   ex:Object.assign({},PX,{point:491000,success:true})},
  {req:[SK,['campaign_ids','X (쿼리)','string','쉼표로 구분한 주문번호 또는 client_order_id(예: P482917365,A-001)']],res:[['orders','array','캠페인 목록'],...PR],
@@ -671,8 +671,8 @@ function wirePoint(){
 }
 function wireBulk(){
  const T=$('#bkT'),B=$('#bkBody');
- const xl=`<div class="two" style="margin-top:0;gap:14px"><div><b>1. 양식 내려받기</b><p style="color:var(--sub);font-size:13.5px;margin:6px 0 12px">예시 한 줄이 든 CSV 양식이에요. 플레이스 링크, 사업자번호, 대표자, 총 수량은 꼭 채워 주세요. 리뷰마다 원고와 날짜를 정하는 캠페인은 검사 뒤 계획표에서 채워요.</p><button class="btn" id="bkDl">양식 내려받기</button></div>
-  <div><b>2. 채운 파일 올리기</b><label class="drop" style="margin-top:10px;display:block"><input type="file" id="bkF" accept=".csv,.xlsx,.xls" hidden><b>눌러서 고르거나 파일을 여기로 끌어다 놓으세요</b>.xlsx · .xls · .csv</label></div></div>`;
+ const xl=`<div class="two" style="margin-top:0;gap:14px"><div><b>1. 양식 내려받기</b><p style="color:var(--sub);font-size:13.5px;margin:6px 0 12px">예시 한 줄이 든 CSV 양식이에요. 플레이스 링크, 사업자번호, 대표자, 업체명, 총 수량은 꼭 채워 주세요. 리뷰마다 원고와 날짜를 정하는 캠페인은 접수 뒤 담당자가 정해요.</p><button class="btn" id="bkDl">양식 내려받기</button></div>
+  <div><b>2. 채운 파일 올리기</b><label class="drop" style="margin-top:10px;display:block"><input type="file" id="bkF" accept=".csv" hidden><b>눌러서 고르거나 파일을 여기로 끌어다 놓으세요</b>엑셀에서 CSV로 저장한 .csv 파일</label></div></div>`;
  const ps=`<p style="color:var(--sub);font-size:13.5px;margin:0 0 10px">쓰던 엑셀이나 구글 시트에서 칸을 아래 순서로 맞춘 뒤 복사해서 Ctrl+V(맥은 ⌘+V)로 붙여넣으세요. 첫 줄이 제목 줄이면 건너뛰어요. 칸 순서는 플레이스 링크, 사업자번호, 대표자, 업체명, 총 수량, 방식, 시작일, 하루 수, 참고사항이에요.</p><textarea id="bkP" class="inp" style="width:100%;min-height:160px" placeholder="플레이스 링크	사업자번호	대표자	업체명	총 수량"></textarea><button class="btn pri" style="margin-top:12px" id="bkC">검사하기</button>`;
  const show=i=>{B.innerHTML=i?ps:xl;bind()};
  const parse=txt=>{const ls=txt.replace(/^\ufeff/,'').trim().split(/\r?\n/).filter(l=>l.trim());if(!ls.length)return [];const sp=l=>l.split(/\t|,/).map(x=>x.trim().replace(/^"|"$/g,''));let rows=ls.map(sp);if(rows[0].some(c=>/링크|사업자|수량|업체/.test(c)))rows=rows.slice(1);
