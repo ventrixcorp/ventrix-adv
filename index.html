@@ -7,6 +7,7 @@
 <title>벤트릭스 광고주 센터</title>
 <link rel="icon" href="logo.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
 <meta name="theme-color" content="#253F61">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -94,7 +95,7 @@ input,textarea,select{font:inherit;color:inherit}
 .nt a.more{display:block;padding:10px 22px 14px;text-align:right;font-weight:700;color:var(--navy)}
 .errlog{margin:0 22px 14px;font-size:12.5px;color:var(--sub);line-height:1.8}.errlog code{background:#F6F8FC;padding:1px 6px;border-radius:4px;color:#8a1f1f}.tabs em.lack{font-style:normal;color:#8a5a00;background:#FFF3C4;border-radius:6px;padding:1px 6px;font-size:11px;margin-left:4px}
 .form{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
-.fs{padding:22px;margin-bottom:16px}
+.fs{padding:22px;margin-bottom:16px;min-width:0}.form>*{min-width:0}
 .fs h4{font-size:15.5px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .fs h4:before{content:"✓";width:20px;height:20px;border-radius:50%;background:var(--gold);color:#1d1d1d;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
 .fs .hint{font-size:12.5px;color:var(--sub);margin:-6px 0 12px}
@@ -121,6 +122,7 @@ input,textarea,select{font:inherit;color:inherit}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{border:1.5px solid var(--line);border-radius:30px;padding:9px 16px;font-size:13.5px;font-weight:600;background:#fff}
 .seg button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+#phN,#kwMode{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--soft);border-radius:12px;padding:4px}#phN button,#kwMode button{height:44px;border:0;border-radius:9px;background:transparent;padding:0 8px;font-size:14px}#phN button.on,#kwMode button.on{background:var(--navy);color:#fff}
 .modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .mode{border:1.5px solid var(--line);border-radius:12px;padding:14px;text-align:left;background:#fff}
 .mode{position:relative;padding-left:44px}.mode:before{content:"";position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;border:2px solid var(--line);border-radius:50%;background:#fff}.mode.on{border-color:var(--navy);border-width:2px;background:#F5F7FB;box-shadow:none}.mode.on:before{border-color:var(--navy);background:radial-gradient(var(--navy) 42%,#fff 48%)}
@@ -238,7 +240,7 @@ body.opsmode .side,body.opsmode .dim{display:none}body.opsmode .main{margin-left
 .dgrid>div>.card+.card{margin-top:20px}
 .avatar{width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}
 @media(max-width:760px){.kv{grid-template-columns:110px 1fr}.kv>*{padding:11px 14px}.code{margin:0 14px 14px}}
-@media(max-width:980px){.dgrid{grid-template-columns:1fr;gap:20px}.grid4{grid-template-columns:repeat(2,1fr)}.two,.form{grid-template-columns:1fr}.sum{position:static}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.dgrid{grid-template-columns:1fr;gap:20px}.grid4{grid-template-columns:repeat(2,1fr)}.two,.form{grid-template-columns:minmax(0,1fr)}.sum{position:static}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
 .side{transform:translateX(-100%)}.side.open{transform:none}.dim.open{display:block}
 .main{margin-left:0}.top{padding:0 14px}.top .burger{display:inline-flex}
@@ -303,7 +305,7 @@ let busy=false,_bt=0;const guard=async f=>{if(busy)return toast('처리 중이�
 const won=n=>Number(n||0).toLocaleString('ko-KR');
 const $=s=>document.querySelector(s);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
-const NOTICES=[['공지','벤트릭스 광고주 센터 오픈 안내','12.04','2026.12.04','블로그 기자단과 플레이스 리뷰 캠페인을 한 화면에서 만들고 관리할 수 있어요. 문의는 담당 PM에게 주세요.'],['안내','플레이스 리뷰 캠페인 건당 접수 시작','12.04','2026.12.04','영수증 인증 플레이스 리뷰를 건당 1,000P에 접수해요. CSV 파일이나 붙여넣기로 여러 캠페인을 한 번에 넣는 대량 등록도 열었어요.'],['안내','블로그 기자단 상품 6종 안내','12.04','2026.12.04','일반배포부터 슈프림배포까지 6종을 운영해요. 상품별 글자수와 이미지 수는 캠페인 만들기 화면에서 확인해 주세요.']];
+const NOTICES=[['공지','벤트릭스 광고주 센터 오픈 안내','12.04','2026.12.04','블로그 기자단과 플레이스 리뷰 캠페인을 한 화면에서 만들고 관리할 수 있어요. 문의는 담당 PM에게 주세요.'],['안내','플레이스 리뷰 캠페인 건당 접수 시작','12.04','2026.12.04','영수증 인증 플레이스 리뷰를 건당 1,000P에 접수해요. 엑셀 파일이나 붙여넣기로 여러 캠페인을 한 번에 넣는 대량 등록도 열었어요.'],['안내','블로그 기자단 상품 6종 안내','12.04','2026.12.04','일반배포부터 슈프림배포까지 6종을 운영해요. 상품별 글자수와 이미지 수는 캠페인 만들기 화면에서 확인해 주세요.']];
 const BLOG=[
  {k:'일반배포',d:'당일',c:700,i:7,g:'일반~준최5',p:1000},
  {k:'베이직',d:'당일',c:500,i:5,g:'준최 2~5',p:1200},
@@ -311,7 +313,7 @@ const BLOG=[
  {k:'프리미엄',d:'당일',c:1000,i:10,g:'준최 2~5',p:2200},
  {k:'최블배포',d:'당일',c:1500,i:17,g:'최적 2~3',p:28000},
  {k:'슈프림배포',d:'익일',c:2000,i:20,g:'준최 4~7',p:3000,n:1}];
-const TT={dash:'대시보드','blog-new':'블로그 캠페인 만들기',blog:'블로그 캠페인 관리','place-new':'플레이스 캠페인 만들기',place:'리뷰 캠페인 관리',point:'포인트 충전',notice:'공지사항',bulk:'플레이스 대량 등록',api:'블로그 기자단 API','api-place':'플레이스 리뷰 API',my:'마이 페이지',privacy:'개인정보처리방침',rule:'이용약관',nd:'공지사항',login:'로그인',register:'회원가입',ops:'집행(벤트릭스 내부)'};
+const TT={dash:'대시보드','blog-new':'블로그 만들기',blog:'블로그 캠페인 관리','place-new':'플레이스 만들기',place:'리뷰 캠페인 관리',point:'포인트 충전',notice:'공지사항',bulk:'대량 등록',api:'블로그 기자단 API','api-place':'플레이스 리뷰 API',my:'마이 페이지',privacy:'개인정보처리방침',rule:'이용약관',nd:'공지사항',login:'로그인',register:'회원가입',ops:'집행(벤트릭스 내부)'};
 const FOOT=`<div class="foot"><img src="logo.png" alt="VENTRIX"><p class="ty">감사합니다.</p><p>치열한 고민과 차별화된 전략으로, 귀사의 브랜드 가치를 결과로 증명하겠습니다.</p><span>문의하실 점이 있으시면 언제든 연락 부탁드립니다.</span><div class="ci">김용찬 PM 010-6573-8901 | kyc20kr@ventrix.kr<br>대전광역시 월평북로 85, 419-1 | 사업자등록번호 182-03-03289</div><div class="lk"><a href="#privacy">개인정보처리방침</a><a href="#rule">이용약관</a></div></div>`;
 
 function kpi(lb,v,u,s){return `<div class="card kpi"><span class="lb">${lb}</span><div class="v">${v}<small>${u}</small></div><div class="s">${s}</div></div>`}
@@ -443,10 +445,10 @@ dash(){
 blog(){return manage('blog')},
 place(){return manage('place')},
 bulk(){
- return `<div class="notice">CSV 파일이나 시트 붙여넣기로 여러 캠페인을 한 번에 접수해요. 한 줄이 캠페인 1건, 최대 100건까지 돼요. 하루 건수와 참고사항까지 한 줄에 써요.</div>
+ return `<div class="notice">엑셀 파일이나 시트 붙여넣기로 여러 캠페인을 한 번에 접수해요. 한 줄이 캠페인 1건, 최대 100건까지 돼요. 하루 건수와 참고사항까지 한 줄에 써요.</div>
  <div class="steps" id="stp"><span class="on">① 넣기</span><span>② 검사</span><span>③ 접수</span></div>
  <div class="alert">⚠ 사업자등록번호가 올바르지 않으면 반려돼요. 꼭 확인해 주세요.</div>
- <div class="card sec" style="margin-top:0"><div class="tabs" id="bkT"><button class="on">CSV 파일로</button><button>시트에서 바로 붙여넣기</button></div>
+ <div class="card sec" style="margin-top:0"><div class="tabs" id="bkT"><button class="on">엑셀 파일로</button><button>시트에서 바로 붙여넣기</button></div>
   <div style="padding:20px 22px" id="bkBody"></div></div>
  <div class="card sec" id="bkRes" style="display:none"></div>
  <div class="two">
@@ -687,8 +689,8 @@ function wirePoint(){
 }
 function wireBulk(){
  const T=$('#bkT'),B=$('#bkBody');
- const xl=`<div class="two" style="margin-top:0;gap:14px"><div><b>1. 양식 내려받기</b><p style="color:var(--sub);font-size:13.5px;margin:6px 0 12px">예시 한 줄이 든 CSV 양식이에요. 플레이스 링크, 사업자번호, 대표자, 업체명, 총 수량은 꼭 채워 주세요. 리뷰마다 원고와 날짜를 정하는 캠페인은 접수 뒤 담당 PM에게 보내 주세요.</p><button class="btn pri" id="bkDl" style="width:100%;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>양식 내려받기</button></div>
-  <div><b>2. 채운 파일 올리기</b><label class="drop" style="margin-top:10px;display:block"><input type="file" id="bkF" accept=".csv" hidden><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 8px"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><b>눌러서 고르거나 파일을 여기로 끌어다 놓으세요</b>엑셀에서 CSV로 저장한 .csv 파일</label></div></div>`;
+ const xl=`<div class="two" style="margin-top:0;gap:14px"><div><b>1. 양식 내려받기</b><p style="color:var(--sub);font-size:13.5px;margin:6px 0 12px">예시 한 줄이 든 양식이에요. 엑셀에서 열어 채우고 그대로 올리면 돼요. 플레이스 링크, 사업자번호, 대표자, 업체명, 총 수량은 꼭 채워 주세요. 리뷰마다 원고와 날짜를 정하는 캠페인은 접수 뒤 담당 PM에게 보내 주세요.</p><button class="btn pri" id="bkDl" style="width:100%;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>양식 내려받기</button></div>
+  <div><b>2. 채운 파일 올리기</b><label class="drop" style="margin-top:10px;display:block"><input type="file" id="bkF" accept=".csv,.xlsx,.xls" hidden><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 8px"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><b>눌러서 고르거나 파일을 여기로 끌어다 놓으세요</b>.xlsx · .csv 파일</label></div></div>`;
  const ps=`<p style="color:var(--sub);font-size:13.5px;margin:0 0 10px">쓰던 엑셀이나 구글 시트에서 칸을 아래 순서로 맞춘 뒤 복사해서 Ctrl+V(맥은 ⌘+V)로 붙여넣으세요. 첫 줄이 제목 줄이면 건너뛰어요. 칸 순서는 플레이스 링크, 사업자번호, 대표자, 업체명, 총 수량, 방식, 시작일, 하루 수, 참고사항이에요.</p><textarea id="bkP" class="inp" style="width:100%;min-height:160px" placeholder="플레이스 링크	사업자번호	대표자	업체명	총 수량"></textarea><button class="btn pri" style="margin-top:12px" id="bkC">검사하기</button>`;
  const show=i=>{B.innerHTML=i?ps:xl;bind()};
  const parse=txt=>{const ls=txt.replace(/^\ufeff/,'').trim().split(/\r?\n/).filter(l=>l.trim());if(!ls.length)return [];const sp=l=>l.split(/\t|,/).map(x=>x.trim().replace(/^"|"$/g,''));let rows=ls.map(sp);if(rows[0].some(c=>/링크|사업자|수량|업체/.test(c)))rows=rows.slice(1);
@@ -699,7 +701,7 @@ function wireBulk(){
    [...steps].forEach((x,i)=>x.classList.toggle('on',i===2));toast(`${n}건 접수했어요${fail.length?`, ${fail.length}건은 접수되지 않았어요`:''}`);if(fail.length)alert('접수되지 않은 줄\n'+fail.join('\n'));if(n)location.hash='#place'})}};
  const bind=()=>{const d=$('#bkDl');if(d)d.onclick=()=>{const csv='\ufeff번호,플레이스 링크,사업자번호,대표자,업체명,총 수량,방식,시작일,하루 수,참고사항\n1,https://m.place.naver.com/place/1234567890,123-45-67890,홍길동,예시 식당,30,간편,,3,\n';
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='벤트릭스_플레이스리뷰_대량등록_양식.csv';a.click()};
-  const f=$('#bkF');if(f)f.onchange=()=>{const r=new FileReader();r.onload=()=>check(String(r.result));r.readAsText(f.files[0])};
+  const f=$('#bkF');if(f)f.onchange=()=>{const file=f.files[0];if(!file)return;const r=new FileReader();if(/\.xlsx?$/i.test(file.name)){if(!window.XLSX)return toast('엑셀 읽기 모듈을 아직 불러오지 못했어요. 잠시 뒤 다시 올리거나 CSV로 저장해 올려 주세요');r.onload=()=>{try{const wb=XLSX.read(new Uint8Array(r.result),{type:'array'});check(XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]]))}catch(e){toast('엑셀 파일을 읽지 못했어요. 첫 시트에 표가 있는지 확인해 주세요')}};r.readAsArrayBuffer(file)}else{r.onload=()=>check(String(r.result));r.readAsText(file)}};
   const c=$('#bkC');if(c)c.onclick=()=>check($('#bkP').value)};
  T.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...T.children].forEach(x=>x.classList.toggle('on',x===b));show([...T.children].indexOf(b))});show(0);
 }
