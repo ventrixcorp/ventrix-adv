@@ -297,26 +297,26 @@ const TT={dash:'대시보드','blog-new':'블로그 캠페인 만들기',blog:'�
 const FOOT=`<div class="foot"><img src="logo.png" alt="VENTRIX"><p class="ty">감사합니다.</p><p>치열한 고민과 차별화된 전략으로, 귀사의 브랜드 가치를 결과로 증명하겠습니다.</p><span>문의하실 점이 있으시면 언제든 연락 부탁드립니다.</span><div class="ci">김용찬 PM 010-6573-8901 | kyc20kr@ventrix.kr<br>대전광역시 월평북로 85, 419-1 | 사업자등록번호 182-03-03289</div><div class="lk"><a href="#privacy">개인정보처리방침</a><a href="#rule">이용약관</a></div></div>`;
 
 function kpi(lb,v,u,s){return `<div class="card kpi"><span class="lb">${lb}</span><div class="v">${v}<small>${u}</small></div><div class="s">${s}</div></div>`}
-function cnt(arr,st){return arr.filter(c=>c.st===st).length}
+const nst=v=>String(v||'').replace(/ /g,'');function cnt(arr,st){return arr.filter(c=>nst(c.st)===nst(st)).length}
 
 const V={
 dash(){
- const pl=S.place.filter(c=>c.st==='진행 중');const left=pl.reduce((a,c)=>a+c.qty,0);
+ const pl=S.place.filter(c=>['진행중','승인','일시중지'].includes(nst(c.st)));const left=pl.reduce((a,c)=>a+Math.max(0,c.qty-(c.posted||0)),0);const td=new Date().toISOString().slice(0,10);const todayP=pl.reduce((a,c)=>a+((c.posts||[]).filter(p=>(p.t||'').slice(0,10)===td).length),0);
  return `<div class="hello"><h2>${S.name}님, 안녕하세요</h2><p>오늘 처리할 일과 진행 상황을 한눈에 확인하세요.</p></div>
  <div class="acts"><a class="btn" href="#place-new">＋ 플레이스 리뷰 캠페인 만들기</a><a class="btn pri" href="#blog-new">＋ 블로그 캠페인 만들기</a></div>
  <div class="grid4">
   ${kpi('보유 포인트',won(S.point),'P',`누적 충전 ${won(S.charged)}P · <a href="#point">충전</a>`)}
   ${kpi('승인 처리 대기',0,'명','기다리는 콘텐츠가 없어요')}
-  ${kpi('진행 중 블로그 캠페인',cnt(S.blog,'진행 중'),'개',`승인 대기 ${cnt(S.blog,'승인 대기')} · 반려 ${cnt(S.blog,'반려')}`)}
-  ${kpi('플레이스 리뷰 진행',pl.length,'건',`남은 리뷰 ${left} · 오늘 게시 0`)}
+  ${kpi('진행 중 블로그 캠페인',cnt(S.blog,'진행중'),'개',`승인 대기 ${cnt(S.blog,'대기')} · 반려 ${cnt(S.blog,'반려')}`)}
+  ${kpi('플레이스 리뷰 진행',pl.length,'건',`남은 리뷰 ${left} · 오늘 게시 ${todayP}`)}
  </div>
  <div class="dgrid"><div>
  <div class="card sec"><div class="hd"><div><h3>처리할 일</h3><p>블로거가 제출한 콘텐츠를 승인하거나 반려해 주세요</p></div></div>
   <div class="empty"><span class="ic">✓</span><b>모두 처리했어요</b><span>새로 제출된 콘텐츠가 생기면 여기에 보여요.</span></div></div>
  <div class="card sec"><div class="hd"><h3>블로그 기자단 캠페인</h3><a class="more" href="#blog">전체 보기 ›</a></div>
-  <div class="stat5">${['승인 대기','승인','진행 중','반려','종료'].map(k=>`<a href="#blog"><span>${k}</span><b>${cnt(S.blog,k)}</b></a>`).join('')}</div></div>
+  <div class="stat5">${[['대기','승인 대기'],['승인','승인'],['진행중','진행 중'],['반려','반려'],['종료','종료']].map(([k,l])=>`<a href="#blog"><span>${l}</span><b>${cnt(S.blog,k)}</b></a>`).join('')}</div></div>
   <div class="card sec"><div class="hd"><h3>플레이스 리뷰 진행 중인 캠페인</h3><a class="more" href="#place">전체 보기 ›</a></div>
-   ${pl.length?`<div class="list">${pl.map(c=>`<a href="#place"><span class="tag">영수증</span>${c.name}<time>${c.qty}건</time></a>`).join('')}</div>`:
+   ${pl.length?`<div class="list">${pl.map(c=>`<a href="#place"><span class="tag">${nst(c.st)==='진행중'?'진행중':c.st}</span>${c.name}${mline(c)?`<small style="display:block;color:var(--sub);font-size:12px;margin-top:2px">${mline(c)}</small>`:''}<time>${c.posted||0} / ${c.qty}건</time></a>`).join('')}</div>`:
    `<div class="empty"><span class="ic">＋</span><b>진행 중인 플레이스 리뷰가 없어요</b><span>영수증 인증 리뷰를 건당 캠페인할 수 있어요.</span><a class="btn pri" style="margin-top:16px" href="#place-new">캠페인 만들기</a></div>`}</div>
  </div>
  <div>
