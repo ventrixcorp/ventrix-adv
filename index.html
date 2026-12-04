@@ -690,7 +690,7 @@ function wireBulk(){
 function seg(){document.querySelectorAll('.seg,.modes').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!g.contains(b))return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}))}
 function fmt(d){return `${d.getMonth()+1}월 ${d.getDate()}일(${'일월화수목금토'[d.getDay()]})`}
 function wirePlace(){
- const st=$('#pStart');const t=new Date();t.setDate(t.getDate()+1);st.value=t.toISOString().slice(0,10);
+ const st=$('#pStart');const t=new Date(kstDate());t.setDate(t.getDate()+1);st.value=t.toISOString().slice(0,10);
  const up=()=>{const q=+$('#pQty').value||0,d=+$('#pDay').value||1,s=new Date(st.value);const e=new Date(s);e.setDate(e.getDate()+Math.ceil(q/d)-1);
   $('#sName').textContent=$('#pName').value||'-';$('#sTerm').textContent=`${fmt(s)} ~ ${fmt(e)}`;$('#sQty').textContent=`${q}건 × 1,000P`;
   const tot=q*1000;$('#sTot').textContent=won(tot)+'P';$('#sLack').innerHTML=tot>S.point?`${won(tot-S.point)}P 부족해요. <a href="#point" style="text-decoration:underline">충전하기</a>`:''};
@@ -749,7 +749,7 @@ function wireBlog(){
  document.querySelector('.modes[data-g="bm"]').addEventListener('click',()=>setTimeout(up,0));
  const cnt5=(i,n)=>$(i).addEventListener('input',e=>{const k=e.target.value.split(/[,#]/).map(x=>x.trim()).filter(Boolean);$(n).textContent=Math.min(k.length,5)+'/5';$(n).style.color=k.length>5?'#d93025':''});
  cnt5('#bKw','#bKwN');cnt5('#bTag','#bTagN');
- const t=new Date();t.setDate(t.getDate()+1);const f=d=>d.toISOString().slice(0,10);$('#bS').value=f(t);
+ const t=new Date(kstDate());t.setDate(t.getDate()+1);const f=d=>d.toISOString().slice(0,10);$('#bS').value=f(t);
  const fit=()=>{const q=+$('#bQty').value||0,d=Math.max(1,+$('#bDay').value||1),e=new Date($('#bS').value);if(isNaN(e))return;e.setDate(e.getDate()+Math.ceil(q/d)-1);$('#bE').value=f(e)};
  const md=v=>{const x=new Date(v);return isNaN(x)?'':(x.getMonth()+1)+'월 '+x.getDate()+'일'};
  const nxt=()=>{$('#sTerm').textContent=$('#bS').value&&$('#bE').value?md($('#bS').value)+' ~ '+md($('#bE').value):'-';$('#pmD').textContent=$('#bS').value&&$('#bE').value?md($('#bS').value)+' ~ '+md($('#bE').value):'아직 안 정했어요';
