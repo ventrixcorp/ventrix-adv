@@ -182,7 +182,6 @@ body.opsmode .side,body.opsmode .dim{display:none}body.opsmode .main{margin-left
 .mcards{display:none;padding:0 14px 14px}.mc{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;background:#fff}.mc .r1{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub)}.mc .r1 b{color:var(--navy);font-size:14px}.mc .r1 .st{margin-left:auto}.mc .nm{font-size:16px;font-weight:700;color:var(--navy);margin:8px 0 10px}.mc .kv2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.mc .kv2 div{background:#F6F8FC;border-radius:8px;padding:8px 10px;font-size:11.5px;color:var(--sub)}.mc .kv2 div b{display:block;font-size:16px;color:var(--navy);margin-top:2px}.mc .ma{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}.mc .ma:has(>.muted:only-child){display:none}.mc.off{background:#F6F8FC}.mc.off .nm,.mc.off .kv2 b{color:var(--sub)}.mc.off .kv2 div{background:#fff}
 .st[data-s="진행중"]{background:#E9ECF7;color:var(--navy)}.st[data-s="대기"]{background:#FFF3C4;color:#8a5a00}.st[data-s="승인"]{background:#E6F4EA;color:#1e7b34}.st[data-s="취소"],.st[data-s="종료"]{background:#EEF0F3;color:#7a8190}.st[data-s="반려"]{background:#FDECEC;color:#C62828}.mc .pl{margin-top:8px;font-size:12px;color:var(--sub);line-height:1.8}.mc .pl b{color:var(--navy)}.mc .pl a{text-decoration:underline;color:var(--navy)}
 @media(max-width:760px){.tbl{display:none}.mcards{display:block}.flt .dr,.flt select:first-child{display:none}}
-.upst{display:none}
 .bnrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
 .bnrs a{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,var(--navy),#3A5A84);color:#fff;text-decoration:none;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
 .bnrs a:after{content:"";position:absolute;right:-26px;top:-26px;width:92px;height:92px;border-radius:50%;border:14px solid rgba(244,180,0,.28);box-sizing:border-box}
@@ -341,14 +340,14 @@ dash(){
    <div class="fld"><label>대표자 <i>*</i></label><input id="pCeo"></div>
    <div class="fld"><label>카테고리</label><input placeholder="예: 한식, 고깃집"></div></div>
   <div class="card fs"><h4>방문 정보·키워드</h4><p class="hint">자동 또는 직접 고르기 중에서 정해 주세요</p>
-   <div class="seg" id="kwMode"><button class="on">자동</button><button>직접 고르기</button></div><p class="hint" id="kwH" style="margin-top:8px">자동은 담당자가 업체 리뷰를 보고 골라요.</p>
+   <div class="seg" id="kwMode"><button class="on">자동</button><button>직접 고르기</button></div><p class="hint" id="kwH" style="margin-top:8px">자동은 담당 PM이 업체 리뷰를 보고 골라요.</p>
    <div id="kwBox" style="display:none">${[['음식/가격',['음식이 맛있어요','가성비가 좋아요','양이 많아요','재료가 신선해요','메뉴 구성이 알차요','특별한 메뉴가 있어요']],['분위기',['매장이 청결해요','인테리어가 멋져요','아늑해요','뷰가 좋아요','사진이 잘 나와요']],['서비스',['친절해요','주차하기 편해요','혼밥하기 좋아요','단체모임 하기 좋아요','아이와 가기 좋아요']],['방문 정보',['혼자','친구','연인','가족','동료','점심','저녁','예약 없이 이용','예약 후 이용','바로 입장']]].map(g=>`<div class="kwg"><small>${g[0]}</small><div class="chips">${g[1].map(k=>`<button>${k}</button>`).join('')}</div></div>`).join('')}<p class="hint" style="margin-top:8px"><span id="kwN">0</span>개 골랐어요. 고르지 않은 칸은 자동으로 채워요.</p></div></div>
   <div class="card fs"><h4>리뷰 사진</h4>
    <div class="fld"><label>리뷰당 사진</label><div class="seg" id="phN"><button class="on">사진 없음</button><button>1장</button><button>2장</button></div></div>
    <div id="phBox" style="display:none">
     <div class="seg" id="phSrc"><button class="on">드라이브 링크</button><button>담당 PM에게 보내기</button></div>
-    <div id="phDrive" class="fld" style="margin-top:12px"><label>구글 드라이브 폴더 링크 <i>*</i></label><div class="row"><input placeholder="https://drive.google.com/drive/folders/..."><button class="btn" onclick="toast('링크는 접수 뒤 담당자가 열어 확인해요')">확인</button></div><p class="hint" style="margin-top:8px">공유는 「링크가 있는 모든 사용자」로 해 주세요. 접수 뒤에는 사진을 바꾸지 마세요.</p></div>
-    <div id="phUp" class="drop" style="display:none;margin-top:12px" onclick="toast('사진은 담당 PM에게 보내 주셔도 돼요')">사진은 담당 PM에게 보내 주세요<br><small>jpg, png, webp</small></div>
+    <div id="phDrive" class="fld" style="margin-top:12px"><label>구글 드라이브 폴더 링크 <i>*</i></label><div class="row"><input placeholder="https://drive.google.com/drive/folders/..."><button class="btn" onclick="toast('링크는 접수 뒤 담당 PM이 열어 확인해요')">확인</button></div><p class="hint" style="margin-top:8px">공유는 「링크가 있는 모든 사용자」로 해 주세요. 접수 뒤에는 사진을 바꾸지 마세요.</p></div>
+    <div id="phUp" class="drop" style="display:none;margin-top:12px" onclick="toast('사진은 담당 PM에게 보내 주세요')">사진은 담당 PM에게 보내 주세요<br><small>jpg, png, webp</small></div>
     <p class="hint" style="margin-top:10px">보내 주신 사진이 리뷰에 돌아가며 쓰여요. 리뷰마다 정하려면 진행 방식을 원고 지정, 날짜 지정, 완전 맞춤으로 골라 주세요.</p>
    </div></div>
   <div class="card fs"><h4>진행 방식</h4>
@@ -379,11 +378,11 @@ dash(){
  return `<div class="notice">익일 구동 접수 마감은 오후 5시 30분이에요. 글자수는 공백 포함이에요.</div>
  <div class="form"><div>
   <div class="card fs"><h4>상품 선택</h4><div class="prods" id="bProds">${BLOG.map((b,i)=>`<button class="prod${i?'':' on'}" data-i="${i}"><b>${b.k}</b>${b.n?'<em>NEW</em>':''}<ul><li>실리뷰어 · ${b.d}</li><li>글자수 ${b.c} · 이미지 ${b.i}장</li><li>${b.g}</li></ul><div class="pr">${won(b.p)}P</div></button>`).join('')}</div>
-   <ul class="warn"><li>제목 검색에 노출되지 않았다는 이유만으로는 반려되지 않아요.</li><li>어느 상품도 노출을 보장하지 않아요.</li><li>제출된 콘텐츠는 벤트릭스가 검수해 게시해요.</li></ul>
+   <ul class="warn"><li>제목 검색에 노출되지 않았다는 이유만으로는 반려되지 않아요.</li><li>어느 상품도 노출을 보장하지 않아요.</li><li>블로거가 제출한 콘텐츠는 벤트릭스가 검수한 뒤 승인해요.</li></ul>
    <details class="agr sw"><summary>최블배포 주의사항</summary><ul class="warn"><li>당일 구동 마감은 오후 2시예요.</li><li>주말과 공휴일 배포는 일정에 맞춰 발행되도록 애쓰지만 100% 정확하지 않을 수 있어요.</li><li>맛집과 일반 키워드는 제외예요. 꼭 먼저 담당 PM에게 문의해 주세요.</li></ul></details>
    <details class="agr sw"><summary>슈프림배포 주의사항</summary><ul class="warn"><li>사진과 업체 정보가 어긋나지 않게 해 주세요.</li><li>통이미지, 이미지 묶음 모두 돼요.</li><li>키워드 상위 노출 보장형이 아니에요.</li></ul></details></div>
   <div class="card fs"><h4>업체 정보</h4>
-   <div class="fld"><label>플레이스 링크 <small style="color:var(--sub);font-weight:500">스마트스토어 상품 링크는 받지 않아요</small></label><div class="row"><input placeholder="https://m.place.naver.com/..."><button class="btn" onclick="toast('링크는 접수 뒤 담당자가 열어 확인해요')">확인</button></div></div>
+   <div class="fld"><label>플레이스 링크 <small style="color:var(--sub);font-weight:500">스마트스토어 상품 링크는 받지 않아요</small></label><div class="row"><input placeholder="https://m.place.naver.com/..."><button class="btn" onclick="toast('링크는 접수 뒤 담당 PM이 열어 확인해요')">확인</button></div></div>
    <div class="fld"><label>업체명 <i>*</i></label><input id="bName"></div>
    <div class="fld"><label>업체 주소</label><input></div>
    <div class="fld"><label>연락처</label><input></div>
@@ -397,16 +396,16 @@ dash(){
    <div class="fld"><label>해시태그 <i>*</i><span id="bTagN" style="float:right;color:var(--sub);font-weight:500">0/5</span></label><input id="bTag" placeholder="예: 맛집,고기"><p class="hint" style="margin-top:6px">쉼표(,)나 #으로 여러 개를 넣을 수 있어요. #은 저절로 붙어요.</p></div>
    <div class="fld"><label>업체 정보 <i>*</i></label><textarea id="bInfo" maxlength="2000"></textarea><div class="cnt"><span id="bCnt">0</span> / 2000</div></div></div>
   <div class="card fs"><h4>배포 이미지 <i style="color:var(--gold);font-style:normal">*</i></h4><div class="seg" id="bImSrc"><button class="on">드라이브 링크</button><button>담당 PM에게 보내기</button></div>
-   <div id="bImDrive" class="fld" style="margin-top:12px"><div class="row"><input placeholder="구글 드라이브 폴더 링크"><button class="btn" onclick="toast('링크는 접수 뒤 담당자가 열어 확인해요')">확인</button></div></div>
-   <div id="bImUp" style="display:none;margin-top:12px"><div class="drop" onclick="toast('사진은 담당 PM에게 보내 주셔도 돼요')">사진은 담당 PM에게 보내 주세요<br><small>폴더 1번부터 번호순</small></div>
-    <div class="row" style="margin-top:10px"><button class="btn" onclick="toast('양식 폴더는 담당 PM이 보내 드려요')">양식 폴더 받기</button><button class="btn" onclick="toast('폴더는 담당 PM에게 보내 주셔도 돼요')">양식 폴더 보내기</button></div>
+   <div id="bImDrive" class="fld" style="margin-top:12px"><div class="row"><input placeholder="구글 드라이브 폴더 링크"><button class="btn" onclick="toast('링크는 접수 뒤 담당 PM이 열어 확인해요')">확인</button></div></div>
+   <div id="bImUp" style="display:none;margin-top:12px"><div class="drop" onclick="toast('사진은 담당 PM에게 보내 주세요')">사진은 담당 PM에게 보내 주세요<br><small>폴더 1번부터 번호순</small></div>
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="toast('양식 폴더는 담당 PM이 보내 드려요')">양식 폴더 받기</button><button class="btn" onclick="toast('폴더는 담당 PM에게 보내 주세요')">양식 폴더 보내기</button></div>
     <p class="hint" style="margin-top:8px">폴더 1번부터 차례로 사진을 넣어 보내 주시면 포스팅마다 다른 사진이 나가요.</p>
-    <div class="upst"><div><small>총 용량</small><b>0MB</b></div><div><small>업로드 예상</small><b>~0분</b></div><div><small>총 이미지</small><b>0</b></div><div><small>적정 이미지 수량</small><b id="bNeed">- ~ -장</b></div></div>
+    <p class="hint" style="margin-top:8px">적정 이미지 수량 <b id="bNeed" style="color:var(--navy)">- ~ -장</b></p>
     <div class="must"><b>반드시 읽어 주세요</b><ul><li>사진은 jpg, png, webp로 보내 주세요.</li><li>폴더 1번부터 번호순으로 나눠 보내 주시면 포스팅마다 다른 사진이 나가요.</li></ul></div>
     <details class="agr sw" style="margin-left:0"><summary>중복 방지 포스팅 유의사항</summary><div class="dup"><b>중복 방지 포스팅이란?</b><p>사진과 영상이 겹치지 않게 미리 나눠서 리뷰 글을 배포하는 기능이에요. 블라인드 처리와 누락을 막는 데 도움이 돼요.</p><b>사용 방법</b><p>양식 폴더를 받아서 폴더마다 사진과 영상을 넣고, 상위 폴더째 담당 PM에게 보내 주세요.</p><b>주의사항</b><ol><li>모든 폴더에 사진이나 영상이 꼭 들어 있어야 해요.</li><li>상품의 사진, 영상 수와 폴더 안 수량이 정확히 같아야 해요.</li><li>설정 실수로 겹친 사진과 영상은 책임지지 않아요.</li></ol><p>예를 들어 스탠다드 20건이면 1~20번 폴더마다 사진 7장을 넣어요. 문제가 생기면 담당 PM에게 말씀해 주세요.</p></div></details></div>
-   <ul class="warn"><li>통으로 보낸 사진은 담당자가 포스팅 수만큼 나눠 써요.</li><li>인물 모자이크는 안 돼요. 폴더 분류 접수는 베이직부터예요(일반배포는 통 이미지만).</li></ul></div>
+   <ul class="warn"><li>통으로 보낸 사진은 담당 PM이 포스팅 수만큼 나눠 써요.</li><li>인물 모자이크는 안 돼요. 폴더 분류 접수는 베이직부터예요(일반배포는 통 이미지만).</li></ul></div>
   <div class="card fs"><h4>진행 방식</h4><div class="modes" data-g="bm">
-   <button class="mode on"><b>간편<em>많이 써요</em></b><span>원고는 자동으로 쓰고, 사진만 보내 주시면 돼요</span></button>
+   <button class="mode on"><b>간편<em>많이 써요</em></b><span>블로거가 가이드에 맞춰 원고를 쓰고, 사진만 보내 주시면 돼요</span></button>
    <button class="mode"><b>원고 지정</b><span>접수 뒤 담당 PM에게 보낸 원고 그대로 게시, 베이직부터</span></button></div>
    <div class="pm"><div><small>원고</small><b id="pmS">간편</b></div><div><small>사진</small><b id="pmP">포스팅별 매칭</b></div><div><small>일정</small><b id="pmD">아직 안 정했어요</b></div><div class="ok"><small>설정</small><b>아래에서 바로 정해요</b></div></div>
    <p class="hint" style="margin-top:8px">원고 수는 모집 인원과 같아요. 원고 N번과 폴더 N번이 번호순으로 짝지어져요.</p>
@@ -438,11 +437,11 @@ bulk(){
   <div class="card sec"><div class="hd"><div><h3>선택 칸</h3><p>비우면 기본값</p></div></div><dl class="kv"><dt>방식</dt><dd>간편, 원고 지정, 날짜 지정, 완전 맞춤 (비우면 간편)</dd><dt>시작일</dt><dd>비우면 내일</dd><dt>하루 수</dt><dd>비우면 1건</dd><dt>참고사항</dt><dd>한 칸에 한 줄, 쉼표 없이</dd></dl></div>
  </div>
  <div class="card sec"><div class="hd"><div><h3>리뷰 원고와 사진</h3><p>원고 지정, 날짜 지정, 완전 맞춤은 접수 뒤 리뷰마다 쓸 원고와 날짜를 담당 PM에게 보내 주세요</p></div></div>
-  <ul style="margin:0;padding:16px 22px 18px 40px;color:var(--sub);font-size:13.5px;line-height:1.8"><li>간편 방식은 접수가 끝나면 담당자가 리뷰 날짜와 원고를 정하고, 진행 상황은 캠페인 관리에서 보여요.</li><li>사진은 담당 PM에게 보내 주세요. 보내지 않으면 사진 없는 리뷰로 올라가요.</li></ul></div>${FOOT}`;
+  <ul style="margin:0;padding:16px 22px 18px 40px;color:var(--sub);font-size:13.5px;line-height:1.8"><li>간편 방식은 접수가 끝나면 담당 PM이 리뷰 날짜와 원고를 정하고, 진행 상황은 캠페인 관리에서 보여요.</li><li>사진은 담당 PM에게 보내 주세요. 보내지 않으면 사진 없는 리뷰로 올라가요.</li></ul></div>${FOOT}`;
 },
 point(){
  const rows=[...BLOG.map(b=>['블로그 · '+b.k,b.p]),['플레이스 · 플레이스 리뷰',1000]];
- return `<div class="notice">충전 요청을 남기시면 담당자가 입금 계좌와 세금계산서를 안내해 드려요. 입금이 확인되면 포인트가 들어가요.</div>
+ return `<div class="notice">충전 요청을 남기시면 담당 PM이 입금 계좌와 세금계산서를 안내해 드려요. 입금이 확인되면 포인트가 들어가요.</div>
  <div class="dgrid"><div>
   <div class="card sec" style="margin-top:0"><div class="hd"><div><h3>충전 요청</h3><p>최소 50,000P, 부가세 10%를 더한 금액을 입금해 주세요</p></div></div>
    <div style="padding:20px 22px" class="form1">
@@ -594,7 +593,7 @@ function manage(kind){
 const SK=['secret_key','O (쿼리)','string','API 인증용 Secret Key, 블로그 기자단과 플레이스 리뷰 공통'];
 const PR=[['campaign_id','string','주문번호'],['client_order_id','string','광고주 주문번호(보낸 값 그대로)'],['status / status_name','string','상태 코드와 이름, 아래 캠페인 상태 표'],['reject_reason','string','반려 사유(DIS 일 때만)'],['photos_per_review','integer','리뷰당 사진 수(0이면 사진 없음)'],['google_drive_link','string','사진 드라이브 폴더 링크(사진 없음이면 null)'],['shop_name / place_id / place_link','string','업체'],['biz_number','string','사업자등록번호'],['schedule_type','string','daily(하루 N건씩) 또는 date(날짜 지정)'],['exclude_weekdays','string','제외 요일(업체 휴무일), 쉼표 구분'],['start_date / end_date','string','진행 기간(end_date 는 예상)'],['day_count','integer','하루 리뷰 수'],['total_count / posted_count / remaining_count','integer','전체, 게시, 남은 리뷰 수'],['one_price / total_price / refund_price','integer','단가, 결제 포인트, 돌려 드린 포인트 누계'],['gen_time','string','접수 시각']];
 const PX={biz_number:'123-45-67890',campaign_id:'P368147122',client_order_id:'A-20261204-001',day_count:2,end_date:'2026-12-09',gen_time:'2026-12-04 15:11:18',google_drive_link:'https://drive.google.com/drive/folders/예시폴더',one_price:1000,photos_per_review:1,place_id:'1234567',place_link:'https://m.place.naver.com/place/1234567/home',posted_count:0,refund_price:0,reject_reason:null,remaining_count:6,schedule_type:'daily',shop_name:'예시 식당',start_date:'2026-12-07',status:'WAIT',status_name:'대기',total_count:6,total_price:6000};
-const BC={campaign_id:801,order_number:'V950723672',status:'WAIT',campaign_name:'강남 맛집 리뷰 캠페인',post_type:'후기성',title_type:'업체명+키워드',shop_name:'예시 곱창',shop_address:'서울 강남구 테헤란로 123',place_link:'https://m.place.naver.com/place/1234567',shop_number:'02-1234-5678',shop_link:'https://example.com',post_keyword:'강남,곱창',post_hashtag:'#곱창맛집,#강남맛집',shop_info:'신선한 곱창과 깔끔한 매장을 자랑하는 매장입니다.',check_map:true,check_phone:false,proceed_start:'2026-12-07',proceed_end:'2026-12-20',day_recruit:2,total_recruit:10,current_recruit:4,one_price:1200,total_price:12000,gen_time:'2026-12-04 13:52:21',apply_count:7,commit_count:4,access_count:2,dismiss_count:1,cancel_count:0,google_drive_link:'https://drive.google.com/drive/folders/예시폴더',thumbnail_url:'https://example.com/thumbnail.jpg'};
+const BC={campaign_id:801,order_number:'V950723672',status:'WAIT',campaign_name:'강남 맛집 리뷰 캠페인',post_type:'후기성',title_type:'업체명+키워드',shop_name:'예시 곱창',shop_address:'서울 강남구 테헤란로 123',place_link:'https://m.place.naver.com/place/1234567',shop_number:'02-1234-5678',shop_link:'https://example.com',post_keyword:'강남,곱창',post_hashtag:'곱창맛집,강남맛집',shop_info:'신선한 곱창과 깔끔한 매장을 자랑하는 매장입니다.',check_map:true,check_phone:false,proceed_start:'2026-12-07',proceed_end:'2026-12-20',day_recruit:2,total_recruit:10,current_recruit:4,one_price:1200,total_price:12000,gen_time:'2026-12-04 13:52:21',apply_count:7,commit_count:4,access_count:2,dismiss_count:1,cancel_count:0,google_drive_link:'https://drive.google.com/drive/folders/예시폴더',thumbnail_url:'https://example.com/thumbnail.jpg'};
 const APIDOC={
 blog:[
  {req:[SK],res:[['services','array','상품 목록'],['id','integer','서비스 ID'],['name','string','상품명'],['post_amount / post_image / post_video','integer','글자수, 사진 수, 영상 수'],['price','integer','기준 단가(포인트)'],['type','string','상품 코드'],['day_drive','boolean','당일 구동 가능 여부'],['index','string','블로그 등급'],['account','string','계정 종류']],
@@ -707,7 +706,7 @@ function wirePlace(){
   $('#qSet').style.display=m?'':'none';$('#qH').textContent=['간편은 아래 칸만 채우면 돼요.','원고를 리뷰마다 써요. 날짜는 시작일부터 자동이에요.','날짜를 리뷰마다 정해요(최대 100건). 내용은 참고사항으로 써요.','날짜와 원고를 리뷰마다 모두 정해요(최대 100건).'][m]};
  ['#pQty','#pDay','#pName','#pStart'].forEach(s=>$(s).addEventListener('input',()=>{up();sum()}));up();sum();
  document.querySelector('.modes[data-g="md"]').addEventListener('click',()=>setTimeout(sum,0));
- const _lk=$('#pLook');if(_lk)_lk.onclick=()=>{const v=$('#pLink').value.trim();if(!v)return toast('플레이스 링크나 번호를 넣어 주세요');$('#pLookH').textContent='링크를 받았어요. 업체명과 카테고리는 직접 넣어 주세요. 키워드는 아래에서 자동 또는 직접 고르기로 정해요.';$('#kwH').textContent='자동은 담당자가 업체 리뷰를 보고 골라요. 직접 고르려면 직접 고르기를 눌러요.';if(!$('#pName').value)$('#pName').focus();toast('링크를 받았어요. 업체명과 카테고리를 직접 넣어 주세요')};
+ const _lk=$('#pLook');if(_lk)_lk.onclick=()=>{const v=$('#pLink').value.trim();if(!v)return toast('플레이스 링크나 번호를 넣어 주세요');$('#pLookH').textContent='링크를 받았어요. 업체명과 카테고리는 직접 넣어 주세요. 키워드는 아래에서 자동 또는 직접 고르기로 정해요.';$('#kwH').textContent='자동은 담당 PM이 업체 리뷰를 보고 골라요. 직접 고르려면 직접 고르기를 눌러요.';if(!$('#pName').value)$('#pName').focus();toast('링크를 받았어요. 업체명과 카테고리를 직접 넣어 주세요')};
  $('#kwBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('on');$('#kwN').textContent=document.querySelectorAll('#kwBox button.on').length});
  const dayOf=i=>{const d=+$('#pDay').value||1,x=new Date(st.value);x.setDate(x.getDate()+Math.floor(i/d));return isNaN(x)?'':x.toISOString().slice(0,10)};
  const render=()=>{const m=MODE(),q=Math.min(+$('#pQty').value||0,100),ph=[...document.querySelectorAll('#phN button')].findIndex(b=>b.classList.contains('on'));while(PLAN.length<q)PLAN.push({d:'',c:'',p:''});
@@ -739,14 +738,14 @@ function wirePlace(){
 function wireBlog(){
  let sel=0;const up=()=>{const b=BLOG[sel],q=+$('#bQty').value||0;$('#sProd').textContent=b.k;$('#sName').textContent=$('#bName').value||'-';
   $('#sQty').textContent=`${q}건 × ${won(b.p)}P`;const tot=q*b.p;$('#sTot').textContent=won(tot)+'P';
-  const pq=document.querySelector('#bPh button.on'),pi=pq?[...pq.parentNode.children].indexOf(pq):0;$('#pmP').textContent=['포스팅별 매칭','통으로 올리기','드라이브 링크'][pi];$('#pmS').textContent=document.querySelector('.modes[data-g="bm"] button.on')===document.querySelector('.modes[data-g="bm"] button')?'간편':'원고 지정';$('#bNeed').textContent=q?`${q*b.i} ~ ${q*b.i}장`:'- ~ -장';
+  const pq=document.querySelector('#bPh button.on'),pi=pq?[...pq.parentNode.children].indexOf(pq):0;$('#pmP').textContent=['포스팅별 매칭','통으로 보내기'][pi];$('#pmS').textContent=document.querySelector('.modes[data-g="bm"] button.on')===document.querySelector('.modes[data-g="bm"] button')?'간편':'원고 지정';$('#bNeed').textContent=q?`${q*b.i} ~ ${q*b.i}장`:'- ~ -장';
   $('#sLack').innerHTML=tot>S.point?`포인트가 부족해요. (필요 ${won(tot)}P / 보유 ${won(S.point)}P) <a href="#point" style="text-decoration:underline">충전하기</a>`:''};
  $('#bProds').addEventListener('click',e=>{const b=e.target.closest('.prod');if(!b)return;sel=+b.dataset.i;document.querySelectorAll('#bProds .prod').forEach(x=>x.classList.toggle('on',x===b));up()});
  $('#bInfo').addEventListener('input',e=>$('#bCnt').textContent=e.target.value.length);
  const NL=String.fromCharCode(10);
  const tg=(id,f)=>{const g=$(id);g.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;const bs=[...g.querySelectorAll('button')];bs.forEach(y=>y.classList.toggle('on',y===x));f&&f(bs.indexOf(x))})};
  tg('#bImSrc',i=>{$('#bImDrive').style.display=i?'none':'';$('#bImUp').style.display=i?'':'none'});
- tg('#bPh',i=>{$('#bPhH').textContent=['폴더 N번 사진이 원고 N번에 쓰여요.','담당자가 포스팅 수만큼 나눠 써요.'][i];up()});
+ tg('#bPh',i=>{$('#bPhH').textContent=['폴더 N번 사진이 원고 N번에 쓰여요.','담당 PM이 포스팅 수만큼 나눠 써요.'][i];up()});
  document.querySelector('.modes[data-g="bm"]').addEventListener('click',()=>setTimeout(up,0));
  const cnt5=(i,n)=>$(i).addEventListener('input',e=>{const k=e.target.value.split(/[,#]/).map(x=>x.trim()).filter(Boolean);$(n).textContent=Math.min(k.length,5)+'/5';$(n).style.color=k.length>5?'#d93025':''});
  cnt5('#bKw','#bKwN');cnt5('#bTag','#bTagN');
