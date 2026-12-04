@@ -299,11 +299,11 @@ const TT={dash:'대시보드','blog-new':'블로그 캠페인 만들기',blog:'�
 const FOOT=`<div class="foot"><img src="logo.png" alt="VENTRIX"><p class="ty">감사합니다.</p><p>치열한 고민과 차별화된 전략으로, 귀사의 브랜드 가치를 결과로 증명하겠습니다.</p><span>문의하실 점이 있으시면 언제든 연락 부탁드립니다.</span><div class="ci">김용찬 PM 010-6573-8901 | kyc20kr@ventrix.kr<br>대전광역시 월평북로 85, 419-1 | 사업자등록번호 182-03-03289</div><div class="lk"><a href="#privacy">개인정보처리방침</a><a href="#rule">이용약관</a></div></div>`;
 
 function kpi(lb,v,u,s){return `<div class="card kpi"><span class="lb">${lb}</span><div class="v">${v}<small>${u}</small></div><div class="s">${s}</div></div>`}
-const nst=v=>String(v||'').replace(/ /g,'');function cnt(arr,st){return arr.filter(c=>nst(c.st)===nst(st)).length}
+const kstDate=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);const nst=v=>String(v||'').replace(/ /g,'');function cnt(arr,st){return arr.filter(c=>nst(c.st)===nst(st)).length}
 
 const V={
 dash(){
- const pl=S.place.filter(c=>['진행중','승인','일시중지'].includes(nst(c.st)));const left=pl.reduce((a,c)=>a+Math.max(0,c.qty-(c.posted||0)),0);const td=new Date().toISOString().slice(0,10);const todayP=pl.reduce((a,c)=>a+((c.posts||[]).filter(p=>(p.t||'').slice(0,10)===td).length),0);
+ const pl=S.place.filter(c=>['진행중','승인','일시중지'].includes(nst(c.st)));const left=pl.reduce((a,c)=>a+Math.max(0,c.qty-(c.posted||0)),0);const td=kstDate();const todayP=pl.reduce((a,c)=>a+((c.posts||[]).filter(p=>(p.t||'').slice(0,10)===td).length),0);
  return `<div class="hello"><h2>${S.name}님, 안녕하세요</h2><p>캠페인 진행 상황과 포인트를 한눈에 확인하세요.</p></div>
  <div class="acts"><a class="btn" href="#place-new">＋ 플레이스 리뷰 캠페인 만들기</a><a class="btn pri" href="#blog-new">＋ 블로그 캠페인 만들기</a></div>
  <div class="grid4">
@@ -398,7 +398,7 @@ dash(){
    <div class="fld"><label>업체 정보 <i>*</i></label><textarea id="bInfo" maxlength="2000"></textarea><div class="cnt"><span id="bCnt">0</span> / 2000</div></div></div>
   <div class="card fs"><h4>배포 이미지 <i style="color:var(--gold);font-style:normal">*</i></h4><div class="seg" id="bImSrc"><button class="on">드라이브 링크</button><button>담당 PM에게 보내기</button></div>
    <div id="bImDrive" class="fld" style="margin-top:12px"><div class="row"><input placeholder="구글 드라이브 폴더 링크"><button class="btn" onclick="toast('링크는 접수 뒤 담당 PM이 열어 확인해요')">확인</button></div></div>
-   <div id="bImUp" style="display:none;margin-top:12px"><div class="drop" onclick="toast('사진은 담당 PM에게 보내 주세요')">사진은 담당 PM에게 보내 주세요<br><small>폴더 1번부터 번호순</small></div>
+   <div id="bImUp" style="display:none;margin-top:12px"><div class="drop" onclick="toast('사진은 담당 PM에게 보내 주세요')">사진은 담당 PM에게 보내 주세요<br><small>jpg, png, webp. 포스팅별 매칭은 폴더 1번부터 번호순(베이직부터)</small></div>
     <div class="row" style="margin-top:10px"><button class="btn" onclick="toast('양식 폴더는 담당 PM이 보내 드려요')">양식 폴더 받기</button><button class="btn" onclick="toast('폴더는 담당 PM에게 보내 주세요')">양식 폴더 보내기</button></div>
     <p class="hint" style="margin-top:8px">적정 이미지 수량 <b id="bNeed" style="color:var(--navy)">- ~ -장</b></p>
     <div class="must"><b>반드시 읽어 주세요</b><ul><li>사진은 jpg, png, webp로 보내 주세요.</li><li>베이직부터는 폴더 1번부터 번호순으로 나눠 보내 주시면 포스팅마다 다른 사진이 나가요.</li></ul></div>
@@ -408,8 +408,8 @@ dash(){
    <button class="mode on"><b>간편<em>많이 써요</em></b><span>블로거가 가이드에 맞춰 원고를 쓰고, 사진만 보내 주시면 돼요</span></button>
    <button class="mode"><b>원고 지정</b><span>접수 뒤 담당 PM에게 보낸 원고 그대로 게시, 베이직부터</span></button></div>
    <div class="pm"><div><small>원고</small><b id="pmS">간편</b></div><div><small>사진</small><b id="pmP">포스팅별 매칭</b></div><div><small>일정</small><b id="pmD">아직 안 정했어요</b></div><div class="ok"><small>설정</small><b>아래에서 바로 정해요</b></div></div>
-   <p class="hint" id="bPairN" style="margin-top:8px">폴더 N번 사진이 N번째 포스팅에 쓰여요. 원고 지정이면 원고 N번과 짝지어져요.</p>
-   <div class="fld" style="margin-top:16px"><label>사진 넣는 방식</label><div class="chips" id="bPh"><button class="on">포스팅별 매칭 (추천)</button><button>통으로 보내기</button></div><p class="hint" id="bPhH" style="margin-top:6px">폴더 번호와 포스팅 순서가 같아요.</p></div>
+   
+   <div class="fld" style="margin-top:16px"><label>사진 넣는 방식</label><div class="chips" id="bPh"><button class="on">포스팅별 매칭 (추천)</button><button>통으로 보내기</button></div><p class="hint" id="bPhH" style="margin-top:6px">폴더 N번 사진이 N번째 포스팅에 쓰여요. 원고 지정이면 원고 N번과 짝지어져요.</p></div>
    <div class="fld"><label>모집 기간 <i>*</i></label><div class="row"><input type="date" id="bS"><input type="date" id="bE"></div></div>
    <div class="fld"><label>모집 인원 <i>*</i></label><div class="num">총 <input type="number" id="bQty" value="10" min="1"> 건 &nbsp; 하루 <input type="number" id="bDay" value="1" min="1"> 건씩</div>
     <p class="hint" style="margin-top:6px">하루 오픈 건수가 모자라면 마지막 날 남은 수량이 모두 열려요. 인원을 잘못 넣어 생긴 문제는 책임지지 않아요. 금칙어가 있으면 검수에서 반려되고, 포인트는 전액 돌려 드려요.</p></div></div>
@@ -537,7 +537,7 @@ ops(){
  <div class="card sec" style="margin-top:0"><div class="hd"><div><h3>캠페인</h3><p>원고가 있는 캠페인을 고르세요</p></div></div><div class="tabs">${D.camps.map(x=>`<button class="${x.id===sel?'on':''}" onclick="window._opsSel='${x.id}';go()">${x.id} ${x.name} <small>${D.tasks.filter(t=>t.camp===x.id&&t.st==='게시').length}/${x.qty}</small></button>`).join('')||'<span class="muted" style="padding:12px 22px;display:block">접수된 캠페인이 없어요</span>'}</div></div>
  ${c?`<div class="card sec"><div class="hd"><div><h3>${c.id} ${c.name} <span class="st">${c.st}</span></h3><p>${c.qty}건 중 ${done}건 게시 · 하루 ${c.day||1}건 · 접수 ${c.d}${c.kind==='blog'&&c.data&&c.data.titleType?' · 제목 유형 '+c.data.titleType:''}${mline(c)?' · '+mline(c):''}${c.data&&c.data.link?` · <a href="${c.data.link}" target="_blank" style="text-decoration:underline">플레이스 열기</a>`:''}</p></div><button class="btn" onclick="opsAddPrompt('${c.id}')">원고 붙여넣기</button></div>
   <div class="opsg"><b>올리는 순서</b>${c.kind==='blog'?`<ol><li>원고마다 다른 블로그 계정으로 올려요. 사진은 광고주가 보낸 것만 써요.</li><li>아래 원고의 복사 버튼을 누르고 본문에 붙여 넣고, 제목은 광고주가 고른 제목 유형(업체명, 업체명+키워드, 키워드)대로 지어요.</li><li>발행 뒤 글 링크를 복사해 게시 완료에 붙여요. 같은 날 여러 편을 올리지 않아요.</li></ol>`:`<ol><li>리뷰 한 편마다 다른 네이버 계정과 그 날짜의 영수증이 필요해요(영수증 한 장으로 여러 편은 안 돼요).</li><li>네이버 앱 MY플레이스에서 영수증 리뷰 쓰기로 들어가 영수증을 올려요.</li><li>아래 원고의 복사 버튼을 누르고 본문에 붙여 넣어요. 방문 정보는 원고의 동행과 시간대로, 「이런 점이 좋았어요」는 원고 내용에 맞는 항목으로 고르고, 사진은 캠페인 사진 폴더에서 원고 번호에 맞게 올려요.</li><li>등록 뒤 올린 계정과 리뷰 링크를 적고 게시 완료를 눌러요. 하루 ${c.day||1}건, 예정일을 지켜요.</li></ol>`}</div>
-  ${tasks.length?tasks.map(t=>{const today=new Date().toISOString().slice(0,10);const due=t.st!=='게시'&&t.date&&t.date<=today;return `<div class="task ${t.st==='게시'?'done':''}${due?' due':''}"><div class="th"><b>${t.n}. ${t.date||'-'} ${t.when||''}</b>${due?`<span class="st due">${t.date<today?'밀림':'오늘'}</span>`:''}<span>${t.who||''}${t.kw?' · '+t.kw:''}</span><span class="st">${t.st}</span></div><p class="tt" id="tt-${t.tid}">${t.text}</p>
+  ${tasks.length?tasks.map(t=>{const today=kstDate();const due=t.st!=='게시'&&t.date&&t.date<=today;return `<div class="task ${t.st==='게시'?'done':''}${due?' due':''}"><div class="th"><b>${t.n}. ${t.date||'-'} ${t.when||''}</b>${due?`<span class="st due">${t.date<today?'밀림':'오늘'}</span>`:''}<span>${t.who||''}${t.kw?' · '+t.kw:''}</span><span class="st">${t.st}</span></div><p class="tt" id="tt-${t.tid}">${t.text}</p>
    <div class="ta">${t.st==='게시'?`<small>${t.t}${t.acc?` · ${t.acc}`:''}${t.url?` · <a href="${t.url}" target="_blank" style="text-decoration:underline">리뷰 보기</a>`:''}</small><button class="mini" onclick="opsPost('${t.tid}',true)">되돌리기</button>`:`<button class="mini" onclick="opsCopy('${t.tid}')">본문 복사</button><input class="inp" id="acc-${t.tid}" placeholder="올린 네이버 계정" style="width:150px;height:36px"><input class="inp" id="url-${t.tid}" placeholder="게시한 리뷰 링크" style="flex:1;min-width:160px;height:36px"><button class="mini" onclick="opsPost('${t.tid}')">게시 완료</button>`}</div></div>`}).join(''):'<div class="empty"><b>아직 원고가 없어요</b><span>원고 붙여넣기로 넣어 주세요(한 편마다 빈 줄로 구분, 첫 줄에 '+(c.kind==='blog'?'발행일과 제목을':'날짜, 시간대, 동행, 검색어를')+' 탭으로 나눠 넣어 주세요).</span></div>'}</div>`:''}${FOOT}`;
 },
 my(){
@@ -574,7 +574,7 @@ function wireManage(){const v=$('#view');v.onclick=(e=>{const b=e.target.closest
  else if(a==='resched'){x.st='승인';save();toast('새 일정으로 다시 접수했어요. 검수 뒤 이어서 진행해요')}
  else if(a==='edit'){location.hash='#place-new';toast('대기 중이라 바로 고칠 수 있어요. 차액만 정산돼요');return}
  else if(a==='detail'){toast('진행 상세는 블로거가 글을 올리면 여기서 열려요');return}
- else if(a==='why'){$('#whyNo').textContent=x.id||(k==='place'?'P':'B')+String(S[k].length-i).padStart(5,'0');$('#whyR').textContent=x.reason||'업체 또는 사업자 정보가 확인되지 않았어요. 담당 PM에게 문의해 주세요.';$('#whyP').textContent=won(amt)+'P';$('#why').style.display='flex';return}
+ else if(a==='why'){$('#whyNo').textContent=x.id||(k==='place'?'P':'B')+String(S[k].length-i).padStart(5,'0');$('#whyR').textContent=x.reason||(k==='blog'?'반려 사유는 담당 PM에게 문의해 주세요.':'업체 또는 사업자 정보가 확인되지 않았어요. 담당 PM에게 문의해 주세요.');$('#whyP').textContent=won(amt)+'P';$('#why').style.display='flex';return}
  go()})}
 function manage(kind){
  const ord=v=>{const o=['진행중','승인','대기','일시중지','종료','반려','취소'].indexOf(nst(v));return o<0?3:o};const arr=[...S[kind]].sort((a,b)=>ord(a.st)-ord(b.st)),isB=kind==='blog',ST=['전체','대기','승인','진행중','종료','반려'],f=(window._mf||{})[kind]||'전체',hide=x=>f==='전체'||x.st.replace(/ /g,'').includes(f)?'':' style="display:none"';
@@ -732,7 +732,7 @@ function wirePlace(){
   const ons=id=>[...document.querySelectorAll(id+' button.on')].map(b=>b.textContent.trim());
   const data={link:$('#pLink').value.trim(),name:$('#pName').value.trim(),biz:$('#pBiz').value.trim(),ceo:$('#pCeo').value.trim(),cat:document.querySelectorAll('#view .card.fs')[1].querySelector('input[placeholder^="예:"]').value,kwMode:ons('#kwMode')[0],kws:[...document.querySelectorAll('#kwBox button.on')].map(b=>b.textContent),photos:ons('#phN')[0],photoSrc:ons('#phSrc')[0],drive:$('#phDrive input').value,
    mode:['간편','원고 지정','날짜 지정','완전 맞춤'][MODE()],start:$('#pStart').value,day:+$('#pDay').value||1,qty:q,dow:ons('#pDow').filter(x=>x!=='없음'),times:ons('#pTime'),memo:$('#pMemo').value,plan:PLAN.slice(0,Math.min(q,100)).filter(r=>r.d||r.c||r.p)};
-  if(!API){S.point-=q*1000;S.used+=q*1000;S.place.unshift({name:data.name,prod:'영수증 리뷰',qty:q,price:1000,st:'대기',day:data.day,posted:0,d:new Date().toISOString().slice(0,10),data});save();location.hash='#place';return}
+  if(!API){S.point-=q*1000;S.used+=q*1000;S.place.unshift({name:data.name,prod:'영수증 리뷰',qty:q,price:1000,st:'대기',day:data.day,posted:0,d:kstDate(),data});save();location.hash='#place';return}
   guard(async()=>{const r=await api('create',{kind:'place',data});applyState(r.state);toast(`${r.id} 접수했어요. 검수 뒤 진행돼요`);location.hash='#place'})};
 }
 function wireBlog(){
@@ -745,7 +745,7 @@ function wireBlog(){
  const NL=String.fromCharCode(10);
  const tg=(id,f)=>{const g=$(id);g.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;const bs=[...g.querySelectorAll('button')];bs.forEach(y=>y.classList.toggle('on',y===x));f&&f(bs.indexOf(x))})};
  tg('#bImSrc',i=>{$('#bImDrive').style.display=i?'none':'';$('#bImUp').style.display=i?'':'none'});
- tg('#bPh',i=>{$('#bPhH').textContent=['폴더 번호와 포스팅 순서가 같아요.','담당 PM이 포스팅 수만큼 나눠 써요.'][i];up()});
+ tg('#bPh',i=>{$('#bPhH').textContent=['폴더 N번 사진이 N번째 포스팅에 쓰여요. 원고 지정이면 원고 N번과 짝지어져요.','담당 PM이 포스팅 수만큼 나눠 써요.'][i];up()});
  document.querySelector('.modes[data-g="bm"]').addEventListener('click',()=>setTimeout(up,0));
  const cnt5=(i,n)=>$(i).addEventListener('input',e=>{const k=e.target.value.split(/[,#]/).map(x=>x.trim()).filter(Boolean);$(n).textContent=Math.min(k.length,5)+'/5';$(n).style.color=k.length>5?'#d93025':''});
  cnt5('#bKw','#bKwN');cnt5('#bTag','#bTagN');
@@ -754,7 +754,8 @@ function wireBlog(){
  const md=v=>{const x=new Date(v);return isNaN(x)?'':(x.getMonth()+1)+'월 '+x.getDate()+'일'};
  const nxt=()=>{$('#sTerm').textContent=$('#bS').value&&$('#bE').value?md($('#bS').value)+' ~ '+md($('#bE').value):'-';$('#pmD').textContent=$('#bS').value&&$('#bE').value?md($('#bS').value)+' ~ '+md($('#bE').value):'아직 안 정했어요';
   const need=[['#bName','업체 정보','업체명을'],['#bCamp','포스팅 설정','캠페인명을'],['#bKw','포스팅 설정','메인 키워드를'],['#bTag','포스팅 설정','해시태그를'],['#bInfo','포스팅 설정','업체 정보를']].find(x=>!$(x[0]).value.trim());
-  $('#bNext').textContent=need?need[1]+': '+need[2]+' 넣어 주세요.':'다 채웠어요. 동의 후 등록하면 돼요.'};
+  const dsrc=document.querySelector('#bImSrc button.on'),dEmpty=dsrc&&dsrc.textContent.includes('드라이브')&&!$('#bImDrive input').value.trim();$('#bNext').textContent=need?need[1]+': '+need[2]+' 넣어 주세요.':(dEmpty?'배포 이미지: 드라이브 링크를 넣거나 담당 PM에게 보내기를 골라 주세요.':'다 채웠어요. 동의 후 등록하면 돼요.')};
+ const _bi=$('#bImDrive input');if(_bi)_bi.addEventListener('input',nxt);const _bs=document.getElementById('bImSrc');if(_bs)_bs.addEventListener('click',()=>setTimeout(nxt,0));
  ['#bQty','#bDay','#bS'].forEach(x=>$(x).addEventListener('input',()=>{fit();nxt()}));$('#bE').addEventListener('input',nxt);
  ['#bQty','#bName'].forEach(s=>$(s).addEventListener('input',up));
  ['#bName','#bCamp','#bKw','#bTag','#bInfo'].forEach(x=>$(x).addEventListener('input',nxt));fit();up();nxt();
@@ -766,7 +767,7 @@ function wireBlog(){
   const on=id=>{const x=document.querySelector(id+' button.on');return x?x.textContent.trim():''},modeOn=sel=>{const g=document.querySelector(sel);const bs=[...g.querySelectorAll('button')];return bs.findIndex(x=>x.classList.contains('on'))};
   const data={camp:$('#bCamp').value.trim(),prod:b.k,qty:q,price:b.p,shop:$('#bName').value.trim(),place:document.querySelector('#view .fld input[placeholder^="https://m.place"]').value.trim(),addr:document.querySelectorAll('#view .card.fs')[1].querySelectorAll('input')[2].value,tel:document.querySelectorAll('#view .card.fs')[1].querySelectorAll('input')[3].value,link:document.querySelectorAll('#view .card.fs')[1].querySelectorAll('input')[4].value,
    postType:on('.seg[data-g="pt"]'),titleType:on('.seg[data-g="tt"]'),kw:$('#bKw').value,tag:$('#bTag').value,info:$('#bInfo').value,imgSrc:on('#bImSrc'),drive:$('#bImDrive input').value,mode:modeOn('.modes[data-g="bm"]')?'원고 지정':'간편',photoMode:on('#bPh'),start:$('#bS').value,end:$('#bE').value,day:+$('#bDay').value||1,map:document.querySelectorAll('.sum .chk input')[2].checked,phone:document.querySelectorAll('.sum .chk input')[3].checked};
-  if(!API){S.point-=q*b.p;S.used+=q*b.p;S.blog.unshift({name:data.camp,prod:b.k,qty:q,price:b.p,st:'대기',d:new Date().toISOString().slice(0,10),data});save();location.hash='#blog';return}
+  if(!API){S.point-=q*b.p;S.used+=q*b.p;S.blog.unshift({name:data.camp,prod:b.k,qty:q,price:b.p,st:'대기',d:kstDate(),data});save();location.hash='#blog';return}
   guard(async()=>{const r=await api('create',{kind:'blog',data});applyState(r.state);toast(`${r.id} 접수했어요. 검수 뒤 진행돼요`);location.hash='#blog'})};
 }
 function logout(){['vtx_in','vtx_tok','vtx_uid','vtx_adv'].forEach(k=>localStorage.removeItem(k));Object.assign(S,{name:'벤트릭스',point:0,charged:0,used:0,blog:[],place:[],hist:[],charges:[]});toast('로그아웃했어요');location.hash='#login'}
@@ -793,7 +794,7 @@ function wireAuth(k){
    const pw=$('#rPw').value;if(!/^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&]).{8,20}$/.test(pw))return toast('비밀번호는 8~20자, 영문과 숫자, 특수문자를 모두 넣어 주세요');if(pw!==$('#rPw2').value)return toast('비밀번호 확인이 달라요');
    if(!$('#rA1').checked||!$('#rA2').checked)return toast('필수 동의 두 칸에 체크해 주세요');
    const co=$('#rCo').value.trim(),mgr=$('#rMgr').value.trim(),id=$('#rId').value.trim();
-   if(!API){S.name=co;S.mgr=mgr;S.id=id;S.join=new Date().toISOString().slice(0,10);save();localStorage.setItem('vtx_savedid',id);toast('가입이 끝났어요. 바로 로그인해 주세요');location.hash='#login';return}
+   if(!API){S.name=co;S.mgr=mgr;S.id=id;S.join=kstDate();save();localStorage.setItem('vtx_savedid',id);toast('가입이 끝났어요. 바로 로그인해 주세요');location.hash='#login';return}
    guard(async()=>{const r=await api('register',{co,mgr,tel:$('#rTel').value.trim(),id,pw,em:$('#rEm').value.trim(),mk:$('#rA3').checked});localStorage.setItem('vtx_savedid',id);toast(r.message||'가입이 끝났어요');location.hash='#login'})}}
 }
 function go(){
