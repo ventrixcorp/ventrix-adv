@@ -36,10 +36,10 @@ input,textarea,select{font:inherit;color:inherit}
 .main{margin-left:248px;min-height:100vh}
 .top{position:sticky;top:0;z-index:20;height:60px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:12px}
 .top .burger{display:none;width:34px;height:34px;border-radius:8px;align-items:center;justify-content:center}
-.top h1{font-size:16px;font-weight:700}
+.top h1{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 .pill{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:30px;padding:4px 4px 4px 14px;font-size:13px;font-weight:700;background:#fff}
 .bell{position:relative;display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin-left:6px;border-radius:50%;color:var(--navy)}.bell:hover{background:#EEF1F6}.bell i{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--gold);border:1.5px solid #fff}
-.pill a{background:var(--navy);color:#fff;border-radius:30px;padding:6px 12px;font-size:12.5px}
+.pill{white-space:nowrap;flex:none}.pill a{white-space:nowrap;background:var(--navy);color:#fff;border-radius:30px;padding:6px 12px;font-size:12.5px}
 .wrap{max-width:1080px;margin:0 auto;padding:28px 24px 60px}
 /* 공통 */
 .hello h2{font-size:24px;font-weight:800;letter-spacing:-.6px}
@@ -55,7 +55,7 @@ input,textarea,select{font:inherit;color:inherit}
 .kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
 .kpi .lb{display:inline-block;background:var(--soft);color:var(--navy);font-weight:700;font-size:12px;border-radius:6px;padding:3px 8px}
 .kpi .v{font-size:30px;font-weight:800;margin:12px 0 6px;color:var(--navy)}
-.kpi .v small{font-size:14px;font-weight:600;margin-left:3px;color:var(--sub)}
+.kpi .v small{font-size:14px;font-weight:600;margin-left:3px;color:var(--sub)}.kpi .s a{white-space:nowrap}.kpi .lb{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .kpi .s{font-size:12.5px;color:var(--sub)}
 .kpi .s a{color:var(--deep);font-weight:700;text-decoration:underline}
 .sec{margin-top:22px}
@@ -69,7 +69,7 @@ input,textarea,select{font:inherit;color:inherit}
 .empty b{display:block;margin-top:12px;font-size:15.5px}
 .empty span{display:block;margin-top:6px;font-size:13.5px;color:var(--sub)}
 .stat5{display:grid;grid-template-columns:repeat(5,1fr)}
-.stat5>*{display:block;padding:18px 22px;border-right:1px solid var(--line)}
+.stat5>*{display:block;padding:18px 22px;text-align:center}
 .stat5>*:last-child{border-right:0}
 .stat5 span{font-size:13px;color:var(--sub)}
 .stat5 b{display:block;font-size:24px;font-weight:800;margin-top:8px;color:var(--navy)}
@@ -179,7 +179,8 @@ body.opsmode .side,body.opsmode .dim{display:none}body.opsmode .main{margin-left
 .task{margin:0 22px 12px;border:1px solid var(--line);border-radius:12px;padding:14px 16px}.task.done{background:#F6F8FC}.task .th{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--sub)}.task .th b{color:var(--navy);font-size:14px}.task .th .st{margin-left:auto}.task .tt{margin:10px 0;font-size:14px;line-height:1.75;white-space:pre-wrap}.task .ta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.task .ta small{color:var(--sub)}
 .prow i,.pl i,.hd p i{color:#2E7D32;font-style:normal;font-weight:800}
 .prow td{background:#F6F8FC;font-size:12px;color:var(--sub);line-height:1.8}.prow b{color:var(--navy);margin-right:6px}.prow a{text-decoration:underline;color:var(--navy)}
-.mcards{display:none;padding:0 14px 14px}.mc{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;background:#fff}.mc .r1{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub)}.mc .r1 b{color:var(--navy);font-size:14px}.mc .r1 .st{margin-left:auto}.mc .nm{font-size:16px;font-weight:700;color:var(--navy);margin:8px 0 10px}.mc .kv2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.mc .kv2 div{background:#F6F8FC;border-radius:8px;padding:8px 10px;font-size:11.5px;color:var(--sub)}.mc .kv2 div b{display:block;font-size:16px;color:var(--navy);margin-top:2px}.mc .ma{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.mc .pl{margin-top:8px;font-size:12px;color:var(--sub);line-height:1.8}.mc .pl b{color:var(--navy)}.mc .pl a{text-decoration:underline;color:var(--navy)}
+.mcards{display:none;padding:0 14px 14px}.mc{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;background:#fff}.mc .r1{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub)}.mc .r1 b{color:var(--navy);font-size:14px}.mc .r1 .st{margin-left:auto}.mc .nm{font-size:16px;font-weight:700;color:var(--navy);margin:8px 0 10px}.mc .kv2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.mc .kv2 div{background:#F6F8FC;border-radius:8px;padding:8px 10px;font-size:11.5px;color:var(--sub)}.mc .kv2 div b{display:block;font-size:16px;color:var(--navy);margin-top:2px}.mc .ma{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}.mc .ma:has(>.muted:only-child){display:none}.mc.off{background:#F6F8FC}.mc.off .nm,.mc.off .kv2 b{color:var(--sub)}.mc.off .kv2 div{background:#fff}
+.st[data-s="진행중"]{background:#E9ECF7;color:var(--navy)}.st[data-s="대기"]{background:#FFF3C4;color:#8a5a00}.st[data-s="승인"]{background:#E6F4EA;color:#1e7b34}.st[data-s="취소"],.st[data-s="종료"]{background:#EEF0F3;color:#7a8190}.st[data-s="반려"]{background:#FDECEC;color:#C62828}.mc .pl{margin-top:8px;font-size:12px;color:var(--sub);line-height:1.8}.mc .pl b{color:var(--navy)}.mc .pl a{text-decoration:underline;color:var(--navy)}
 @media(max-width:760px){.tbl{display:none}.mcards{display:block}.flt .dr,.flt select:first-child{display:none}}
 .upst{display:none}
 .bnrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
@@ -306,13 +307,14 @@ dash(){
  return `<div class="hello"><h2>${S.name}님, 안녕하세요</h2><p>캠페인 진행 상황과 포인트를 한눈에 확인하세요.</p></div>
  <div class="acts"><a class="btn" href="#place-new">＋ 플레이스 리뷰 캠페인 만들기</a><a class="btn pri" href="#blog-new">＋ 블로그 캠페인 만들기</a></div>
  <div class="grid4">
-  ${kpi('보유 포인트',won(S.point),'P',`누적 충전 ${won(S.charged)}P · <a href="#point">충전</a>`)}
+  ${kpi('보유 포인트',won(S.point),'P',`누적 충전 ${won(S.charged)}P <a href="#point" style="text-decoration:underline">충전</a>`)}
   ${kpi('진행 중 블로그 캠페인',cnt(S.blog,'진행중'),'개',`승인 대기 ${cnt(S.blog,'대기')} · 반려 ${cnt(S.blog,'반려')}`)}
-  ${kpi('진행 중 플레이스 리뷰 캠페인',pl.length,'개',`남은 리뷰 ${left} · 오늘 게시 ${todayP}`)}
+  ${kpi('플레이스 리뷰 진행',pl.length,'개',`남은 리뷰 ${left}건`)}
+  ${kpi('오늘 게시',todayP,'건',`누적 게시 ${pl.reduce((a,c)=>a+(c.posted||0),0)}건`)}
  </div>
  <div class="dgrid"><div>
  <div class="card sec"><div class="hd"><h3>블로그 기자단 캠페인</h3><a class="more" href="#blog">전체 보기 ›</a></div>
-  <div class="stat5">${[['대기','승인 대기'],['승인','승인'],['진행중','진행 중'],['반려','반려'],['종료','종료']].map(([k,l])=>`<a href="#blog"><span>${l}</span><b>${cnt(S.blog,k)}</b></a>`).join('')}</div></div>
+  ${S.blog.length?`<div class="stat5">${[['대기','승인 대기'],['승인','승인'],['진행중','진행 중'],['반려','반려'],['종료','종료']].map(([k,l])=>`<a href="#blog"><span>${l}</span><b>${cnt(S.blog,k)}</b></a>`).join('')}</div>`:`<div class="empty"><span class="ic">＋</span><b>아직 블로그 캠페인이 없어요</b><span>블로거가 쓰는 협찬 글로 검색 노출을 넓혀요.</span><a class="btn pri" style="margin-top:16px" href="#blog-new">블로그 캠페인 만들기</a></div>`}</div>
   <div class="card sec"><div class="hd"><h3>플레이스 리뷰 진행 중인 캠페인</h3><a class="more" href="#place">전체 보기 ›</a></div>
    ${pl.length?`<div class="list">${pl.map(c=>`<a href="#place"><span class="tag">${nst(c.st)==='진행중'?'진행중':c.st}</span>${c.name}${mline(c)?`<small style="display:block;color:var(--sub);font-size:12px;margin-top:2px">${mline(c)}</small>`:''}<time>${c.posted||0} / ${c.qty}건</time></a>`).join('')}</div>`:
    `<div class="empty"><span class="ic">＋</span><b>진행 중인 플레이스 리뷰가 없어요</b><span>영수증 인증 리뷰를 건당 1,000P에 접수할 수 있어요.</span><a class="btn pri" style="margin-top:16px" href="#place-new">캠페인 만들기</a></div>`}</div>
@@ -582,10 +584,10 @@ function manage(kind){
  const body=arr.length?arr.map((x,i)=>isB?`<tr${hide(x)}><td>${x.id||'B'+String(arr.length-i).padStart(5,'0')}</td><td><span class="st">${x.st}</span></td><td>${x.name}</td><td>${(x.data&&x.data.start)||'-'}</td><td>${(x.data&&x.data.end)||'-'}</td><td>${x.prod}</td><td>${won(x.qty*x.price)}P</td><td>${x.d||'-'}</td><td>${x.qty}명</td><td>${x.posted||0}편</td><td class="acts">${acts('blog',x,i)}</td></tr>`
   :`<tr${hide(x)}><td>${x.id||'P'+String(arr.length-i).padStart(5,'0')}</td><td><span class="st">${x.st}</span></td><td>${x.name}</td><td>${(x.data&&x.data.start)||'-'}</td><td>${endD(x)}</td><td>${(x.data&&x.data.mode)||'간편'}</td><td>${won(x.qty*x.price)}P</td><td>${x.d||'-'}</td><td>${x.day||'-'} / ${x.qty}</td><td>${x.posted||0} / ${x.qty-(x.posted||0)}</td><td class="acts">${acts('place',x,i)}</td></tr>${(x.posts&&x.posts.length)||mline(x)?`<tr class="prow"${hide(x)}><td colspan="11">${mline(x)?`<span>${mline(x)}</span>${x.posts&&x.posts.length?' · ':''}`:''}${x.posts&&x.posts.length?`<b>게시된 리뷰 ${x.posts.length}편</b>`:''}${(x.posts||[]).map(p=>` <span>${p.n}. ${(p.t||p.date||'').slice(0,16)}${p.url?` <a href="${p.url}" target="_blank">보기</a>`:''}</span>`).join(' ·')}</td></tr>`:''}`).join('')
   :`<tr><td class="none" colspan="${cols.length}"><span>등록된 캠페인이 없습니다.</span></td></tr>`;
- const mcards=`<div class="mcards">${arr.length?arr.map((x,i)=>`<div class="mc"${hide(x)}><div class="r1"><b>${x.id||'-'}</b><span>${x.d||'-'}</span><span class="st">${x.st}</span></div><div class="nm">${x.name}</div><div class="kv2">${isB?`<div>상품<b style="font-size:13px">${x.prod}</b></div><div>모집<b>${x.qty}명</b></div><div>결제<b>${won(x.qty*x.price)}P</b></div>`:`<div>게시 / 남은<b>${x.posted||0} / ${x.qty-(x.posted||0)}</b></div><div>하루 / 총<b>${x.day||'-'} / ${x.qty}</b></div><div>결제<b>${won(x.qty*x.price)}P</b></div>`}</div>${!isB&&mline(x)?`<div class="pl">${mline(x)}</div>`:''}${!isB&&x.posts&&x.posts.length?`<div class="pl"><b>게시된 리뷰 ${x.posts.length}편</b> ${x.posts.map(p=>`${p.n}. ${(p.t||p.date||'').slice(5,16)}${p.url?` <a href="${p.url}" target="_blank">보기</a>`:''}`).join(' · ')}</div>`:''}${x.st==='반려'&&x.reason?`<div class="pl">반려 사유: ${x.reason}</div>`:''}<div class="ma acts">${acts(kind,x,i)}</div></div>`).join(''):'<div class="empty"><b>등록된 캠페인이 없어요</b></div>'}</div>`;
- return `<div class="card sec" style="margin-top:0"><div class="hd"><h3>${isB?'블로그 기자단':'플레이스 리뷰'} 캠페인</h3><a class="more" href="#${kind}-new">＋ 캠페인 만들기</a></div>
+ const mcards=`<div class="mcards">${arr.length?arr.map((x,i)=>`<div class="mc${['취소','종료','반려'].includes(nst(x.st))?' off':''}"${hide(x)}><div class="r1"><b>${x.id||'-'}</b><span>${x.d||'-'}</span><span class="st">${x.st}</span></div><div class="nm">${x.name}</div><div class="kv2">${isB?`<div>상품<b style="font-size:13px">${x.prod}</b></div><div>모집<b>${x.qty}명</b></div><div>결제<b>${won(x.qty*x.price)}P</b></div>`:`<div>게시 / 남은<b>${x.posted||0} / ${x.qty-(x.posted||0)}</b></div><div>하루 / 총<b>${x.day||'-'} / ${x.qty}</b></div><div>결제<b>${won(x.qty*x.price)}P</b></div>`}</div>${!isB&&mline(x)?`<div class="pl">${mline(x)}</div>`:''}${!isB&&x.posts&&x.posts.length?`<div class="pl"><b>게시된 리뷰 ${x.posts.length}편</b> ${x.posts.map(p=>`${p.n}. ${(p.t||p.date||'').slice(5,16)}${p.url?` <a href="${p.url}" target="_blank">보기</a>`:''}`).join(' · ')}</div>`:''}${x.st==='반려'&&x.reason?`<div class="pl">반려 사유: ${x.reason}</div>`:''}<div class="ma acts">${acts(kind,x,i)}</div></div>`).join(''):'<div class="empty"><b>등록된 캠페인이 없어요</b></div>'}</div>`;
+ return `<div class="card sec" style="margin-top:0"><div class="hd" style="flex-wrap:wrap;gap:8px 12px"><h3 style="white-space:nowrap">${isB?'블로그 기자단':'플레이스 리뷰'} 캠페인</h3><div style="display:flex;gap:10px;align-items:center;margin-left:auto">${isB?'':'<button class="mini" onclick="monthReport(&quot;place&quot;)">이번 달 리포트</button>'}<a class="more" href="#${kind}-new">＋ 캠페인 만들기</a></div></div>
  <div class="tabs" id="mf-${kind}">${ST.map(k=>`<button class="${k===f?'on':''}" onclick="window._mf=window._mf||{};window._mf['${kind}']='${k}';go()">${k}(${c(k)})</button>`).join('')}</div>
- <div class="flt"><span class="sp"></span>${isB?'':'<button class="btn" onclick="monthReport(\''+kind+'\')">이번 달 리포트</button>'}</div>
+ 
  <div id="mrep"></div>${mcards}<div class="tbl"><table><thead><tr>${cols.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>
  ${isB?'':`<details class="agr" style="margin:0 22px 18px"><summary>반려되면 이렇게 보여요</summary><dl class="kv" style="margin:8px 0 0"><dt>주문번호</dt><dd>P00001</dd><dt>반려 사유</dt><dd>사업자등록번호가 플레이스 정보와 달라요</dd><dt>돌려 드린 포인트</dt><dd>반려되면 전액, 진행 중 취소하면 게시되지 않은 수량만큼 포인트로 바로 돌려 드려요</dd></dl></details>`}</div>${FOOT}`;
 }
@@ -802,6 +804,7 @@ function go(){
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(k==='nd'?'notice':k)));
  seg();if(k==='place-new')wirePlace();if(k==='blog-new')wireBlog();if(k==='point')wirePoint();if(k==='bulk')wireBulk();$('#view').onclick=null;if(k==='blog'||k==='place')wireManage();
  document.querySelectorAll('.tabs').forEach(g=>{if(g.id)return;g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))})});
+ document.querySelectorAll('.st').forEach(e=>{e.dataset.s=e.textContent.trim().replace(/ /g,'')});
  $('#side').classList.remove('open');$('#dim').classList.remove('open');scrollTo(0,0);
  if(API&&TOK()&&['dash','place','blog','point','my'].includes(k)&&Date.now()-(window._stAt||0)>15000){window._stAt=Date.now();api('state').then(r=>{const b=JSON.stringify(S);applyState(r.state);if(JSON.stringify(S)!==b)go()}).catch(()=>{})}
 }
