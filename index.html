@@ -269,7 +269,7 @@ table{font-size:13px}th,td{padding:11px 10px}}
   </header>
   <div class="wrap" id="view"></div>
 </div>
-<div class="ovl" id="why" style="display:none" onclick="if(event.target.id==='why')this.style.display='none'"><div class="mdl" style="width:min(460px,100%)"><div class="mh"><div><h3>캠페인 반려 사유</h3><p>반려된 캠페인은 포인트가 전액 복구돼요.</p></div><button class="x" onclick="document.getElementById('why').style.display='none'">✕</button></div>
+<div class="ovl" id="why" style="display:none" onclick="if(event.target.id==='why')this.style.display='none'"><div class="mdl" style="width:min(460px,100%)"><div class="mh"><div><h3>캠페인 반려 사유</h3><p>반려된 캠페인은 포인트로 전액 돌려 드려요.</p></div><button class="x" onclick="document.getElementById('why').style.display='none'">✕</button></div>
  <dl class="kv" style="padding:6px 22px 18px"><dt>캠페인 주문 번호</dt><dd id="whyNo">-</dd><dt>반려 사유</dt><dd id="whyR">-</dd><dt>복구 포인트</dt><dd id="whyP" style="color:var(--navy);font-weight:700">-</dd></dl>
  <div style="padding:0 22px 22px"><button class="btn pri" style="width:100%" onclick="document.getElementById('why').style.display='none'">확인</button></div></div></div>
 <div class="toast" id="toast"></div>
@@ -285,7 +285,7 @@ let busy=false;const guard=async f=>{if(busy)return;busy=true;try{await f()}catc
 const won=n=>Number(n||0).toLocaleString('ko-KR');
 const $=s=>document.querySelector(s);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
-const NOTICES=[['공지','벤트릭스 광고주 센터 오픈 안내','12.04','2026.12.04','블로그 기자단과 플레이스 리뷰 캠페인을 한 화면에서 만들고 관리할 수 있어요. 문의는 담당 PM에게 주세요.'],['안내','플레이스 리뷰 캠페인 건당 접수 시작','12.04','2026.12.04','영수증 인증 플레이스 리뷰를 건당 1,000원에 접수해요. 엑셀로 여러 캠페인을 한 번에 넣는 대량 등록도 열었어요.'],['안내','블로그 기자단 상품 6종 안내','12.04','2026.12.04','일반배포부터 슈프림배포까지 6종을 운영해요. 상품별 글자수와 이미지 수는 캠페인 만들기 화면에서 확인해 주세요.']];
+const NOTICES=[['공지','벤트릭스 광고주 센터 오픈 안내','12.04','2026.12.04','블로그 기자단과 플레이스 리뷰 캠페인을 한 화면에서 만들고 관리할 수 있어요. 문의는 담당 PM에게 주세요.'],['안내','플레이스 리뷰 캠페인 건당 접수 시작','12.04','2026.12.04','영수증 인증 플레이스 리뷰를 건당 1,000P에 접수해요. 엑셀로 여러 캠페인을 한 번에 넣는 대량 등록도 열었어요.'],['안내','블로그 기자단 상품 6종 안내','12.04','2026.12.04','일반배포부터 슈프림배포까지 6종을 운영해요. 상품별 글자수와 이미지 수는 캠페인 만들기 화면에서 확인해 주세요.']];
 const BLOG=[
  {k:'일반배포',d:'당일',c:700,i:7,g:'일반~준최5',p:1000},
  {k:'베이직',d:'당일',c:500,i:5,g:'준최 2~5',p:1200},
@@ -317,7 +317,7 @@ dash(){
   <div class="stat5">${[['대기','승인 대기'],['승인','승인'],['진행중','진행 중'],['반려','반려'],['종료','종료']].map(([k,l])=>`<a href="#blog"><span>${l}</span><b>${cnt(S.blog,k)}</b></a>`).join('')}</div></div>
   <div class="card sec"><div class="hd"><h3>플레이스 리뷰 진행 중인 캠페인</h3><a class="more" href="#place">전체 보기 ›</a></div>
    ${pl.length?`<div class="list">${pl.map(c=>`<a href="#place"><span class="tag">${nst(c.st)==='진행중'?'진행중':c.st}</span>${c.name}${mline(c)?`<small style="display:block;color:var(--sub);font-size:12px;margin-top:2px">${mline(c)}</small>`:''}<time>${c.posted||0} / ${c.qty}건</time></a>`).join('')}</div>`:
-   `<div class="empty"><span class="ic">＋</span><b>진행 중인 플레이스 리뷰가 없어요</b><span>영수증 인증 리뷰를 건당 1,000원에 접수할 수 있어요.</span><a class="btn pri" style="margin-top:16px" href="#place-new">캠페인 만들기</a></div>`}</div>
+   `<div class="empty"><span class="ic">＋</span><b>진행 중인 플레이스 리뷰가 없어요</b><span>영수증 인증 리뷰를 건당 1,000P에 접수할 수 있어요.</span><a class="btn pri" style="margin-top:16px" href="#place-new">캠페인 만들기</a></div>`}</div>
  </div>
  <div>
    <div class="card sec"><div class="hd"><h3>공지사항</h3><a class="more" href="#notice">전체 보기 ›</a></div>
@@ -329,11 +329,11 @@ dash(){
  <div class="bnrs">${[['GOOGLE MAPS','구글 지도 상위 노출','외국인 고객이 찾는 검색어 상위 노출'],['MULTILINGUAL','다국어 홈페이지','영어, 일본어, 중국어 고객 맞춤 페이지'],['AI SEARCH','AI 답변 노출','챗GPT, 제미나이가 우리 매장을 추천하게']].map(b=>`<a href="javascript:toast('${b[1]} 상담은 담당 PM에게 말씀해 주세요')"><small>${b[0]}</small><b>${b[1]}</b><span>${b[2]}</span><i>상담 받기 ›</i></a>`).join('')}</div>${FOOT}`;
 },
 'place-new'(){
- return `<div class="notice">접수하면 벤트릭스 검수 후 작업이 시작돼요. 반려되면 포인트는 전액 환불돼요.</div>
+ return `<div class="notice">접수하면 벤트릭스 검수 후 작업이 시작돼요. 반려되면 포인트로 전액 돌려 드려요.</div>
  <div class="form"><div>
   <div class="card fs"><h4>상품 선택</h4>
-   <div class="prods"><button class="prod on"><b>영수증 인증 플레이스 리뷰</b><ul><li>사진 0~2장 같은 단가</li></ul><div class="pr">1,000원</div></button></div>
-   <ul class="warn"><li>사진 수(없음·1장·2장)와 관계없이 단가는 같아요.</li><li>리뷰별로 사진을 정하지 않으면 보정 후 올린 장수 안에서 돌아가며 쓰여요.</li><li>노출 순위는 보장하지 않아요.</li></ul></div>
+   <div class="prods"><button class="prod on"><b>영수증 인증 플레이스 리뷰</b><ul><li>사진 0~2장 같은 단가</li></ul><div class="pr">1,000P</div></button></div>
+   <ul class="warn"><li>사진 수(없음·1장·2장)와 관계없이 단가는 같아요.</li><li>리뷰별로 사진을 정하지 않으면 올린 사진 안에서 돌아가며 쓰여요.</li><li>노출 순위는 보장하지 않아요.</li></ul></div>
   <div class="card fs"><h4>업체 정보</h4>
    <div class="fld"><label>플레이스 링크 또는 번호 <i>*</i></label><div class="row"><input id="pLink" placeholder="https://naver.me/... 또는 플레이스 번호"><button class="btn" id="pLook">조회</button></div><p class="hint" id="pLookH" style="margin-top:6px">조회하면 업체명과 카테고리, 리뷰에 쓰인 키워드를 불러와요.</p></div>
    <div class="fld"><label>업체명 <i>*</i></label><input id="pName"></div>
@@ -369,7 +369,7 @@ dash(){
   <dl><dt>업체</dt><dd id="sName">-</dd><dt>기간</dt><dd id="sTerm">-</dd><dt>수량 × 단가</dt><dd id="sQty">-</dd><dt>보유 포인트</dt><dd>${won(S.point)}P</dd></dl>
   <div class="tot"><span>차감 포인트</span><b id="sTot">0P</b></div><div class="lack" id="sLack"></div>
   <label class="chk"><input type="checkbox" id="pAgree">안내 사항에 동의합니다 (필수)</label>
-  <p class="small">플레이스에는 작업일 하루 전 날짜로 표기돼요.<br>업체·사업자 정보 오류로 인한 삭제·누락은 책임지지 않아요.<br>반려·취소되면 게시되지 않은 수량만큼 자동 환불돼요.</p>
+  <p class="small">플레이스에는 작업일 하루 전 날짜로 표기돼요.<br>업체나 사업자 정보가 틀려 생긴 삭제와 누락은 책임지지 않아요.<br>반려·취소되면 게시되지 않은 수량만큼 자동 환불돼요.</p>
   <button class="btn pri" id="pGo">등록하기</button><button class="btn" onclick="toast('임시 저장했어요')">임시 저장</button></div></div>
  <div class="ovl" id="plan" style="display:none"><div class="mdl"><div class="mh"><div><h3>리뷰 계획표 <small id="plN"></small></h3><p id="plH">리뷰마다 날짜와 원고를 정해요. 비운 칸은 자동으로 채워요.</p></div><button class="x" id="plX">✕</button></div>
   <div class="mt"><button class="btn" id="plFill">순서대로 채우기</button><button class="btn" id="plClr">모두 비우기</button><span class="sp"></span><button class="btn pri" id="plOk">완료</button></div>
@@ -378,8 +378,8 @@ dash(){
 'blog-new'(){
  return `<div class="notice">익일 구동 접수 마감은 오후 5시 30분이에요. 글자수는 공백 포함이에요.</div>
  <div class="form"><div>
-  <div class="card fs"><h4>상품 선택</h4><div class="prods" id="bProds">${BLOG.map((b,i)=>`<button class="prod${i?'':' on'}" data-i="${i}"><b>${b.k}</b>${b.n?'<em>NEW</em>':''}<ul><li>실리뷰어 · ${b.d}</li><li>글자수 ${b.c} · 이미지 ${b.i}장</li><li>${b.g}</li></ul><div class="pr">${won(b.p)}원</div></button>`).join('')}</div>
-   <ul class="warn"><li>제목 검색 미노출만으로는 반려 사유가 아니에요.</li><li>모든 상품은 노출 보장 상품이 아니에요.</li><li>콘텐츠 승인 마감은 제출일로부터 10일이며, 그날 자동 승인돼요.</li></ul>
+  <div class="card fs"><h4>상품 선택</h4><div class="prods" id="bProds">${BLOG.map((b,i)=>`<button class="prod${i?'':' on'}" data-i="${i}"><b>${b.k}</b>${b.n?'<em>NEW</em>':''}<ul><li>실리뷰어 · ${b.d}</li><li>글자수 ${b.c} · 이미지 ${b.i}장</li><li>${b.g}</li></ul><div class="pr">${won(b.p)}P</div></button>`).join('')}</div>
+   <ul class="warn"><li>제목 검색에 노출되지 않았다는 이유만으로는 반려되지 않아요.</li><li>모든 상품은 노출 보장 상품이 아니에요.</li><li>콘텐츠 승인 마감은 제출일로부터 10일이며, 그날 자동 승인돼요.</li></ul>
    <details class="agr sw"><summary>최블배포 주의사항</summary><ul class="warn"><li>당일 구동 마감은 오후 2시예요.</li><li>주말과 공휴일 배포는 일정에 맞춰 발행되도록 애쓰지만 100% 정확하지 않을 수 있어요.</li><li>맛집과 일반 키워드는 제외예요. 꼭 먼저 담당 PM에게 문의해 주세요.</li></ul></details>
    <details class="agr sw"><summary>슈프림배포 주의사항</summary><ul class="warn"><li>사진과 업체 정보가 어긋나지 않게 해 주세요.</li><li>통이미지, 이미지 묶음 모두 돼요.</li><li>키워드 상위 노출 보장형이 아니에요.</li></ul></details></div>
   <div class="card fs"><h4>업체 정보</h4>
@@ -404,8 +404,8 @@ dash(){
     <p class="hint" style="margin-top:8px">폴더째 올리면 폴더 구조가 그대로 유지돼요. 폴더 1번부터 차례로 사진을 넣으면 포스팅마다 다른 사진이 나가요.</p>
     <div class="upst"><div><small>총 용량</small><b>0MB</b></div><div><small>업로드 예상</small><b>~0분</b></div><div><small>총 이미지</small><b>0</b></div><div><small>적정 이미지 수량</small><b id="bNeed">- ~ -장</b></div></div>
     <div class="must"><b>반드시 읽어 주세요</b><ul><li>최대 업로드 용량은 100MB예요.</li><li>사진 한 장은 10MB까지 올릴 수 있어요.</li><li>넘으면 용량을 줄여서 올려 주세요.</li></ul></div>
-    <details class="agr sw" style="margin-left:0"><summary>중복 방지 포스팅 유의사항</summary><div class="dup"><b>중복 방지 포스팅이란?</b><p>사진과 영상이 겹치지 않게 미리 나눠서 리뷰 글을 배포하는 기능이에요. 블라인드 처리와 누락을 막는 데 도움이 돼요.</p><b>사용 방법</b><p>양식 폴더를 받아서 폴더마다 사진과 영상을 넣고, 상위 폴더째 올려요.</p><b>주의사항</b><ol><li>모든 폴더에 사진이나 영상이 꼭 들어 있어야 해요.</li><li>상품의 사진, 영상 수와 폴더 안 수량이 정확히 같아야 해요.</li><li>설정 실수로 겹친 사진과 영상은 책임지지 않아요.</li></ol><p>예를 들어 스탠다드 20건이면 1~20번 폴더마다 사진 7장과 영상 1개를 넣어요. 문제가 생기면 담당 PM에게 말씀해 주세요.</p></div></details></div>
-   <ul class="warn"><li>올린 사진은 AI가 포스팅 수만큼 나눠요. 직접 업로드는 폴더 구조가 그대로예요.</li><li>인물 모자이크는 안 돼요. 폴더 분류 접수는 베이직부터예요(일반배포는 통 이미지만).</li></ul></div>
+    <details class="agr sw" style="margin-left:0"><summary>중복 방지 포스팅 유의사항</summary><div class="dup"><b>중복 방지 포스팅이란?</b><p>사진과 영상이 겹치지 않게 미리 나눠서 리뷰 글을 배포하는 기능이에요. 블라인드 처리와 누락을 막는 데 도움이 돼요.</p><b>사용 방법</b><p>양식 폴더를 받아서 폴더마다 사진과 영상을 넣고, 상위 폴더째 올려요.</p><b>주의사항</b><ol><li>모든 폴더에 사진이나 영상이 꼭 들어 있어야 해요.</li><li>상품의 사진, 영상 수와 폴더 안 수량이 정확히 같아야 해요.</li><li>설정 실수로 겹친 사진과 영상은 책임지지 않아요.</li></ol><p>예를 들어 스탠다드 20건이면 1~20번 폴더마다 사진 7장을 넣어요. 문제가 생기면 담당 PM에게 말씀해 주세요.</p></div></details></div>
+   <ul class="warn"><li>올린 사진은 담당자가 포스팅 수만큼 나눠 써요. 직접 업로드는 폴더 구조가 그대로예요.</li><li>인물 모자이크는 안 돼요. 폴더 분류 접수는 베이직부터예요(일반배포는 통 이미지만).</li></ul></div>
   <div class="card fs"><h4>진행 방식</h4><div class="modes" data-g="bm">
    <button class="mode on"><b>간편<em>많이 써요</em></b><span>원고 자동 작성, 사진만 올리면 끝</span></button>
    <button class="mode"><b>원고 지정</b><span>넣은 원고 그대로 게시, 베이직부터</span></button></div>
@@ -419,7 +419,7 @@ dash(){
  <div class="card sum"><h4>캠페인 오픈</h4>
   <dl><dt>상품</dt><dd id="sProd">일반배포</dd><dt>업체</dt><dd id="sName">-</dd><dt>기간</dt><dd id="sTerm">-</dd><dt>수량 × 단가</dt><dd id="sQty">-</dd><dt>보유 포인트</dt><dd>${won(S.point)}P</dd></dl>
   <div class="tot"><span>차감 포인트</span><b id="sTot">0P</b></div><div class="lack" id="sLack"></div>
-  <label class="chk"><input type="checkbox" id="bA1">필수 동의 사항에 동의합니다 (필수)</label><details class="agr"><summary>동의 내용 보기</summary><ol><li>블로거가 가이드를 보고 쓰기 때문에 내용과 사진이 겹칠 수 있어요.</li><li>게시된 포스팅은 고치거나 지울 수 없어요. 블로거 실수로 내용이 틀린 경우만 고쳐 드려요.</li><li>블로그 탭 노출은 보장되지 않아요.</li><li>포스팅을 올려도 플레이스 블로그 리뷰 등록은 보장되지 않아요.</li><li>법적 문제가 생길 수 있는 사진이나 내용으로 생긴 책임은 의뢰하신 쪽에 있어요.</li><li>정치, 종교, 병원, 부업, 사기, 도박, 유흥, 여론 조작, 불법, 레플리카처럼 문제 소지가 있는 글은 배포할 수 없어요.</li><li>단순 배포 상품이라 상위 노출은 보장되지 않아요.</li><li>게시 뒤 글이 지워지면 담당 PM에게 알려 주세요. 확인해 안내해 드려요.</li><li>승인을 마친 캠페인은 A/S와 환불이 되지 않아요(노출 누락, 지도 누락, 키워드 누락 포함).</li><li>공정위 문구를 빼서 생긴 문제의 책임은 광고주에게 있어요.</li></ol></details>
+  <label class="chk"><input type="checkbox" id="bA1">필수 동의 사항에 동의합니다 (필수)</label><details class="agr"><summary>동의 내용 보기</summary><ol><li>블로거가 가이드를 보고 쓰기 때문에 내용과 사진이 겹칠 수 있어요.</li><li>게시된 포스팅은 고치거나 지울 수 없어요. 블로거 실수로 내용이 틀린 경우만 고쳐 드려요.</li><li>블로그 탭 노출은 보장되지 않아요.</li><li>포스팅을 올려도 플레이스 블로그 리뷰 등록은 보장되지 않아요.</li><li>법적 문제가 생길 수 있는 사진이나 내용으로 생긴 책임은 광고주에게 있어요.</li><li>정치, 종교, 병원, 부업, 사기, 도박, 유흥, 여론 조작, 불법, 레플리카처럼 문제 소지가 있는 글은 배포할 수 없어요.</li><li>단순 배포 상품이라 상위 노출은 보장되지 않아요.</li><li>게시 뒤 글이 지워지면 담당 PM에게 알려 주세요. 확인해 안내해 드려요.</li><li>승인을 마친 캠페인은 취소와 환불이 되지 않아요(노출 누락, 지도 누락, 키워드 누락 포함).</li></ol></details>
   <label class="chk"><input type="checkbox" id="bA2">공정위 문구 포함에 동의합니다 (필수)</label>
   <label class="chk"><input type="checkbox">지도 첨부 (선택)</label>
   <label class="chk"><input type="checkbox">연락처 첨부 (선택)</label>
@@ -428,7 +428,7 @@ dash(){
 blog(){return manage('blog')},
 place(){return manage('place')},
 bulk(){
- return `<div class="notice">엑셀 한 장으로 여러 캠페인을 한 번에 접수해요. 한 줄이 캠페인 1건, 최대 100건까지 돼요. 하루 N건씩과 참고사항까지 한 줄에 써요.</div>
+ return `<div class="notice">엑셀 한 장으로 여러 캠페인을 한 번에 접수해요. 한 줄이 캠페인 1건, 최대 100건까지 돼요. 하루 건수와 참고사항까지 한 줄에 써요.</div>
  <div class="steps" id="stp"><span class="on">① 넣기</span><span>② 검사</span><span>③ 접수</span></div>
  <div class="alert">⚠ 사업자등록번호가 올바르지 않으면 환불 없이 중단될 수 있어요. 꼭 확인해 주세요.</div>
  <div class="card sec" style="margin-top:0"><div class="tabs" id="bkT"><button class="on">엑셀 파일로</button><button>시트에서 바로 붙여넣기</button></div>
@@ -472,11 +472,11 @@ nd(){const i=+window._ni,n=NOTICES[i]||NOTICES[0],pv=NOTICES[i-1],nx=NOTICES[i+1
  return `<a class="back" href="#notice">← 공지사항</a><div class="card sec ndc" style="margin-top:12px"><div class="ndh"><span class="tag">${n[0]}</span><h2>${n[1]}</h2><time>${n[3]}</time></div><div class="ndb"><p>안녕하세요, 벤트릭스입니다.</p><p>${n[4]}</p><p>궁금한 점은 담당 김용찬 PM(010-6573-8901)에게 언제든 말씀해 주세요. 감사합니다.</p></div>
  <div class="ndn">${pv?`<a href="#notice-${i-1}"><small>이전 글</small>${pv[1]}</a>`:'<span></span>'}${nx?`<a href="#notice-${i+1}" style="text-align:right"><small>다음 글</small>${nx[1]}</a>`:'<span></span>'}</div></div>${FOOT}`},
 privacy(){
- const L=[['1. 수집하는 개인정보','<ul><li>필수: 상호명, 담당자 이름, 휴대전화 번호, 이메일, 사업자등록번호, 대표자명</li><li>자동 수집: 접속 기록, 이용 기록, 쿠키</li><li>캠페인 접수 때: 업체명, 업체 주소, 플레이스 링크(공개된 업체 정보)</li></ul>'],
+ const L=[['1. 수집하는 개인정보','<ul><li>가입 때(필수): 상호명, 담당자 이름, 휴대전화 번호, 이메일</li><li>캠페인 접수 때: 업체명, 업체 주소, 플레이스 링크, 사업자등록번호, 대표자명</li><li>포인트 충전 때: 입금자명</li><li>자동 수집: 접속 기록, 이용 기록, 쿠키</li><li>캠페인 접수 때: 업체명, 업체 주소, 플레이스 링크(공개된 업체 정보)</li></ul>'],
   ['2. 이용 목적','<ul><li>계정 확인과 캠페인 접수, 검수, 진행 결과 안내</li><li>포인트 충전 확인, 환불, 세금계산서 발행</li><li>공지, 장애, 정책 변경 안내와 문의 응대</li></ul>'],
   ['3. 보관 기간','<p>계정을 없애면 바로 지웁니다. 다만 법에서 정한 기간은 따로 보관합니다.</p><ul><li>계약과 대금 결제 기록 5년, 소비자 불만과 분쟁 처리 기록 3년(전자상거래법)</li><li>접속 기록 3개월(통신비밀보호법)</li></ul>'],
   ['4. 제3자 제공','<p>동의 없이 밖으로 넘기지 않습니다. 법령에 따른 요청이 있을 때만 예외입니다.</p>'],
-  ['5. 처리 위탁','<p>캠페인 진행을 위해 업무를 맡기는 경우, 맡기는 업체와 업무 내용을 이 쪽에 미리 알립니다.</p>'],
+  ['5. 처리 위탁','<p>캠페인 진행을 위해 업무를 맡기는 경우, 맡기는 업체와 업무 내용을 이 페이지에 미리 알립니다.</p>'],
   ['6. 이용자의 권리','<p>언제든 내 정보를 열람, 정정, 삭제, 처리 정지하도록 요청할 수 있습니다. 담당 PM에게 말씀하시면 10일 안에 처리합니다.</p>'],
   ['7. 안전 조치','<p>비밀번호 암호화, 접근 권한 제한, 접속 기록 보관으로 개인정보를 지킵니다.</p>'],
   ['8. 개인정보 보호책임자','<p>김용찬 PM, 010-6573-8901, kyc20kr@ventrix.kr</p>'],
@@ -486,12 +486,12 @@ privacy(){
 },
 rule(){
  const L=[['제1조 (목적)','<p>이 약관은 벤트릭스(이하 회사)가 제공하는 광고주 페이지와 캠페인 서비스를 쓸 때 회사와 광고주의 권리, 의무, 책임을 정합니다.</p>'],
-  ['제2조 (용어)','<ul><li>광고주: 이 약관에 동의하고 캠페인을 맡기는 광고주</li><li>캠페인: 블로그 기자단, 플레이스 리뷰처럼 광고주가 접수하는 작업 단위</li><li>포인트: 캠페인 대금으로 쓰는 선불 금액(1P = 1원)</li></ul>'],
-  ['제3조 (약관의 게시와 변경)','<p>회사는 약관을 이 쪽에 늘 게시합니다. 바꿀 때는 적용 7일 전부터, 광고주에게 불리하면 30일 전부터 공지합니다. 공지 뒤에도 계속 쓰시면 바뀐 약관에 동의한 것으로 봅니다.</p>'],
+  ['제2조 (용어)','<ul><li>광고주: 이 약관에 동의하고 회사에 캠페인을 맡기는 사업자</li><li>캠페인: 블로그 기자단, 플레이스 리뷰처럼 광고주가 접수하는 작업 단위</li><li>포인트: 캠페인 대금으로 쓰는 선불 금액(1P = 1원)</li></ul>'],
+  ['제3조 (약관의 게시와 변경)','<p>회사는 약관을 이 페이지에 늘 게시합니다. 바꿀 때는 적용 7일 전부터, 광고주에게 불리하면 30일 전부터 공지합니다. 공지 뒤에도 계속 쓰시면 바뀐 약관에 동의한 것으로 봅니다.</p>'],
   ['제4조 (계정)','<p>계정은 담당 PM이 만들어 드립니다. 아이디와 비밀번호 관리 책임은 광고주에게 있고, 남이 쓴 것을 알게 되면 바로 알려 주셔야 합니다.</p>'],
-  ['제5조 (포인트 충전과 환불)','<ul><li>포인트는 입금 확인 뒤 충전되며 부가세 10%가 따로 붙습니다.</li><li>캠페인이 반려되면 전액, 진행 중 취소하면 게시되지 않은 수량만큼 포인트를 바로 돌려 드립니다. 블로그 기자단은 승인 뒤 취소와 환불이 되지 않습니다.</li><li>쓰지 않은 포인트는 요청하시면 돌려 드립니다.</li></ul>'],
+  ['제5조 (포인트 충전과 환불)','<ul><li>포인트는 50,000P부터 충전할 수 있고, 입금 확인 뒤 충전되며 부가세 10%가 따로 붙습니다.</li><li>캠페인이 반려되면 전액, 진행 중 취소하면 게시되지 않은 수량만큼 포인트로 바로 돌려 드립니다. 종료 때 게시되지 못한 수량도 포인트로 돌려 드립니다. 블로그 기자단은 승인 뒤 취소와 환불이 되지 않습니다.</li><li>쓰지 않은 포인트는 요청하시면 현금으로 환불해 드립니다.</li></ul>'],
   ['제6조 (캠페인 접수와 검수)','<p>회사는 접수된 캠페인을 검수한 뒤 진행합니다. 업체, 사업자 정보가 틀렸거나 법령과 플랫폼 정책에 어긋나면 반려할 수 있습니다. 올바르지 않은 사업자등록번호로 접수하면 환불 없이 중단될 수 있습니다.</p>'],
-  ['제7조 (광고주의 의무)','<ul><li>사실과 다른 정보, 남의 권리를 해치는 자료를 넣지 않습니다.</li><li>공정거래위원회 추천, 보증 심사지침에 맞게 광고임을 밝히는 데 협조합니다.</li></ul>'],
+  ['제7조 (광고주의 의무)','<ul><li>사실과 다른 정보, 남의 권리를 해치는 자료를 넣지 않습니다.</li><li>공정거래위원회 「추천·보증 등에 관한 표시·광고 심사지침」에 맞게 광고임을 밝히는 데 협조합니다.</li></ul>'],
   ['제8조 (책임의 한계)','<p>회사는 검색 노출 순위나 결과를 보장하지 않습니다. 플랫폼 정책 변경, 업체 정보 오류처럼 회사 잘못이 아닌 이유로 생긴 삭제, 누락은 책임지지 않습니다.</p>'],
   ['제9조 (분쟁 해결)','<p>분쟁은 먼저 협의로 풉니다. 소송이 필요하면 회사 소재지 관할 법원에서 다룹니다.</p>'],
   ['부칙','<p>이 약관은 2026년 12월 4일부터 적용합니다.</p>']];
@@ -500,17 +500,17 @@ rule(){
 },
 login(){
  const saved=localStorage.getItem('vtx_savedid')||'';
- return `<div class="auth"><div class="ab"><div class="abi"><img src="logo.png" alt="VENTRIX"><h2>벤트릭스<br> 광고주 센터</h2><p>블로그 기자단과 플레이스 리뷰 캠페인을 한 화면에서 접수하고, 진행 상황을 바로 확인하세요.</p><ul><li>캠페인 접수부터 결과 확인까지 한 곳에서</li><li>포인트 충전과 내역을 투명하게</li><li>외부 시스템 연동 API 제공</li></ul></div></div>
+ return `<div class="auth"><div class="ab"><div class="abi"><img src="logo.png" alt="VENTRIX"><h2>벤트릭스<br> 광고주 센터</h2><p>블로그 기자단과 플레이스 리뷰 캠페인을 한 화면에서 접수하고, 진행 상황을 바로 확인하세요.</p><ul><li>캠페인 접수부터 결과 확인까지 한 번에</li><li>포인트 충전과 내역을 투명하게</li><li>외부 시스템 연동 API 제공</li></ul></div></div>
  <div class="af"><form class="ac" onsubmit="return false"><h3>광고주 로그인</h3><p class="hint">발급받은 아이디로 로그인해 주세요.</p>
   <div class="fld"><label>아이디</label><input class="inp" id="lId" value="${saved}" autocomplete="username" placeholder="아이디"></div>
   <div class="fld"><label>비밀번호</label><input class="inp" id="lPw" type="password" autocomplete="current-password" placeholder="비밀번호"></div>
   <label class="chk" style="margin-top:4px"><input type="checkbox" id="lSave" ${saved?'checked':''}>아이디 저장</label>
   <button class="btn pri" id="lGo" style="width:100%;margin-top:16px">로그인</button>
-  <div class="al"><a href="#register">회원가입</a><a href="javascript:toast('담당 김용찬 PM(010-6573-8901)에게 사업자등록증을 보내 주시면 인증해 드려요')">사업자 인증하기</a></div>
+  <div class="al"><a href="#register">회원가입</a><a href="javascript:toast('담당 김용찬 PM(010-6573-8901)에게 사업자등록증을 보내 주시면 인증해 드려요')">계정 문의</a></div>
   <p class="ah">아이디나 비밀번호를 잊으셨으면 담당 PM에게 말씀해 주세요.</p></form></div></div>`;
 },
 register(){
- return `<div class="auth"><div class="ab"><div class="abi"><img src="logo.png" alt="VENTRIX"><h2>광고주<br> 회원가입</h2><p>가입 신청을 주시면 담당 PM이 확인한 뒤 계정을 열어 드려요.</p><ul><li>사업자 인증 뒤 바로 캠페인 접수</li><li>첫 충전부터 담당 PM이 함께</li><li>세금계산서 발행 지원</li></ul></div></div>
+ return `<div class="auth"><div class="ab"><div class="abi"><img src="logo.png" alt="VENTRIX"><h2>광고주<br> 회원가입</h2><p>가입 신청을 주시면 담당 PM이 확인한 뒤 계정을 열어 드려요.</p><ul><li>담당 PM 확인 뒤 바로 캠페인 접수</li><li>첫 충전부터 담당 PM이 함께</li><li>세금계산서 발행 지원</li></ul></div></div>
  <div class="af"><form class="ac wide" onsubmit="return false"><h3>회원가입</h3><p class="hint">모든 칸은 필수예요.</p>
   <div class="two" style="margin-top:0;gap:10px"><div class="fld"><label>상호명 <i>*</i></label><input class="inp" id="rCo"></div><div class="fld"><label>담당자명 <i>*</i></label><input class="inp" id="rMgr"></div></div>
   <div class="fld"><label>담당자 연락처 <i>*</i></label><input class="inp" id="rTel" placeholder="010-0000-0000" inputmode="tel"></div>
@@ -556,7 +556,7 @@ my(){
 };
 function table(t,arr,add){
  return `<div class="card sec" style="margin-top:0"><div class="hd"><h3>${t}</h3><a class="more" href="${add}">＋ 캠페인 만들기</a></div>
- ${arr.length?`<table><thead><tr><th>캠페인</th><th>상품</th><th>수량</th><th>금액</th><th>상태</th></tr></thead><tbody>${arr.map(c=>`<tr><td>${c.name}</td><td>${c.prod}</td><td>${c.qty}건</td><td>${won(c.qty*c.price)}원</td><td><span class="st">${c.st}</span></td></tr>`).join('')}</tbody></table>`:
+ ${arr.length?`<table><thead><tr><th>캠페인</th><th>상품</th><th>수량</th><th>금액</th><th>상태</th></tr></thead><tbody>${arr.map(c=>`<tr><td>${c.name}</td><td>${c.prod}</td><td>${c.qty}건</td><td>${won(c.qty*c.price)}P</td><td><span class="st">${c.st}</span></td></tr>`).join('')}</tbody></table>`:
  `<div class="empty"><span class="ic">＋</span><b>아직 캠페인이 없어요</b><span>첫 캠페인을 만들어 보세요.</span><a class="btn pri" style="margin-top:16px" href="${add}">캠페인 만들기</a></div>`}</div>`;
 }
 function acts(kind,x,i){const st=x.st.replace(/ /g,''),b=(l,a,c='')=>`<button class="mini ${c}" data-a="${a}" data-i="${i}" data-k="${kind}">${l}</button>`;
@@ -564,6 +564,7 @@ function acts(kind,x,i){const st=x.st.replace(/ /g,''),b=(l,a,c='')=>`<button cl
  if(kind==='blog')return (st==='승인대기'||st==='대기'?b('취소','cancel','danger'):'')+(st==='진행중'?b('상세','detail'):'')||'<span class="muted">-</span>';
  if(st==='대기'||st==='검수중')return b('수정','edit')+b('취소','cancel','danger');if(st==='승인')return b('취소','cancel','danger');
  if(st==='진행중')return b('일시 중지','pause')+b('취소','cancel','danger');if(st==='일시중지')return b('재개','resume')+b('일정 다시 잡기','resched')+b('취소','cancel','danger');return '<span class="muted">-</span>'}
+function endD(x){const d=x.data||{};if(!d.start||!x.qty)return '-';const t=new Date(d.start);if(isNaN(t))return '-';t.setDate(t.getDate()+Math.ceil(x.qty/(x.day||d.day||1))-1);return t.toISOString().slice(0,10)}
 function mline(x){const d=x.data||{},m=d.metrics||[];if(!m.length)return '';const now=m[m.length-1],st=d.mstart||m[0],k=now.n-st.n;if(now.d===st.d)return `방문자 리뷰 ${st.n}건(${st.d.slice(5)} 시작)`;return `방문자 리뷰 ${st.n}건(${st.d.slice(5)}) → ${now.n}건(${now.d.slice(5)})${k>0?` <i>+${k}</i>`:''}`}
 function monthReport(kind){const ym=new Date().toISOString().slice(0,7),all=S[kind],m=all.filter(x=>(x.d||'').slice(0,7)===ym),el=document.getElementById('mrep');if(!el)return;const q=a=>a.reduce((s,x)=>s+(+x.qty||0),0),pp=a=>a.reduce((s,x)=>s+(x.posted||0),0),w=a=>a.reduce((s,x)=>s+(x.st==='취소'||x.st==='반려'?0:x.qty*x.price),0);const by=['대기','승인','진행중','일시 중지','종료','반려','취소'].map(st=>[st,m.filter(x=>x.st===st).length]).filter(x=>x[1]).map(x=>x[0]+' '+x[1]+'건').join(', ');
  el.innerHTML=`<div class="opsg" style="margin:0 22px 14px"><b>${+ym.slice(0,4)}년 ${+ym.slice(5)}월 리포트</b><ol style="list-style:none;padding:0;margin:4px 0 0"><li>접수 ${m.length}건${all.length>m.length?`(전체 ${all.length}건)`:''} · ${kind==='blog'?q(m)+'명 모집':q(m)+'건 중 '+pp(m)+'건 게시'}</li><li>사용 포인트 ${won(w(m))}P${by?' · '+by:''}</li>${m.length?'':'<li>이번 달 접수한 캠페인이 없어요</li>'}</ol></div>`;el.scrollIntoView({behavior:'smooth',block:'center'})}
@@ -581,26 +582,26 @@ function manage(kind){
  const arr=S[kind],isB=kind==='blog',ST=['전체','대기','승인','진행중','종료','반려'],f=(window._mf||{})[kind]||'전체',hide=x=>f==='전체'||x.st.replace(/ /g,'').includes(f)?'':' style="display:none"';
  const c=k=>k==='전체'?arr.length:arr.filter(x=>x.st.replace(/ /g,'').includes(k)).length;
  const cols=isB?['썸네일','주문번호','상태','캠페인 명','모집 시작','모집 마감','상품 타입','결제액','등록 일자','모집 / 오픈','지원 / 승인대기 / 승인 / 반려','기능']:['주문번호','상태','업체명','작업 시작','작업 종료','진행 방식','결제액','등록 일자','하루 / 총','게시 / 남은','기능'];
- const body=arr.length?arr.map((x,i)=>isB?`<tr${hide(x)}><td>-</td><td>${x.id||'B'+String(arr.length-i).padStart(5,'0')}</td><td><span class="st">${x.st}</span></td><td>${x.name}</td><td>-</td><td>-</td><td>${x.prod}</td><td>${won(x.qty*x.price)}원</td><td>${x.d||'-'}</td><td>${x.qty} / 0</td><td>0 / 0 / 0 / 0</td><td class="acts">${acts('blog',x,i)}</td></tr>`
-  :`<tr${hide(x)}><td>${x.id||'P'+String(arr.length-i).padStart(5,'0')}</td><td><span class="st">${x.st}</span></td><td>${x.name}</td><td>-</td><td>-</td><td>간편</td><td>${won(x.qty*x.price)}원</td><td>${x.d||'-'}</td><td>${x.day||'-'} / ${x.qty}</td><td>${x.posted||0} / ${x.qty-(x.posted||0)}</td><td class="acts">${acts('place',x,i)}${x.upfl?`<div class="upf">집행 ${x.upfl}${x.upflSt?' · '+x.upflSt:''}${x.synced?'<br><small>동기화 '+x.synced.slice(5,16)+'</small>':''}</div>`:''}</td></tr>${(x.posts&&x.posts.length)||mline(x)?`<tr class="prow"${hide(x)}><td colspan="11">${mline(x)?`<span>${mline(x)}</span>${x.posts&&x.posts.length?' · ':''}`:''}${x.posts&&x.posts.length?`<b>게시된 리뷰 ${x.posts.length}편</b>`:''}${(x.posts||[]).map(p=>` <span>${p.n}. ${(p.t||p.date||'').slice(0,16)}${p.url?` <a href="${p.url}" target="_blank">보기</a>`:''}</span>`).join(' ·')}</td></tr>`:''}`).join('')
+ const body=arr.length?arr.map((x,i)=>isB?`<tr${hide(x)}><td>-</td><td>${x.id||'B'+String(arr.length-i).padStart(5,'0')}</td><td><span class="st">${x.st}</span></td><td>${x.name}</td><td>-</td><td>-</td><td>${x.prod}</td><td>${won(x.qty*x.price)}P</td><td>${x.d||'-'}</td><td>${x.qty} / 0</td><td>0 / 0 / 0 / 0</td><td class="acts">${acts('blog',x,i)}</td></tr>`
+  :`<tr${hide(x)}><td>${x.id||'P'+String(arr.length-i).padStart(5,'0')}</td><td><span class="st">${x.st}</span></td><td>${x.name}</td><td>${(x.data&&x.data.start)||'-'}</td><td>${endD(x)}</td><td>${(x.data&&x.data.mode)||'간편'}</td><td>${won(x.qty*x.price)}P</td><td>${x.d||'-'}</td><td>${x.day||'-'} / ${x.qty}</td><td>${x.posted||0} / ${x.qty-(x.posted||0)}</td><td class="acts">${acts('place',x,i)}</td></tr>${(x.posts&&x.posts.length)||mline(x)?`<tr class="prow"${hide(x)}><td colspan="11">${mline(x)?`<span>${mline(x)}</span>${x.posts&&x.posts.length?' · ':''}`:''}${x.posts&&x.posts.length?`<b>게시된 리뷰 ${x.posts.length}편</b>`:''}${(x.posts||[]).map(p=>` <span>${p.n}. ${(p.t||p.date||'').slice(0,16)}${p.url?` <a href="${p.url}" target="_blank">보기</a>`:''}</span>`).join(' ·')}</td></tr>`:''}`).join('')
   :`<tr><td class="none" colspan="${cols.length}"><span>등록된 캠페인이 없습니다.</span></td></tr>`;
  const mcards=`<div class="mcards">${arr.length?arr.map((x,i)=>`<div class="mc"${hide(x)}><div class="r1"><b>${x.id||'-'}</b><span>${x.d||'-'}</span><span class="st">${x.st}</span></div><div class="nm">${x.name}</div><div class="kv2">${isB?`<div>상품<b style="font-size:13px">${x.prod}</b></div><div>모집<b>${x.qty}명</b></div><div>결제<b>${won(x.qty*x.price)}</b></div>`:`<div>게시 / 남은<b>${x.posted||0} / ${x.qty-(x.posted||0)}</b></div><div>하루 / 총<b>${x.day||'-'} / ${x.qty}</b></div><div>결제<b>${won(x.qty*x.price)}</b></div>`}</div>${!isB&&mline(x)?`<div class="pl">${mline(x)}</div>`:''}${!isB&&x.posts&&x.posts.length?`<div class="pl"><b>게시된 리뷰 ${x.posts.length}편</b> ${x.posts.map(p=>`${p.n}. ${(p.t||p.date||'').slice(5,16)}${p.url?` <a href="${p.url}" target="_blank">보기</a>`:''}`).join(' · ')}</div>`:''}${x.st==='반려'&&x.reason?`<div class="pl">반려 사유: ${x.reason}</div>`:''}<div class="ma acts">${acts(kind,x,i)}</div></div>`).join(''):'<div class="empty"><b>등록된 캠페인이 없어요</b></div>'}</div>`;
  return `<div class="card sec" style="margin-top:0"><div class="hd"><h3>${isB?'블로그 기자단':'플레이스 리뷰'} 캠페인</h3><a class="more" href="#${kind}-new">＋ 캠페인 만들기</a></div>
  <div class="tabs" id="mf-${kind}">${ST.map(k=>`<button class="${k===f?'on':''}" onclick="window._mf=window._mf||{};window._mf['${kind}']='${k}';go()">${k}(${c(k)})</button>`).join('')}</div>
  <div class="flt"><select><option>10개</option><option>25개</option><option>50개</option><option>100개</option></select><span class="dr"><input type="date"> ~ <input type="date"></span><select><option>전체 기간</option><option>최근 1주일</option><option>최근 1달</option><option>최근 3달</option><option>최근 6개월</option></select><span class="sp"></span>${isB?'':'<button class="btn" onclick="monthReport(\''+kind+'\')">이번 달 리포트</button>'}</div>
  <div id="mrep"></div>${mcards}<div class="tbl"><table><thead><tr>${cols.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>
- ${isB?'':`<details class="agr" style="margin:0 22px 18px"><summary>반려되면 이렇게 보여요</summary><dl class="kv" style="margin:8px 0 0"><dt>주문번호</dt><dd>P00001</dd><dt>반려 사유</dt><dd>사업자등록번호가 플레이스 정보와 달라요</dd><dt>복구 포인트</dt><dd>반려되면 전액, 진행 중 취소하면 게시되지 않은 수량만큼 바로 돌려 드려요</dd></dl></details>`}</div>${FOOT}`;
+ ${isB?'':`<details class="agr" style="margin:0 22px 18px"><summary>반려되면 이렇게 보여요</summary><dl class="kv" style="margin:8px 0 0"><dt>주문번호</dt><dd>P00001</dd><dt>반려 사유</dt><dd>사업자등록번호가 플레이스 정보와 달라요</dd><dt>복구 포인트</dt><dd>반려되면 전액, 진행 중 취소하면 게시되지 않은 수량만큼 포인트로 바로 돌려 드려요</dd></dl></details>`}</div>${FOOT}`;
 }
 const SK=['secret_key','O (쿼리)','string','API 인증용 Secret Key, 블로그 기자단과 플레이스 리뷰 공통'];
 const PR=[['campaign_id','string','주문번호'],['client_order_id','string','광고주 주문번호(보낸 값 그대로)'],['status / status_name','string','상태 코드와 이름, 아래 캠페인 상태 표'],['reject_reason','string','반려 사유(DIS 일 때만)'],['photos_per_review','integer','리뷰당 사진 수(0이면 사진 없음)'],['google_drive_link','string','사진 드라이브 폴더 링크(사진 없음이면 null)'],['shop_name / place_id / place_link','string','업체'],['biz_number','string','사업자등록번호'],['schedule_type','string','daily(하루 N건씩) 또는 date(날짜 지정)'],['exclude_weekdays','string','제외 요일(업체 휴무일), 쉼표 구분'],['start_date / end_date','string','진행 기간(end_date 는 예상)'],['day_count','integer','하루 리뷰 수'],['total_count / posted_count / remaining_count','integer','전체, 게시, 남은 리뷰 수'],['one_price / total_price / refund_price','integer','단가, 결제 포인트, 환불 누계'],['gen_time','string','접수 시각']];
 const PX={biz_number:'123-45-67890',campaign_id:'P368147122',client_order_id:'A-20261204-001',day_count:2,end_date:'2026-12-09',gen_time:'2026-12-04 15:11:18',google_drive_link:'https://drive.google.com/drive/folders/예시폴더',one_price:1000,photos_per_review:1,place_id:'1234567',place_link:'https://m.place.naver.com/place/1234567/home',posted_count:0,refund_price:0,reject_reason:null,remaining_count:6,schedule_type:'daily',shop_name:'예시 식당',start_date:'2026-12-07',status:'WAIT',status_name:'대기',total_count:6,total_price:6000};
-const BC={campaign_id:801,order_number:'V950723672',status:'WAIT',campaign_name:'강남 맛집 리뷰 캠페인',post_type:'후기성',title_type:'업체명+키워드',shop_name:'예시 곱창',shop_address:'서울 강남구 테헤란로 123',place_link:'https://m.place.naver.com/place/1234567',shop_number:'02-1234-5678',shop_link:'https://example.com',post_keyword:'강남,곱창',post_hashtag:'#곱창맛집,#강남맛집',shop_info:'신선한 곱창과 깔끔한 매장을 자랑하는 곳입니다.',check_map:true,check_phone:false,proceed_start:'2026-12-07',proceed_end:'2026-12-20',day_recruit:2,total_recruit:10,current_recruit:4,one_price:1200,total_price:12000,gen_time:'2026-12-04 13:52:21',apply_count:7,commit_count:4,access_count:2,dismiss_count:1,cancel_count:0,google_drive_link:'https://drive.google.com/drive/folders/예시폴더',thumbnail_url:'https://example.com/thumbnail.jpg'};
+const BC={campaign_id:801,order_number:'V950723672',status:'WAIT',campaign_name:'강남 맛집 리뷰 캠페인',post_type:'후기성',title_type:'업체명+키워드',shop_name:'예시 곱창',shop_address:'서울 강남구 테헤란로 123',place_link:'https://m.place.naver.com/place/1234567',shop_number:'02-1234-5678',shop_link:'https://example.com',post_keyword:'강남,곱창',post_hashtag:'#곱창맛집,#강남맛집',shop_info:'신선한 곱창과 깔끔한 매장을 자랑하는 매장입니다.',check_map:true,check_phone:false,proceed_start:'2026-12-07',proceed_end:'2026-12-20',day_recruit:2,total_recruit:10,current_recruit:4,one_price:1200,total_price:12000,gen_time:'2026-12-04 13:52:21',apply_count:7,commit_count:4,access_count:2,dismiss_count:1,cancel_count:0,google_drive_link:'https://drive.google.com/drive/folders/예시폴더',thumbnail_url:'https://example.com/thumbnail.jpg'};
 const APIDOC={
 blog:[
  {req:[SK],res:[['services','array','상품 목록'],['id','integer','서비스 ID'],['name','string','상품명'],['post_amount / post_image / post_video','integer','글자수, 사진 수, 영상 수'],['price','integer','기준 단가(포인트)'],['type','string','상품 코드'],['day_drive','boolean','당일 구동 가능 여부'],['index','string','블로그 등급'],['account','string','계정 종류']],
   ex:{services:[{id:1,name:'베이직',post_amount:500,post_image:5,post_video:0,price:1200,type:'basic',day_drive:true,index:'준최 2~5',account:'실리뷰어'},{id:2,name:'스탠다드',post_amount:700,post_image:7,post_video:1,price:1700,type:'standard',day_drive:true,index:'준최 2~5',account:'실리뷰어'},'...'],success:true},
   note:'day_drive 가 false 면 모집 시작일을 다음 날부터 고를 수 있어요. true 면 당일부터 고를 수 있고, 최블배포(optimal)는 오후 2시까지만 당일 접수돼요. price 는 기준가예요. 실제 차감액은 생성 응답과 포인트 내역에서 확인해 주세요.'},
- {req:[SK,['service_id','O','string','주문할 서비스 ID(서비스 목록 조회로 확인)'],['campaign_name','O','string','캠페인명'],['post_type','O','string','후기성, 정보성, 자유성 중 하나'],['title_type','O','string','업체명, 업체명+키워드, 키워드 중 하나'],['shop_name','O','string','업체명'],['shop_address','X','string','업체 주소'],['shop_number','X','string','업체 연락처'],['place_link','X','string','네이버 플레이스 링크'],['shop_link','X','string','업체 기타 링크'],['post_keyword','O','string','메인 키워드'],['post_hashtag','O','string','# 없이 쉼표로만 구분(예: 강남맛집,신촌맛집)'],['shop_info','O','string','업체 정보(500자 이내)'],['check_map','O','boolean','지도 첨부 여부(1, true 또는 0, false)'],['check_phone','O','boolean','연락처 첨부 여부(1, true 또는 0, false)'],['proceed_start','O','string','캠페인 시작일(YYYY-MM-DD)'],['proceed_end','O','string','캠페인 종료일(YYYY-MM-DD)'],['day_recruit','O','integer','하루 오픈 인원'],['total_recruit','O','integer','전체 모집 인원'],['google_drive_link','O','string','구글 드라이브 링크(하위 폴더 없이 사진과 영상 파일만)'],['thumbnail_image','X','file','썸네일 이미지'],['detail_image_1~3','X','file','상세 이미지 1~3']],
+ {req:[SK,['service_id','O','string','주문할 서비스 ID(서비스 목록 조회로 확인)'],['campaign_name','O','string','캠페인명'],['post_type','O','string','후기성, 정보성 중 하나'],['title_type','O','string','업체명, 업체명+키워드, 키워드 중 하나'],['shop_name','O','string','업체명'],['shop_address','X','string','업체 주소'],['shop_number','X','string','업체 연락처'],['place_link','X','string','네이버 플레이스 링크'],['shop_link','X','string','업체 기타 링크'],['post_keyword','O','string','메인 키워드'],['post_hashtag','O','string','# 없이 쉼표로만 구분(예: 강남맛집,신촌맛집)'],['shop_info','O','string','업체 정보(2,000자 이내)'],['check_map','O','boolean','지도 첨부 여부(1, true 또는 0, false)'],['check_phone','O','boolean','연락처 첨부 여부(1, true 또는 0, false)'],['proceed_start','O','string','캠페인 시작일(YYYY-MM-DD)'],['proceed_end','O','string','캠페인 종료일(YYYY-MM-DD)'],['day_recruit','O','integer','하루 오픈 인원'],['total_recruit','O','integer','전체 모집 인원'],['google_drive_link','O','string','구글 드라이브 링크(하위 폴더 없이 사진과 영상 파일만)'],['thumbnail_image','X','file','썸네일 이미지'],['detail_image_1~3','X','file','상세 이미지 1~3']],
   res:[['campaign_id','integer','캠페인 ID'],['order_number','string','주문번호'],['thumbnail_url','string','썸네일 주소'],['commit_end','integer','선정 뒤 콘텐츠 등록 마감(일)']],
   ex:{campaign_id:981,order_number:'V941388402',thumbnail_url:'https://example.com/thumbnail.jpg',commit_end:0,success:true},
   note:'commit_end 는 요청값이 아니라 상품의 day_drive 로 정해져요. 당일 구동 상품이면 0(당일 마감), 아니면 3이에요.'},
@@ -643,7 +644,7 @@ function apiDoc(kind,eps){const D=APIDOC[kind];const esc=t=>String(t).replace(/&
 function apiPage(kind){
  const isB=kind==='blog';
  const eps=isB?[['서비스 목록 조회','/service_list'],['신규 캠페인 생성','/create_campaign'],['캠페인 조회(여러 개 가능)','/campaign_list'],['캠페인 참여 정보 조회(하나)','/campaign_detail']]:[['서비스 목록 조회','/place_service_list'],['플레이스 정보 조회','/place_info'],['안내 사항 조회','/place_notice'],['신규 캠페인 생성','/create_place_campaign'],['캠페인 조회(여러 개 가능)','/place_campaign_list'],['캠페인 상세 조회(하나)','/place_campaign_detail'],['캠페인 중지, 재개, 취소','/place_campaign_action'],['캠페인 내용 수정','/update_place_campaign'],['일정 다시 잡기','/reschedule_place_campaign']];
- return `<div class="notice">대행사 시스템에서 ${isB?'블로그 기자단':'플레이스 리뷰'} 캠페인을 만들고 진행 상황을 조회해요.</div>
+ return `<div class="notice">외부 시스템에서 ${isB?'블로그 기자단':'플레이스 리뷰'} 캠페인을 만들고 진행 상황을 조회해요.</div>
  <div class="card sec" style="margin-top:0"><div class="hd"><div><h3>Secret Key</h3><p>블로그 기자단과 플레이스 리뷰 API 공통이에요. 다시 발급하면 기존 키는 바로 막혀요.</p></div><button class="btn pri" onclick="toast('발급 요청을 남겼어요. 담당 PM이 키를 전달해 드려요')">발급 요청</button></div>
   <div class="empty" style="padding:26px"><b>아직 발급한 키가 없어요</b></div></div>
  <div class="card sec"><div class="hd"><div><h3>빠른 시작</h3><p>${isB?'서비스 목록부터 불러 보세요. 쿼리에 secret_key 를 붙여요':'캠페인 하나를 만들어 보세요. 쿼리에 secret_key 를 붙여요'}</p></div></div>
@@ -657,7 +658,7 @@ function apiPage(kind){
  <div class="card sec"><div class="hd"><div><h3>한눈에 보기</h3><p>누르면 해당 설명으로 이동해요</p></div></div><div class="tbl"><table style="min-width:0"><thead><tr><th>#</th><th>기능</th><th>메서드</th><th>경로</th></tr></thead><tbody>${eps.map((e,i)=>`<tr class="jmp" onclick="document.getElementById('ep-${i}').scrollIntoView({behavior:'smooth'})"><td>${i+1}</td><td>${e[0]}</td><td><span class="st">POST</span></td><td><code>${e[1]}</code></td></tr>`).join('')}</tbody></table></div></div>
  <div class="card sec"><div class="hd"><h3>API 기본 스펙</h3></div><dl class="kv"><dt>HTTP Method</dt><dd>POST</dd><dt>기본 URL</dt><dd>키 발급 때 함께 안내해 드려요</dd><dt>요청 형식</dt><dd>multipart/form-data${isB?'':' 또는 JSON'}</dd><dt>응답 형식</dt><dd>application/json</dd></dl></div>
  ${apiDoc(kind,eps)}
- ${isB?'':`<div class="card sec"><div class="hd"><h3>캠페인 상태</h3></div><div class="tbl"><table style="min-width:0"><thead><tr><th>status</th><th>뜻</th><th>할 수 있는 작업</th></tr></thead><tbody>${[['WAIT','대기, 벤트릭스 검수 중, 포인트 차감됨','수정(차액 정산), 취소(전액 환불)'],['ACC','승인, 작업 시작 전','취소(전액 환불)'],['RUN','진행 중','일시 중지, 취소(게시 안 된 수량 환불)'],['STOP','일시 중지','재개(원래 일정), 일정 다시 정해 재시작, 취소'],['END','종료, 모자란 수량은 자동 환불','-'],['DIS','반려, reject_reason 확인, 전액 환불','고쳐서 다시 접수'],['CAN','취소','-']].map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></div>
+ ${isB?'':`<div class="card sec"><div class="hd"><h3>캠페인 상태</h3></div><div class="tbl"><table style="min-width:0"><thead><tr><th>status</th><th>뜻</th><th>할 수 있는 작업</th></tr></thead><tbody>${[['WAIT','대기, 벤트릭스 검수 중, 포인트 차감됨','수정(차액 정산), 취소(포인트로 전액 돌려 드림)'],['ACC','승인, 작업 시작 전','취소(포인트로 전액 돌려 드림)'],['RUN','진행 중','일시 중지, 취소(게시 안 된 수량 환불)'],['STOP','일시 중지','재개(원래 일정), 일정 다시 정해 재시작, 취소'],['END','종료, 게시되지 못한 수량은 포인트로 돌려 드림','-'],['DIS','반려, reject_reason 확인, 포인트로 전액 돌려 드림','고쳐서 다시 접수'],['CAN','취소','-']].map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></div>
  <div class="card sec"><div class="hd"><h3>오류 코드</h3></div><div class="tbl"><table style="min-width:0"><thead><tr><th>HTTP</th><th>code</th><th>뜻</th></tr></thead><tbody>${[['400','SECRET_KEY_REQUIRED, BIZ_NO_INVALID, PLACE_INVALID, DATE_INVALID, GUIDE_TOO_MANY, REVIEWS_REQUIRED 등','입력 오류, field 가 문제의 칸이에요'],['400','PLACE_NOT_FOUND','플레이스를 찾지 못함'],['400','MAINTENANCE','점검 중, message 에 안내(조회는 그대로). place_notice 로 상태 확인'],['402','INSUFFICIENT_POINTS','포인트 부족'],['403','INVALID_SECRET_KEY','secret_key 가 틀림'],['404','CAMPAIGN_NOT_FOUND','캠페인을 찾지 못함'],['409','DUPLICATE_ORDER','같은 client_order_id 에 다른 내용'],['422','KEYWORD_LOOKUP_DOWN','업체 정보 자동 조회가 잠시 안 됨, keywords 는 자동으로, shop_name 은 직접']].map(r=>`<tr><td>${r[0]}</td><td><code>${r[1]}</code></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></div>`}${FOOT}`;
 }
 function wirePoint(){
@@ -689,8 +690,8 @@ function fmt(d){return `${d.getMonth()+1}월 ${d.getDate()}일(${'일월화수�
 function wirePlace(){
  const st=$('#pStart');const t=new Date();t.setDate(t.getDate()+1);st.value=t.toISOString().slice(0,10);
  const up=()=>{const q=+$('#pQty').value||0,d=+$('#pDay').value||1,s=new Date(st.value);const e=new Date(s);e.setDate(e.getDate()+Math.ceil(q/d)-1);
-  $('#sName').textContent=$('#pName').value||'-';$('#sTerm').textContent=`${fmt(s)} ~ ${fmt(e)}`;$('#sQty').textContent=`${q}건 × 1,000원`;
-  const tot=q*1000;$('#sTot').textContent=won(tot)+'P';$('#sLack').innerHTML=tot>S.point?`${won(tot-S.point)}원 부족해요. <a href="#point" style="text-decoration:underline">충전하기</a>`:''};
+  $('#sName').textContent=$('#pName').value||'-';$('#sTerm').textContent=`${fmt(s)} ~ ${fmt(e)}`;$('#sQty').textContent=`${q}건 × 1,000P`;
+  const tot=q*1000;$('#sTot').textContent=won(tot)+'P';$('#sLack').innerHTML=tot>S.point?`${won(tot-S.point)}P 부족해요. <a href="#point" style="text-decoration:underline">충전하기</a>`:''};
  const MODE=()=>[...document.querySelectorAll('.modes[data-g="md"] button')].findIndex(b=>b.classList.contains('on'));
  const NLc=String.fromCharCode(10);let PLAN=[];
  const sum=()=>{const m=MODE(),q=+$('#pQty').value||0,d=+$('#pDay').value||1,s=new Date(st.value),e=new Date(s);e.setDate(e.getDate()+Math.ceil(q/d)-1);
@@ -734,15 +735,15 @@ function wirePlace(){
 }
 function wireBlog(){
  let sel=0;const up=()=>{const b=BLOG[sel],q=+$('#bQty').value||0;$('#sProd').textContent=b.k;$('#sName').textContent=$('#bName').value||'-';
-  $('#sQty').textContent=`${q}건 × ${won(b.p)}원`;const tot=q*b.p;$('#sTot').textContent=won(tot)+'P';
+  $('#sQty').textContent=`${q}건 × ${won(b.p)}P`;const tot=q*b.p;$('#sTot').textContent=won(tot)+'P';
   const pq=document.querySelector('#bPh button.on'),pi=pq?[...pq.parentNode.children].indexOf(pq):0;$('#pmP').textContent=['포스팅별 매칭','통으로 올리기','드라이브 링크'][pi];$('#pmS').textContent=document.querySelector('.modes[data-g="bm"] button.on')===document.querySelector('.modes[data-g="bm"] button')?'간편':'원고 지정';$('#bNeed').textContent=q?`${q*b.i} ~ ${q*b.i}장`:'- ~ -장';
-  $('#sLack').innerHTML=tot>S.point?`포인트가 부족해요. (필요 ${won(tot)}원 / 보유 ${won(S.point)}원) <a href="#point" style="text-decoration:underline">충전하기</a>`:''};
+  $('#sLack').innerHTML=tot>S.point?`포인트가 부족해요. (필요 ${won(tot)}P / 보유 ${won(S.point)}P) <a href="#point" style="text-decoration:underline">충전하기</a>`:''};
  $('#bProds').addEventListener('click',e=>{const b=e.target.closest('.prod');if(!b)return;sel=+b.dataset.i;document.querySelectorAll('#bProds .prod').forEach(x=>x.classList.toggle('on',x===b));up()});
  $('#bInfo').addEventListener('input',e=>$('#bCnt').textContent=e.target.value.length);
  const NL=String.fromCharCode(10);
  const tg=(id,f)=>{const g=$(id);g.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;const bs=[...g.querySelectorAll('button')];bs.forEach(y=>y.classList.toggle('on',y===x));f&&f(bs.indexOf(x))})};
  tg('#bImSrc',i=>{$('#bImDrive').style.display=i?'none':'';$('#bImUp').style.display=i?'':'none'});
- tg('#bPh',i=>{$('#bPhH').textContent=['원고마다 사진을 직접 지정해요.','포스팅 수만큼 저절로 나눠요.','원고 N번과 폴더 N번이 번호순으로 짝지어져요.'][i];up()});
+ tg('#bPh',i=>{$('#bPhH').textContent=['원고마다 사진을 직접 지정해요.','담당자가 포스팅 수만큼 나눠 써요.','원고 N번과 폴더 N번이 번호순으로 짝지어져요.'][i];up()});
  document.querySelector('.modes[data-g="bm"]').addEventListener('click',()=>setTimeout(up,0));
  const cnt5=(i,n)=>$(i).addEventListener('input',e=>{const k=e.target.value.split(/[,#]/).map(x=>x.trim()).filter(Boolean);$(n).textContent=Math.min(k.length,5)+'/5';$(n).style.color=k.length>5?'#d93025':''});
  cnt5('#bKw','#bKwN');cnt5('#bTag','#bTagN');
@@ -751,7 +752,7 @@ function wireBlog(){
  const md=v=>{const x=new Date(v);return isNaN(x)?'':(x.getMonth()+1)+'월 '+x.getDate()+'일'};
  const nxt=()=>{$('#sTerm').textContent=$('#bS').value&&$('#bE').value?md($('#bS').value)+' ~ '+md($('#bE').value):'-';$('#pmD').textContent=$('#bS').value&&$('#bE').value?md($('#bS').value)+' ~ '+md($('#bE').value):'아직 안 정했어요';
   const need=[['#bName','업체 정보','업체명을'],['#bCamp','포스팅 설정','캠페인명을'],['#bKw','포스팅 설정','메인 키워드를'],['#bTag','포스팅 설정','해시태그를'],['#bInfo','포스팅 설정','업체 정보를']].find(x=>!$(x[0]).value.trim());
-  $('#bNext').textContent=need?need[1]+' — '+need[2]+' 넣어 주세요.':'다 채웠어요. 동의 후 등록하면 돼요.'};
+  $('#bNext').textContent=need?need[1]+': '+need[2]+' 넣어 주세요.':'다 채웠어요. 동의 후 등록하면 돼요.'};
  ['#bQty','#bDay','#bS'].forEach(x=>$(x).addEventListener('input',()=>{fit();nxt()}));$('#bE').addEventListener('input',nxt);
  ['#bQty','#bName'].forEach(s=>$(s).addEventListener('input',up));
  ['#bName','#bCamp','#bKw','#bTag','#bInfo'].forEach(x=>$(x).addEventListener('input',nxt));fit();up();nxt();
