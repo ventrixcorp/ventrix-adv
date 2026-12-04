@@ -314,7 +314,7 @@ dash(){
  </div>
  <div class="dgrid"><div>
  <div class="card sec"><div class="hd"><h3>플레이스 리뷰 진행 중인 캠페인</h3><a class="more" href="#place">전체 보기 ›</a></div>
-   ${pl.length?`<div class="list">${pl.map(c=>`<a href="#place"><span class="tag">${nst(c.st)==='진행중'?'진행중':c.st}</span>${c.name}${mline(c)?`<small style="display:block;color:var(--sub);font-size:12px;margin-top:2px">${mline(c)}</small>`:''}<time>${c.posted||0} / ${c.qty}건</time></a>`).join('')}</div>`:
+   ${pl.length?`<div class="list">${pl.map(c=>`<a href="#place"><span class="st">${nst(c.st)==='진행중'?'진행중':c.st}</span>${c.name}${mline(c)?`<small style="display:block;color:var(--sub);font-size:12px;margin-top:2px">${mline(c)}</small>`:''}<time>${c.posted||0} / ${c.qty}건</time></a>`).join('')}</div>`:
    `<div class="empty"><span class="ic">＋</span><b>진행 중인 플레이스 리뷰가 없어요</b><span>영수증 인증 리뷰를 건당 1,000P에 접수할 수 있어요.</span><a class="btn pri" style="margin-top:16px" href="#place-new">캠페인 만들기</a></div>`}</div>
   <div class="card sec"><div class="hd"><h3>블로그 기자단 캠페인</h3><a class="more" href="#blog">전체 보기 ›</a></div>
   ${S.blog.length?`<div class="stat5">${[['대기','승인 대기'],['승인','승인'],['진행중','진행 중'],['반려','반려'],['종료','종료']].map(([k,l])=>`<a href="#blog"><span>${l}</span><b>${cnt(S.blog,k)}</b></a>`).join('')}</div>`:`<div class="empty"><span class="ic">＋</span><b>아직 블로그 캠페인이 없어요</b><span>블로거가 쓰는 협찬 글로 검색 노출을 넓혀요.</span><a class="btn pri" style="margin-top:16px" href="#blog-new">블로그 캠페인 만들기</a></div>`}</div>
